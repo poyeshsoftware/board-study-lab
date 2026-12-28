@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.4" snapToGrid="true">
+<code><![CDATA[; One tick is one minute. Arrival times and speeds are drawn just once.
+globals [waits matches repeats total-idle roster held-off]
+turtles-own [arrives pace available last-id played]
+
+to setup
+  clear-all
+  random-seed trial-seed
+  set waits []
+  set roster club-size
+  set held-off cooldown
+  ask patches [ set pcolor 1 ]
+  create-ordered-turtles roster [
+    setxy ((who mod 5) * 4 + 2) (14 - 4 * (floor (who / 5)))
+    set shape "default"
+    set size 1.7
+    set arrives random 21
+    set available arrives
+    set pace (4 + random 9)
+    set last-id -1
+    set played 0
+    set label (word "  " (who + 1))
+    set label-color white
+    set color gray
+  ]
+  reset-ticks
+  redraw
+end
+
+to go
+  if ticks >= 90 [ stop ]
+  let queue sort-by [[a b] -> earlier? a b] (turtles with [ available <= ticks ])
+  while [not empty? queue] [
+    let a first queue
+    set queue but-first queue
+    let acceptable filter [b -> can-pair? a b] queue
+    if not empty? acceptable [
+      let b first acceptable
+      set queue remove b queue
+      begin-match a b
+    ]
+  ]
+  set total-idle total-idle + count turtles with [ available <= ticks ]
+  tick
+  redraw
+end
+
+to-report earlier? [a b]
+  if [available] of a = [available] of b [ report [who] of a < [who] of b ]
+  report [available] of a < [available] of b
+end
+
+to-report repeat-pair? [a b]
+  report ([last-id] of a = [who] of b) or ([last-id] of b = [who] of a)
+end
+
+to-report can-pair? [a b]
+  if not repeat-pair? a b [ report true ]
+  ; Release a rematch when the longer wait reaches the chosen limit.
+  report ticks - (min (list [available] of a [available] of b)) >= held-off
+end
+
+to begin-match [a b]
+  if repeat-pair? a b [ set repeats repeats + 1 ]
+  set matches matches + 1
+  let finish ticks + max (list [pace] of a [pace] of b)
+  ask a [ take-seat b finish ]
+  ask b [ take-seat a finish ]
+end
+
+to take-seat [opponent finish]
+  set waits lput (ticks - available) waits
+  set available finish
+  set last-id [who] of opponent
+  set played played + 1
+end
+
+to redraw
+  ask turtles [
+    ifelse ticks < arrives
+      [ set color gray set heading 0 ]
+      [ ifelse available <= ticks
+        [ set color orange set heading 90 ]
+        [ set color turquoise set heading 180 ] ]
+    set label (word "  " (who + 1) "/" played)
+  ]
+end
+
+to-report median-start
+  if empty? waits [report -1]
+  report median waits
+end
+
+to-report still-waiting
+  report count turtles with [ available <= ticks ]
+end
+
+to-report never-seated
+  report count turtles with [arrives <= ticks and played = 0]
+end
+
+to-report open-minutes
+  report sum [ticks - available] of turtles with [available <= ticks]
+end
+
+to-report longest-spell
+  report max (sentence [0] (sentence waits [ticks - available] of turtles with [available <= ticks]))
+end
+
+to-report reconciled?
+  report (length waits = 2 * matches) and (sum [played] of turtles = 2 * matches) and (sum waits + open-minutes = total-idle)
+end]]></code>
+<widgets>
+ <view x="266" y="12" height="404" width="504" minPxcor="0" maxPxcor="19" minPycor="0" maxPycor="15" fontSize="13" patchSize="25.0" frameRate="6.0" updateMode="1" wrappingAllowedX="false" wrappingAllowedY="false" showTickCounter="true" tickCounterLabel="minutes"></view>
+ <slider x="6" y="12" height="50" width="250" min="2" max="20" default="4" step="1" display="club-size" variable="club-size" direction="Horizontal"></slider>
+ <slider x="6" y="69" height="50" width="250" min="1" max="1000" default="17" step="1" display="trial-seed" variable="trial-seed" direction="Horizontal"></slider>
+ <slider x="6" y="126" height="50" width="250" min="0" max="15" default="5" step="1" display="cooldown" variable="cooldown" units="min" direction="Horizontal"></slider>
+ <button x="6" y="187" height="42" width="75" display="Setup" kind="Observer" forever="false" disableUntilTicks="false">setup</button>
+ <button x="89" y="187" height="42" width="72" display="Step" kind="Observer" forever="false" disableUntilTicks="true">go</button>
+ <button x="169" y="187" height="42" width="87" display="Run" kind="Observer" forever="true" disableUntilTicks="true">go</button>
+ <monitor x="6" y="239" height="54" width="121" precision="0" fontSize="11" display="Games started">matches</monitor>
+ <monitor x="135" y="239" height="54" width="121" precision="0" fontSize="11" display="Rematches">repeats</monitor>
+ <monitor x="6" y="299" height="54" width="121" precision="1" fontSize="11" display="Median wait">median-start</monitor>
+ <monitor x="135" y="299" height="54" width="121" precision="0" fontSize="11" display="Longest wait">longest-spell</monitor>
+ <monitor x="6" y="359" height="54" width="121" precision="0" fontSize="11" display="Never seated">never-seated</monitor>
+ <monitor x="135" y="359" height="54" width="121" precision="0" fontSize="11" display="Idle minutes">total-idle</monitor>
+</widgets>
+<info><![CDATA[## WHAT IS IT?
+
+Two players finish a game before everyone else. Should they start again immediately or wait to meet someone different? This is a toy model for experimenting with that trade-off in a club with unlimited tables and fixed player speeds. No private histories or real club attendance were used.
+
+## HOW TO USE IT
+
+Set club-size, trial-seed and cooldown. Click Setup after changing a slider. These settings are read only at setup. Use Step to advance a minute or Run for the whole evening. A triangle pointing up is due to arrive, right means available and down means playing. Each label gives the ID followed by the number of games started. The board shows the state before the next pairing decision. The last pairing decision is at minute 89. At minute 90 no further games start.
+
+Start with four players and seed 17. Try cooldowns of zero and five. Write down games started, rematches, total idle minutes and the longest wait. Repeat with twenty people. Compare the same seed within each club size. Change the seed before drawing any conclusion about consistency.
+
+## HOW IT WORKS
+
+Each arrival is an integer from 0 to 20 minutes, each pace from 4 to 12 minutes, both uniform. A game takes the slower player's pace. Arrivals and returns at a minute boundary are eligible immediately. The longest waiting person considers other free players in decreasing order of wait, breaking ties by lower ID. A repeat is a pair where either person last played the other. It is allowed once the longer of those two waits reaches the cooldown. This is a greedy policy. Another matching could seat more people or distribute waits differently. The model ignores skill, absences and finite tables.
+
+## WHAT TO MEASURE
+
+Games are credited at the start, even if they end after closing. A wait starts at arrival or the end of a game. Median wait counts only spells that ended in a new game, including zeros. Minus one means nobody has yet been seated. Longest wait includes unfinished spells through closing. Idle minutes sum all waiting person-minutes. Never seated counts arrivals with zero starts, excluding future arrivals. In the Command Center, show reconciled? checks whether all waiting time and all seats have been accounted for.
+
+## EXTENSIONS
+
+Try a rotating tie-breaker, a cap on tables or a distribution of game lengths. Report who waits the longest as well as how many games start. A rematch is a scheduling choice. The model has no measure of satisfaction.
+
+## CREDITS
+
+An AI-assisted teaching model by Poyesh Software, released under the MIT license. The separate project notes include a reproducible batch and a table of results. No game service is required.]]></info>
+<turtleShapes>
+ <shape name="default" rotatable="true" editableColorIndex="0">
+  <polygon color="-1920102913" filled="true" marked="true">
+   <point x="150" y="18"/><point x="258" y="259"/><point x="150" y="211"/><point x="42" y="259"/>
+  </polygon>
+ </shape>
+</turtleShapes>
+<linkShapes></linkShapes>
+<previewCommands>setup
+repeat 36 [ go ]</previewCommands>
+<experiments>
+<experiment name="club-night" repetitions="1" sequentialRunOrder="true" runMetricsEveryStep="false" timeLimit="90">
+  <setup>setup</setup>
+  <go>go</go>
+  <metrics>
+  <metric>matches</metric>
+  <metric>repeats</metric>
+  <metric>median-start</metric>
+  <metric>longest-spell</metric>
+  <metric>never-seated</metric>
+  <metric>total-idle</metric>
+  <metric>open-minutes</metric>
+  <metric>still-waiting</metric>
+  <metric>reconciled?</metric>
+  </metrics>
+  <constants>
+  <enumeratedValueSet variable="club-size"><value value="4"/><value value="20"/></enumeratedValueSet>
+  <enumeratedValueSet variable="cooldown"><value value="0"/><value value="5"/></enumeratedValueSet>
+  <steppedValueSet variable="trial-seed" first="1" step="1" last="30"/>
+  </constants>
+</experiment>
+</experiments>
+</model>
