@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Board study marks | Excalidraw teaching library</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: clamp(16px, 4vw, 48px);
+        font:
+          1.04rem/1.6 system-ui,
+          sans-serif;
+        color: #142e3c;
+        background: #f9f8f2;
+      }
+      h1 {
+        font:
+          normal clamp(40px, 7vw, 72px)/1.07 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0.42em 0;
+      }
+      p {
+        max-width: 72ch;
+      }
+      h2 {
+        font-size: 1.38rem;
+        margin: 1.35em 0 0.45em;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        border: 1px solid #93ada8;
+      }
+      a {
+        color: #075953;
+        text-underline-offset: 3px;
+      }
+      button,
+      .dl {
+        display: inline-block;
+        background: #124947;
+        color: white;
+        padding: 0.65rem 1rem;
+        border-radius: 6px;
+        border: 0;
+        text-align: left;
+        cursor: pointer;
+        font: inherit;
+        line-height: 1.3;
+      }
+      button {
+        color: #133645;
+        background: white;
+        border: 1px solid #86a39d;
+        min-height: 48px;
+      }
+      button:hover {
+        background: #d6ece6;
+      }
+      #picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 0.5rem;
+      }
+      *:focus-visible {
+        outline: 3px solid #9a310e;
+        outline-offset: 3px;
+      }
+      #msg {
+        position: sticky;
+        bottom: 0;
+        background: #f9f8f2;
+        border-bottom: 1px solid #90aca5;
+        padding: 0.7rem 0;
+      }
+      footer {
+        margin-top: 2rem;
+        color: #364f57;
+        font-size: 0.95rem;
+      }
+      summary {
+        cursor: pointer;
+      }
+      textarea {
+        width: 100%;
+      }
+      @media print {
+        h2 {
+          break-after: avoid;
+        }
+        p {
+          break-inside: avoid;
+        }
+        #copy,
+        #msg,
+        .dl,
+        footer {
+          display: none;
+        }
+        body {
+          background: white;
+          padding: 0;
+        }
+        img {
+          max-width: 16cm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>EXCALIDRAW &nbsp; / &nbsp; 20 EDITABLE GROUPS</p>
+      <h1>Board study marks</h1>
+      <p>
+        Make a lesson where the learner can change the diagram. Each mark is a
+        group of ordinary Excalidraw shapes. Ungroup it to change one pip, swap
+        a queen or move a checker. A screen reader can use the two worked
+        examples below the image.
+      </p>
+      <p>
+        <a class="dl" href="board-study.excalidrawlib" download
+          >Download the library</a
+        >
+        &nbsp;
+        <a
+          href="https://github.com/poyeshsoftware/board-study-lab/tree/main/marks"
+          >Source and printing notes</a
+        >
+      </p>
+      <img
+        width="1040"
+        height="675"
+        src="guide.png"
+        alt="Six die faces, two route styles, two kinds of counters, a check mark, cross, three board diagrams and a legend. The examples below explain each position."
+      />
+      <section id="copy">
+        <h2>Copy one diagram</h2>
+        <p>
+          Choose an item below, then paste it on a blank Excalidraw canvas. For
+          the whole set, download the file and load it from your library menu.
+          Loading the file keeps the items editable. Pasting the preview image
+          flattens them.
+        </p>
+        <div id="picker"></div>
+        <p id="msg" role="status">Loading the local library…</p>
+        <label hidden id="manual"
+          >Copy this selection, then paste into Excalidraw.<textarea
+            rows="4"
+            readonly
+          ></textarea>
+        </label>
+      </section>
+      <h2>Is the queen safe?</h2>
+      <p>
+        On both boards Black moves. The black king is on a8 and the white king
+        on c6. With the white queen on b7 the king is in check. The queen
+        attacks a7 and b8. The short line between c6 and b7 marks protection.
+        Capturing on b7 would leave the kings touching, so this is mate.
+      </p>
+      <p>
+        Now move the queen one file left, to a7. Before judging the capture,
+        remove the queen. The white king cannot reach a7. Black can play Kxa7,
+        leaving just the kings. The arrow shows the move. Try replacing the
+        queen with a rook to see which exits change. With the rook on a7, Kb8
+        becomes legal and Kxa7 still works. The
+        <a href="../corner/">interactive version</a> tests all 62 queen
+        placements. Review the distinction between
+        <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/"
+          >checkmate and stalemate</a
+        >
+        if a player confuses being stuck with being in check.
+      </p>
+      <h2>Which die comes first?</h2>
+      <p>
+        In this cropped example one runner moves from 8 toward 5 with a roll of
+        1 and 2. Two opposing checkers occupy point 7. Points 5 and 6 are empty.
+        The runner cannot start with 1. It can move 8/6 and then 6/5. Now remove
+        one opposing checker. A move of 1 can hit on 7, so both orders can carry
+        the runner to 5. They leave different positions on the bar. Pair the
+        exercise with the
+        <a href="https://boardgammon.com/backgammon/rules/"
+          >backgammon rules for hitting and moving</a
+        >. Assume the moving side has no checkers on the bar.
+      </p>
+      <footer>
+        Made by Poyesh Software, developer of Boardgammon and Chess Moment.
+        Created with AI assistance. The library uses the
+        <a
+          href="https://github.com/poyeshsoftware/board-study-lab/blob/main/LICENSE"
+          >MIT license</a
+        >. No game assets or logos included.
+      </footer>
+    </main>
+    <script>
+      const panel = document.getElementById("picker"),
+        message = document.getElementById("msg"),
+        manual = document.getElementById("manual"),
+        area = manual.querySelector("textarea");
+      function display(lib) {
+        if (lib.type !== "excalidrawlib" || lib.libraryItems.length !== 20)
+          throw Error("library");
+        for (const group of lib.libraryItems) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = group.name;
+          btn.onclick = async () => {
+            const text = JSON.stringify({
+              type: "excalidraw/clipboard",
+              elements: group.elements,
+              files: {},
+            });
+            manual.hidden = true;
+            area.value = "";
+            try {
+              await navigator.clipboard.writeText(text);
+              message.textContent =
+                "Copied " + group.name + ". Paste on an Excalidraw canvas.";
+            } catch {
+              manual.hidden = false;
+              area.value = text;
+              area.focus();
+              area.select();
+              message.textContent =
+                "Clipboard permission unavailable. Copy the selected text below.";
+            }
+          };
+          panel.appendChild(btn);
+        }
+        message.textContent =
+          "Select a named item to copy its editable shapes.";
+      }
+      fetch("board-study.excalidrawlib")
+        .then((r) => r.json())
+        .then(display)
+        .catch(() => {
+          message.textContent =
+            "Use the library download above. The copy buttons require a web server.";
+        });
+    </script>
+  </body>
+</html>
