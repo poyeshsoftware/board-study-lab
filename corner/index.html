@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The last three squares | A king in the corner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main lang="en">
+      <header>
+        <p class="eyebrow">ENDGAME STUDY &nbsp; / &nbsp; BLACK TO MOVE</p>
+        <h1>The last three squares</h1>
+        <p>
+          Black’s king is on a8. White has a king on c6 and one queen. Can Black
+          move? Decide whether the king is in check, then test each exit.
+        </p>
+      </header>
+      <section class="layout" aria-label="Investigation">
+        <figure>
+          <div id="board" aria-hidden="true"></div>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <div>
+          <h2>1. Place the white queen</h2>
+          <div id="setups" class="controls">
+            <button data-q="b6">A · b6</button
+            ><button data-q="b7">B · b7</button
+            ><button data-q="a7">C · a7</button>
+          </div>
+          <label
+            >Or try any free square
+            <select id="queen"></select
+          ></label>
+          <h2>2. Test the king</h2>
+          <p id="how">
+            Start with a8. Then check each destination as if the king had
+            already moved.
+          </p>
+          <div id="choices" class="controls" aria-describedby="how"></div>
+          <p id="reason" class="reply" aria-live="polite"></p>
+          <h2>3. Decide the position</h2>
+          <div id="guess" class="controls">
+            <button>Checkmate</button><button>Stalemate</button
+            ><button>Legal reply</button>
+          </div>
+          <p id="result" class="reply" role="status"></p>
+          <button id="clear">Try again</button>
+        </div>
+      </section>
+      <details>
+        <summary>Play a round with a partner</summary>
+        <p>
+          One player sets the queen. The other names the result and all legal
+          moves or the attackers covering each exit. Give one point for the
+          correct result and one for the full explanation. Check the answers
+          together, then swap roles. Each player answers A, B and C plus one new
+          position chosen by the other player. The maximum is eight points per
+          person. Ties stand.
+        </p>
+      </details>
+      <details>
+        <summary>Coach’s notes and answer key</summary>
+        <p>
+          First cover the board. Read the positions aloud. Ask a partner to
+          justify every rejected move by naming an attacker. On a capture,
+          remove the captured piece before looking for attacks.
+        </p>
+        <ol type="A">
+          <li>
+            Queen b6 covers a7 and the b-file. The king on a8 is safe and has no
+            legal move. That is stalemate.
+          </li>
+          <li>
+            Queen b7 gives check. Capturing it would put the king next to the
+            king on c6. No escape remains. That is checkmate.
+          </li>
+          <li>
+            Queen a7 gives check but c6 does not protect a7. Black can play
+            Kxa7. Only the kings remain, so the resulting position is drawn.
+          </li>
+        </ol>
+        <p>
+          Try a queen on d8. Can the king step to b8? Now put the queen on d5.
+          The white king on c6 blocks the diagonal to a8. A straight line on the
+          board is only part of the test.
+        </p>
+        <p>
+          Review how a check changes the result in the
+          <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/"
+            >Chess Moment lesson on checkmate and stalemate</a
+          >. Poyesh Software develops Chess Moment and made this independent
+          practice set with AI assistance.
+        </p>
+      </details>
+      <p class="fine">
+        This exercise considers the current board only. It ignores move history,
+        clocks and draw claims. The controls work without dragging. Tab to a
+        control and use Enter or Space. Use arrow keys in the square list or
+        type a square name.
+      </p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

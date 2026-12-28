@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f8f6f1;
+  color: #182d38;
+  margin: 0;
+  font:
+    1rem/1.53 system-ui,
+    sans-serif;
+}
+main {
+  width: min(97%, 955px);
+  padding: clamp(12px, 3vw, 34px);
+  margin: auto;
+}
+header {
+  max-width: 680px;
+}
+h1 {
+  font:
+    normal clamp(2.2rem, 6.1vw, 4.4rem)/1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0.2em 0;
+}
+.eyebrow,
+.fine,
+figcaption {
+  color: #425963;
+}
+.eyebrow {
+  font-size: 0.77rem;
+  letter-spacing: 0.13em;
+  font-weight: 760;
+}
+h2 {
+  font-size: 1.04rem;
+  margin: 0 0 0.45rem;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: clamp(1rem, 3vw, 3rem);
+  margin: 2rem 0;
+}
+figure {
+  margin: 0;
+}
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 4px solid #163340;
+  border-radius: 4px;
+  container-type: inline-size;
+}
+.cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #ffedd2;
+  color: #132b35;
+  font:
+    normal 8cqw/1 "Apple Symbols",
+    "Segoe UI Symbol",
+    "DejaVu Sans",
+    serif;
+}
+.dark {
+  background: #78a29c;
+}
+.cell span {
+  position: absolute;
+  font: bold max(9px, 2.45cqw)/1 system-ui;
+  top: 3%;
+  left: 3%;
+}
+.whitepiece {
+  color: #fff;
+  -webkit-text-stroke: 0.35cqw #102e37;
+  text-shadow: 0 1px 2px #17303c;
+}
+.whitepiece span {
+  color: #132b35;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.selected {
+  box-shadow:
+    inset 0 -1cqw #881c0d,
+    inset -1cqw 0 #881c0d;
+}
+figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+}
+button,
+select {
+  border: 1px solid #34635c;
+  border-radius: 5px;
+  color: #0f4745;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 620;
+  padding: 0.48rem 0.7rem;
+  min-height: 44px;
+}
+button:hover,
+select:hover {
+  background: #ecf6f2;
+}
+button[aria-pressed="true"] {
+  background: #114946;
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #ad360e;
+  outline-offset: 3px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+label {
+  display: block;
+  margin: 0 0 1.4rem;
+}
+select {
+  margin-left: 4px;
+}
+p#how {
+  margin: 0.4rem 0 0.6rem;
+}
+.reply {
+  border-left: 3px solid #bf5b32;
+  padding-left: 0.8rem;
+  margin: 0.5rem 0 1.2rem;
+  font-size: 0.97rem;
+}
+details {
+  border-block: 1px solid #aebebb;
+  padding: 1rem 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+li {
+  margin-bottom: 0.55rem;
+}
+a {
+  color: #075858;
+  text-underline-offset: 0.2em;
+}
+.fine {
+  font-size: 0.9rem;
+}
+@media (max-width: 680px) {
+  .layout {
+    grid-template-columns: 1fr;
+    margin: 1.2rem 0;
+  }
+  figure {
+    max-width: 390px;
+    width: 100%;
+    margin: auto;
+  }
+  button {
+    padding: 0.45rem 0.55rem;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  button,
+  select {
+    border-color: #333;
+  }
+  #board {
+    print-color-adjust: exact;
+  }
+  figure {
+    break-inside: avoid;
+  }
+  details {
+    break-before: page;
+  }
+}
+
+@media (forced-colors: active) {
+  #board {
+    forced-color-adjust: none;
+  }
+}
