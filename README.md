@@ -51,7 +51,7 @@ Rebuilding overwrites the two roll tables and the deck in place. Use a fresh cop
 
 ## Boundaries
 
-The probability model ends as soon as the designated checker reaches a target. It cannot settle move legality for a whole board. The chess diagrams have just three pieces and three candidate moves each. Their distribution reflects deliberate lesson design. No win-rate, player-skill or fairness claims follow from these tables. Report a suspected error with the layout ID and dice or the puzzle date and move. Avoid sharing names, account details or game histories.
+In **Which rolls reach the blot?**, the probability model ends as soon as the designated checker reaches a target. It cannot settle move legality for a whole board. **Last Exit** offers three candidate moves for each three-piece chess diagram. Those examples reflect deliberate lesson design. No win-rate, player-skill or fairness claims follow from these tables. Report a suspected error with the layout ID and dice or the puzzle date and move. Avoid sharing names, account details or game histories.
 
 Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits](CREDITS.md) for attribution and dependency details.
 
@@ -73,4 +73,4 @@ Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits]
 | [Deux dés, deux chemins](fr/README.md) · Français | Lancer `python3 fr/toutes.py` et comparer les grilles obtenues en interdisant le 2 puis le 3. | Deux grilles à 16 succès, deux cellules différentes. Contrôle de 147 420 lancers. |
 | [Wenn der letzte Zug fehlt](event-audit/README.md) · Deutsch | Die unabhängige Soll-Liste mit einem Ereignisprotokoll in DuckDB verbinden und fehlende Schritte von Wiederholungen trennen. | Drei von sieben Abläufen lassen sich eindeutig rekonstruieren. |
 
-The [mobility study](mobility/) is a self-published experiment with synthetic positions. Its baselines illustrate how a train/test split changes what a reported score means. No player telemetry was used.
+The [mobility study](https://poyeshsoftware.github.io/board-study-lab/mobility/) is a self-published experiment with synthetic positions. Its baselines illustrate how a train/test split changes what a reported score means. No player telemetry was used.
