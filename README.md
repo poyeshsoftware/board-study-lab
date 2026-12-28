@@ -11,6 +11,16 @@ What changes when one more landing point closes? Can a king be trapped and still
 | Which rolls reach the blot? | Can two different move orders count as just one outcome? | [Change the blocks](https://poyeshsoftware.github.io/board-study-lab/rolls/) | [Worksheet, solution and data dictionary](rolls/README.md) |
 | Last Exit | Which of three legal moves leaves the other king with no move and no check? | [Today's puzzle](https://poyeshsoftware.github.io/board-study-lab/escape/) | [Example, composition method and verification](escape/README.md) |
 
+## Run a club night
+
+| Task | Start here | Try this check |
+|---|---|---|
+| Set the schedule | [Club Clock Planner](clock/README.md) | Compare a 40-turn estimate with 60 turns and check the room deadline. |
+| Keep the scores | [Calc scorebook](scorebook/README.md) | Change Chess C9 from 3 to 1 in the example and find both rows marked Fix. |
+| Teach a corner position | [The last three squares](corner/README.md) | Explain why the queen is protected on b7 but can be captured on a7. |
+| Draw a teaching aid | [Study marks](marks/README.md) and [Board Proof](proof/README.md) | Rotate the example with upright text and check both axes. |
+| Compare schedules | [Club Night](club-night/README.md) and [ranking recovery](attendance/README.md) | Compare the longest wait with the median. Then ask what a minimum-games rule hides. |
+
 ## For a club or a classroom
 
 Start with paper. Label the dice A and B. Ask half the group to count outcomes and half to draw possible routes. When their answers disagree, let one group point to a square in the 6 × 6 table and the other show both paths it represents. Then close point 2 and repeat. The distinction between an outcome and a way of using that outcome is the whole lesson.
@@ -52,6 +62,10 @@ Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits]
 [Which choices were counted?](choices/README.md) compares 9,442 legal chess moves with the choices selected for a quiz. It also shows how to reconstruct the 36 ordered dice outcomes from 21 rows of backgammon data.
 
 ## Programming workshops
+
+[Which rolls survive?](crossing/README.md) isolates the effect of closing a landing point.
+[The hit that disappears](blot/README.md) gives a separate Dash exercise with four cases.
+[Quatre positions pour huit chemins](chemins/README.md) explains in French how several paths can reach one position.
 
 | Exercise | What to try | Acceptance check |
 |---|---|---|
