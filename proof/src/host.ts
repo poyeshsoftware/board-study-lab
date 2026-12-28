@@ -13,23 +13,20 @@ function hasVisibleText(s: Shape) {
   );
 }
 function solid(s: Shape) {
+  // A new Penpot shape can omit opacity until the user edits the default.
+  if (hidden(s) || (s.opacity ?? 1) !== 1)
+    throw new Error("Show both layers and set each layer opacity to 100%.");
+  if (s.blendMode !== "normal")
+    throw new Error("Set the blend mode of both layers to Normal.");
   const f = s.fills;
-  if (
-    hidden(s) ||
-    s.opacity !== 1 ||
-    f === "mixed" ||
-    f.length !== 1 ||
-    !f[0].fillColor ||
-    (f[0].fillOpacity ?? 1) !== 1 ||
-    f[0].fillColorGradient ||
-    f[0].fillImage ||
-    s.blendMode !== "normal"
-  ) {
-    throw new Error(
-      "Select two visible, opaque shapes with single solid fills in normal blend mode. Inspect gradients and images manually.",
-    );
-  }
-  return f[0].fillColor;
+  if (f === "mixed" || !f || f.length !== 1)
+    throw new Error("Choose two shapes with exactly one fill each.");
+  const fill = f[0];
+  if (!fill.fillColor || fill.fillColorGradient || fill.fillImage)
+    throw new Error("Choose solid colors. Inspect gradients and images manually.");
+  if ((fill.fillOpacity ?? 1) !== 1)
+    throw new Error("Set each fill opacity to 100% before comparing swatches.");
+  return fill.fillColor;
 }
 function read(flipped: boolean): Advice {
   const shapes = penpot.selection;

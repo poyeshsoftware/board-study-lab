@@ -106,8 +106,20 @@ test("Reader contract, mixed fills, gradient fallback and direct child geometry"
   assert.match(go().headline, /Review/);
   penpot.selection = [shape, { ...shape, fills: [{ fillColor: "#ffffff" }] }];
   assert.match(go().headline, /21.000/);
+  for (const opacity of [null, undefined, 1]) {
+    penpot.selection = [
+      { ...shape, opacity, fills: [{ fillColor: "#b1b2b5" }] },
+      { ...shape, opacity, fills: [{ fillColor: "#b1b2b5" }] },
+    ];
+    assert.match(go().headline, /1.000 to 1/);
+  }
   for (const extra of [
     { blendMode: "darken" },
+    { opacity: NaN },
+    { opacity: 0 },
+    { fills: [] },
+    { fills: [{ fillColor: "#000000", fillImage: {} }] },
+    { fills: [{ fillColor: "#000000" }, { fillColor: "#ffffff" }] },
     { opacity: 0.99 },
     { fills: "mixed" },
     { fills: [{ fillColor: "#ff0000", fillColorGradient: {} }] },
