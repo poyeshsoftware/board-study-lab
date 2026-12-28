@@ -1,0 +1,44 @@
+# Board Study Lab
+
+What changes when one more landing point closes? Can a king be trapped and still draw? Two small experiments let students make a prediction, inspect a counterexample and reconstruct the answer without an account. Everything needed to play works offline.
+
+[Open the lab](https://poyeshsoftware.github.io/board-study-lab/) · [Get the complete source and tables](https://github.com/poyeshsoftware/board-study-lab/archive/refs/heads/main.zip) · [Reuse and credits](CREDITS.md)
+
+| Activity | Starting question | Try now | Teaching materials |
+|---|---|---|---|
+| Which rolls reach the blot? | Can two different move orders count as just one outcome? | [Change the blocks](https://poyeshsoftware.github.io/board-study-lab/rolls/) | [Worksheet, solution and data dictionary](rolls/README.md) |
+| Last Exit | Which of three legal moves leaves the other king with no move and no check? | [Today's puzzle](https://poyeshsoftware.github.io/board-study-lab/escape/) | [Example, composition method and verification](escape/README.md) |
+
+## For a club or a classroom
+
+Start with paper. Label the dice A and B. Ask half the group to count outcomes and half to draw possible routes. When their answers disagree, let one group point to a square in the 6 × 6 table and the other show both paths it represents. Then close point 2 and repeat. The distinction between an outcome and a way of using that outcome is the whole lesson.
+
+For a second station, share the [first chess puzzle](https://poyeshsoftware.github.io/board-study-lab/escape/#2026-12-28). One student names a move and their partner must either produce a safe reply or explain why each escape is covered. Swap roles, turn the board round and try again. A learner can use the move choices and the written list of covered squares without reading the diagram.
+
+The lab is a project of Poyesh Software, the developer of [Boardgammon](https://boardgammon.com/) and [Chess Moment](https://boardgammon.com/chess/). The links in the exercises lead to the relevant rules. No game installation, membership or player data is involved.
+
+## Reproduce the results
+
+Download and extract the source. Open `rolls/index.html` or `escape/index.html` directly, or serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1`. The Python audit uses a different representation than the move generator. Run the first two commands without installing any packages.
+
+```sh
+python3 rolls/generate.py
+python3 tests/verify_chess.py
+# Optional build dependency for regenerating the deck
+python3 -m venv .venv
+.venv/bin/python -m pip install chess==2.0.0
+.venv/bin/python escape/compose.py
+python3 tests/verify_chess.py
+# Optional interactive tests with Node 22.12+ or 24
+npm install --no-save --package-lock=false jsdom@27.4.0
+node tests/rolls.cjs
+node tests/chess.cjs
+```
+
+Rebuilding overwrites the two roll tables and the deck in place. Use a fresh copy. The chess recipe was tested with CPython 3.12. For strict comparisons pin the interpreter and chess package. The browser test reads the exported files and compares every candidate path, open path and classification. It also checks edge-clamping and orientation on all 64 squares in both views. The tests exercise DOM state in jsdom. They do not measure screen reader or real-device usability.
+
+## Boundaries
+
+The probability model ends as soon as the designated checker reaches a target. It cannot settle move legality for a whole board. The chess diagrams have just three pieces and three candidate moves each. Their distribution reflects deliberate lesson design. No win-rate, player-skill or fairness claims follow from these tables. Report a suspected error with the layout ID and dice or the puzzle date and move. Avoid sharing names, account details or game histories.
+
+Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits](CREDITS.md) for attribution and dependency details.

@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{--ink:#172a38;--sea:#0e625c;--line:#c8cec8;--paper:#f8f6f0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(980px,94%);margin:0 auto;padding:24px 8px}
+header,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:14px}
+a{color:var(--sea);text-underline-offset:.2em}
+header a,.label,#issue{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750}
+h1{font:normal clamp(3.2rem,7vw,5.6rem)/1 Georgia,serif;letter-spacing:-.06em;margin:28px 0 8px}
+h1 span,.legend b{color:#b13c26}
+.intro{font-size:clamp(1.05rem,2.4vw,1.3rem);margin:0 0 26px;max-width:680px}
+.two{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(16px,4vw,48px);align-items:start}
+.panel{padding:clamp(16px,3vw,30px);border:1px solid var(--line);background:white;border-radius:20px;box-shadow:0 4px 0 #172a3810}
+.label{margin-bottom:14px;color:var(--sea)}
+button,input{cursor:pointer;background:transparent;color:inherit;border:1px solid #87938d;border-radius:9px;padding:8px 11px;font:inherit;font-size:.88rem;font-weight:560}
+input{max-width:100%}#position{width:100%;font-family:monospace}
+button:hover{background:#e8eee8}
+:focus-visible{outline:3px solid #2a57dc;outline-offset:3px;z-index:5}
+#choices button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;margin-bottom:12px;padding:13px;font-size:1.03rem;border-color:var(--line)}
+#choices button[aria-pressed=true]{color:white;background:var(--sea)}
+#choices small{font-size:.75rem}
+.grid{margin:13px auto 0;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;overflow:hidden}
+.grid button{font-family:"DejaVu Sans","Apple Symbols","Segoe UI Symbol",serif;font-size:clamp(20px,4.4vw,43px);position:relative;line-height:1;border:0;border-radius:0;padding:0;background:#f2dfbd;display:grid;place-items:center}
+.grid button.dark{background:#7fa7a1}
+.grid button:focus-visible{outline-offset:-3px}
+.grid .white{color:white;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink)}
+.grid i{position:absolute;font:650 clamp(8px,1.2vw,11px) system-ui;bottom:1px;left:2px;color:var(--ink)}
+.grid em{position:absolute;right:2px;top:2px;font:bold 17px/1 system-ui;color:#8f2315;background:#fff9;border-radius:6px;padding:1px}
+.grid .free em,.legend span{color:#005a45}
+.grid .moved{box-shadow:inset 0 0 0 4px #de8827}
+#feedback p{font-size:1.03rem}
+#pieces,.legend,.archive p,footer{font-size:.91rem}
+details,footer,.archive{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 0}
+summary{font-weight:680;cursor:pointer}
+#covers p{margin:7px 0;font-size:.92rem}
+@media(max-width:720px){.two{grid-template-columns:1fr}.grid{max-width:460px}.grid button{font-size:min(8.7vw,44px)}main{padding:16px 3px}.controls{gap:5px}.controls button{padding:7px;font-size:.81rem}header{font-size:.74rem}.intro{margin-bottom:16px}}
+@media print{.controls,footer,details,.archive,.legend{display:none}.two{grid-template-columns:1.15fr 1fr}.grid{print-color-adjust:exact}.grid button{border:1px solid #999;font-size:28px}.grid .white{color:black;text-shadow:none}.panel{box-shadow:none}}

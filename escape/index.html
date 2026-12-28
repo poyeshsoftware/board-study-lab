@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Exit · A daily stalemate puzzle</title>
+<meta name="description" content="One chess puzzle a day, three legal moves and one accidental draw. Inspect every escape square, flip the board and explore the archive.">
+<link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><a href="../">Board Study Lab</a><span id="issue"></span></header>
+<h1>Last Exit<span>.</span></h1>
+<p class="intro">White to move. Which choice leaves Black <strong>without a move and out of check</strong>? Look for the accidental draw.</p>
+<div class="two"><section>
+<div class="controls"><button id="flip">Flip board</button><button id="start">Starting position</button><button id="fen">Show FEN</button></div>
+<div class="grid" id="board" role="group" aria-label="Chessboard. Arrow keys move by square."></div>
+<p id="pieces"></p><input id="position" aria-label="Starting FEN" hidden readonly>
+<p class="legend"><span>●</span> Legal reply &nbsp; <b>×</b> Guarded square</p>
+</section>
+<section class="panel"><div class="label" id="status">Choose a move</div>
+<div id="choices"></div>
+<div class="controls"><button id="hint">Hint</button><button id="reveal">Show solution</button></div>
+<div role="status" id="feedback"></div>
+<details id="why"><summary>Why each square matters</summary><div id="covers"></div></details>
+</section></div>
+<section class="archive"><div class="controls"><label for="day">Archive</label><input id="day" type="date"><button id="today">Today</button><button id="prev" aria-label="Previous puzzle">←</button><button id="next" aria-label="Next puzzle">→</button><button id="print">Print this puzzle</button></div><p>Everyone gets the same puzzle at midnight UTC. The cycle lasts 366 days. The calendar also works offline. Save a dated link to return to a particular diagram.</p></section>
+<details><summary>How to play with a partner</summary><p>First name the black king’s neighboring squares. For each choice, one person looks for a legal reply while the other names the white piece that rules it out. A capture counts if the king would be safe after taking the piece. Only after testing all the neighbors, check whether White attacks the king itself.</p><p>If the king is attacked and cannot move, it is checkmate. A safe king with no move is stalemate here because Black has no other pieces. Try the wrong answers too. The diagrams identify the reply a move allows. These are composed examples, and there may be other stalemates outside the three choices.</p></details>
+<footer>For the rule and more examples, see the <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/">Chess Moment lesson on checkmate and stalemate</a>. To try a full game, open <a href="https://boardgammon.com/chess/">Chess Moment</a>.<br><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/escape">Composition and tests</a> · Poyesh Software · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main><script src="deck.js"></script><script src="play.js"></script></body></html>
