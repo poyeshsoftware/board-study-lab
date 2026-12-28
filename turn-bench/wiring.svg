@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260"><title>Turn Bench on Arduino Uno R3. Proposed wiring. All timing results are simulated.</title>
+<rect x="0" y="0" width="1800" height="1260" rx="0" fill="#f8f6ef"/>
+<rect x="0" y="0" width="1800" height="198" rx="0" fill="#112936"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="77" y="70" text-anchor="start" font-weight="700" font-size="27" fill="#86e5cd">TURN BENCH      /      PROPOSED WIRING      /      SIMULATION STUDY</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="74" y="146" text-anchor="start" font-weight="750" font-size="59" fill="#f8f6ef">Three inputs and three indicator lamps</text>
+<rect x="645" y="264" width="510" height="754" rx="28" fill="#036452"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="366" text-anchor="middle" font-weight="700" font-size="48" fill="#f8f6ef">UNO R3</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="494" text-anchor="middle" font-weight="600" font-size="31" fill="#f8f6ef">ATmega328P</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="540" text-anchor="middle" font-weight="500" font-size="30" fill="#f8f6ef">16 MHz</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="674" text-anchor="middle" font-weight="600" font-size="28" fill="#f8f6ef">D2–4 and D7</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="715" text-anchor="middle" font-weight="500" font-size="28" fill="#f8f6ef">use internal</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="756" text-anchor="middle" font-weight="500" font-size="28" fill="#f8f6ef">pull-ups</text>
+<path d="M645 386H418 M290 386H146v35" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M290 386l107 -47" stroke="#a53918" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="290" cy="386" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<circle cx="418" cy="386" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<path d="M146 421v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="725" y="398" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D2</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="214" y="306" text-anchor="start" font-weight="700" font-size="32" fill="#112936">Left finishes a turn</text>
+<path d="M645 566H418 M290 566H146v35" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M290 566l107 -47" stroke="#a53918" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="290" cy="566" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<circle cx="418" cy="566" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<path d="M146 601v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="725" y="578" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D3</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="214" y="486" text-anchor="start" font-weight="700" font-size="32" fill="#112936">Right finishes a turn</text>
+<path d="M645 746H418 M290 746H146v35" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M290 746l107 -47" stroke="#a53918" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="290" cy="746" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<circle cx="418" cy="746" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<path d="M146 781v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="725" y="758" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D4</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="214" y="666" text-anchor="start" font-weight="700" font-size="32" fill="#112936">Start, pause or resume</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="214" y="855" text-anchor="start" font-weight="700" font-size="32" fill="#112936">Replay at reset only</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="214" y="893" text-anchor="start" font-weight="500" font-size="26" fill="#345b66">Open for a normal game</text>
+<path d="M645 939H401 M308 939H146v16" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="401" cy="939" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<circle cx="308" cy="939" r="9" fill="#f8f6ef" stroke="#112936" stroke-width="5"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="725" y="951" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D7</text>
+<path d="M146 955v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1073" y="400" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D8</text>
+<path d="M1155 388H1221 m122 0H1474m66 0H1662v36" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1221 388v-19h122v38h-122Z" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1282" y="342" text-anchor="middle" font-weight="600" font-size="29" fill="#345b66">1 kΩ</text>
+<path d="M1474 354V422L1540 388Z" stroke="#112936" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#112936"/>
+<path d="M1540 351v74" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1503 335l30 -31m-16 0h16v16" stroke="#a53918" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1535 335l30 -31m-16 0h16v16" stroke="#a53918" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1662 424v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1505" y="473" text-anchor="middle" font-weight="600" font-size="30" fill="#112936">Left active</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1073" y="634" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D9</text>
+<path d="M1155 622H1221 m122 0H1474m66 0H1662v36" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1221 622v-19h122v38h-122Z" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1282" y="576" text-anchor="middle" font-weight="600" font-size="29" fill="#345b66">1 kΩ</text>
+<path d="M1474 588V656L1540 622Z" stroke="#112936" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#112936"/>
+<path d="M1540 585v74" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1503 569l30 -31m-16 0h16v16" stroke="#a53918" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1535 569l30 -31m-16 0h16v16" stroke="#a53918" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1662 658v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1505" y="707" text-anchor="middle" font-weight="600" font-size="30" fill="#112936">Right active</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1073" y="868" text-anchor="middle" font-weight="700" font-size="36" fill="#f8f6ef">D10</text>
+<path d="M1155 856H1221 m122 0H1474m66 0H1662v36" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1221 856v-19h122v38h-122Z" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1282" y="810" text-anchor="middle" font-weight="600" font-size="29" fill="#345b66">1 kΩ</text>
+<path d="M1474 822V890L1540 856Z" stroke="#112936" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#112936"/>
+<path d="M1540 819v74" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1503 803l30 -31m-16 0h16v16" stroke="#a53918" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1535 803l30 -31m-16 0h16v16" stroke="#a53918" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M1662 892v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1505" y="941" text-anchor="middle" font-weight="600" font-size="30" fill="#112936">Stopped</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="900" y="989" text-anchor="middle" font-weight="600" font-size="29" fill="#f8f6ef">GND</text>
+<path d="M900 1018v12" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M900 1030v21m-32 0h64m-52 12h40m-29 12h18" stroke="#112936" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M79 1106H1721" stroke="#b5c3c0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="80" y="1161" text-anchor="start" font-weight="600" font-size="31" fill="#112936">All grounds are common. Use normally open switches. Connect each LED cathode toward GND.</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="80" y="1210" text-anchor="start" font-weight="500" font-size="29" fill="#345b66">USB supplies power and serial at 115200 baud. D7 selects the time scale. It does not generate presses.</text>
+</svg>

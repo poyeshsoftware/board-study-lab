@@ -31,6 +31,8 @@ The recorded run used Arduino CLI 1.6.1, the AVR 1.8.8 core, Node 24 and AVR8js 
 
 ## Connect a real board if you have one
 
+![Proposed input switches, D7 jumper and three separate indicator resistors](wiring.svg)
+
 The wiring table describes a proposed bench test. All results above come from simulation. Disconnect power before changing connections. Use normally open momentary switches and the Uno's internal pull-ups. No external voltage is needed on any input.
 
 | Uno R3 pin | Connection | Function |
