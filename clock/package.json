@@ -1,0 +1,42 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "club-clock-planner",
+  "title": "Club Clock Planner",
+  "description": "Estimate round start times, clock budgets and breaks for a two-player club event.",
+  "private": true,
+  "author": "poyeshsoftware",
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "icon": "clock.png",
+  "categories": [
+    "Productivity",
+    "Utilities"
+  ],
+  "commands": [
+    {
+      "name": "plan",
+      "title": "Plan Club Rounds",
+      "description": "Calculate a copyable local schedule with increment, delay or fixed clocks",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "build:web": "esbuild web.ts --bundle --target=es2020 --outfile=public/plan.js"
+  },
+  "dependencies": {
+    "@raycast/api": "2.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.3",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,162 @@
+"use strict";
+(() => {
+  // src/clock.ts
+  function whole(label, value, min, max) {
+    if (typeof value !== "string" || !/^[0-9]{1,5}$/.test(value.trim()) || Number(value) < min || Number(value) > max) {
+      throw new Error(
+        label + " must be a whole number from " + min + " to " + max
+      );
+    }
+    return Number(value);
+  }
+  function parseClock(value) {
+    const match = typeof value === "string" && /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(value.trim());
+    if (!match) throw new Error("Enter a 24-hour time such as 09:30 or 18:00");
+    return Number(match[1]) * 3600 + Number(match[2]) * 60;
+  }
+  function two(v) {
+    return String(v).padStart(2, "0");
+  }
+  function at(seconds) {
+    const day = Math.floor(seconds / 86400);
+    return [
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60
+    ].map(two).join(":") + (day ? " (+" + day + "d)" : "");
+  }
+  function span(n) {
+    return Math.floor(n / 3600) + "h " + two(Math.floor(n / 60) % 60) + "m " + two(n % 60) + "s";
+  }
+  function makePlan(input) {
+    const start = parseClock(input.start);
+    const rounds = whole("Rounds", input.rounds, 1, 24);
+    const perSide = whole("Base minutes", input.base, 1, 240) * 60;
+    const bonus = whole("Added seconds", input.bonus, 0, 180);
+    const turns = whole("Moves per player", input.moves, 1, 300);
+    const pause = whole("Break minutes", input.pause, 0, 120) * 60;
+    const buffer = whole("Buffer minutes", input.buffer, 0, 60) * 60;
+    if (!["increment", "delay", "fixed"].includes(input.mode))
+      throw new Error("Choose a clock mode");
+    if (input.mode === "fixed" && bonus !== 0)
+      throw new Error("Set added seconds to zero for a fixed clock");
+    const extra = 2 * turns * bonus;
+    const base = 2 * perSide;
+    const clock = base + extra;
+    const block = clock + buffer;
+    const finish = start + rounds * block + (rounds - 1) * pause;
+    const times = Array.from({ length: rounds }, (_, i) => {
+      const from = start + i * (block + pause);
+      return { start: from, playEnd: from + clock, end: from + block };
+    });
+    let close = null;
+    if ((input.closing ?? "").trim()) {
+      close = parseClock(input.closing);
+      if (close <= start) close += 86400;
+    }
+    const slack = close === null ? null : close - finish;
+    const warning = slack === null ? "No room deadline set" : slack === 0 ? "Exact fit. No time in reserve" : slack > 0 ? span(slack) + " left before closing" : span(-slack) + " past closing";
+    const method = input.mode === "delay" ? "Simple delay" : input.mode === "fixed" ? "Fixed clock" : "Increment";
+    const note = input.mode === "delay" ? "Delay applies only during each turn. Unused seconds expire." : input.mode === "increment" ? "Assumes one credit per planned turn. Longer games can exceed this budget." : "Fixed base per player. There is no added turn time.";
+    const text = [
+      "Club rounds | " + method + " | " + perSide / 60 + " min each" + (input.mode === "fixed" ? "" : ", " + bonus + " s \xD7 " + turns + " turns each"),
+      "Round | Start | Clock budget ends | Buffer ends",
+      ...times.map(
+        (r, i) => [i + 1, at(r.start), at(r.playEnd), at(r.end)].join(" | ")
+      ),
+      "Break between rounds \xB7 " + span(pause) + " | Buffer each round \xB7 " + span(buffer),
+      "Elapsed \xB7 " + span(finish - start) + (close === null ? "" : " | Closing \xB7 " + at(close)),
+      warning,
+      note,
+      "Planning estimate in local time. No clock changes included."
+    ].join("\n");
+    return {
+      start,
+      finish,
+      base,
+      extra,
+      clock,
+      block,
+      times,
+      close,
+      slack,
+      warning,
+      method,
+      note,
+      text
+    };
+  }
+
+  // web.ts
+  function get(id) {
+    return document.getElementById(id);
+  }
+  var form = get("form");
+  var plain = get("plain");
+  var field = (name) => form.elements.namedItem(name);
+  function refresh() {
+    get("feedback").textContent = "";
+    plain.hidden = true;
+    const fixed = field("mode").value === "fixed";
+    field("bonus").disabled = fixed;
+    field("moves").disabled = fixed;
+    for (const name of ["bonus", "moves"])
+      field(name).closest("label").hidden = fixed;
+    const values = Object.fromEntries(new FormData(form).entries());
+    if (fixed) {
+      values.bonus = "0";
+      values.moves = "1";
+    }
+    try {
+      const p = makePlan(values);
+      get("error").textContent = "";
+      get("report").hidden = false;
+      get("finish").textContent = at(p.finish);
+      get("deadline").textContent = p.warning + (p.close === null ? "" : " \xB7 " + at(p.close));
+      get("deadline").classList.toggle("late", p.slack !== null && p.slack < 0);
+      get("subtitle").textContent = p.method + " \xB7 " + values.base + " min per side" + (fixed ? "" : " + " + values.bonus + " s \xD7 " + values.moves + " turns per side") + ". Each round includes " + values.buffer + " min for reset. Breaks take " + values.pause + " min.";
+      get("note").textContent = p.note + " Total time including the final reset is " + span(p.finish - p.start) + ". No clock changes included.";
+      get("lines").replaceChildren(
+        ...p.times.map((row, i) => {
+          const tr = document.createElement("tr");
+          [String(i + 1), at(row.start), at(row.playEnd), at(row.end)].forEach(
+            (value, k) => {
+              const cell = document.createElement(k === 0 ? "th" : "td");
+              if (k === 0) cell.setAttribute("scope", "row");
+              cell.textContent = value;
+              tr.appendChild(cell);
+            }
+          );
+          return tr;
+        })
+      );
+      plain.value = p.text;
+    } catch (e) {
+      get("error").textContent = e instanceof Error ? e.message : "Check the values";
+      get("report").hidden = true;
+      plain.value = "";
+    }
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    refresh();
+    get("error").textContent ? get("error").scrollIntoView() : get("report").scrollIntoView();
+  });
+  form.addEventListener("input", refresh);
+  get("restore").addEventListener("click", () => {
+    form.reset();
+    refresh();
+  });
+  get("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(plain.value);
+      get("feedback").textContent = "Schedule copied.";
+    } catch {
+      plain.hidden = false;
+      plain.select();
+      get("feedback").textContent = "Select and copy the schedule below.";
+    }
+  });
+  get("print").addEventListener("click", () => window.print());
+  refresh();
+})();

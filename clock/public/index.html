@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Club Clock Planner · Round times and breaks</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="plan.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>TABLE NOTES &nbsp; / &nbsp; CLUB ORGANIZER</span>
+        <h1>When do we finish?</h1>
+        <p>
+          Budget both clocks at one table, add time for results and see what
+          fits before the room closes.
+        </p>
+      </header>
+      <div id="layout">
+        <form id="form" novalidate>
+          <fieldset>
+            <legend>Club night</legend>
+            <label
+              >Start in 24-hour time<input
+                name="start"
+                value="18:30"
+                maxlength="5"
+            /></label>
+            <label
+              >Room closes, optional<input
+                name="closing"
+                value="20:15"
+                maxlength="5"
+            /></label>
+            <p>An equal or earlier closing time means tomorrow.</p>
+            <label
+              >Rounds<input name="rounds" inputmode="numeric" value="5"
+            /></label>
+            <label
+              >Break between rounds, min<input
+                name="pause"
+                inputmode="numeric"
+                value="5"
+            /></label>
+            <label
+              >Reset after each, min<input
+                name="buffer"
+                inputmode="numeric"
+                value="2"
+            /></label>
+          </fieldset>
+          <fieldset>
+            <legend>Time control</legend>
+            <label
+              >Mode<select name="mode">
+                <option value="increment">Increment</option>
+                <option value="delay">Simple delay</option>
+                <option value="fixed">Fixed</option>
+              </select></label
+            >
+            <label
+              >Minutes per side<input name="base" inputmode="numeric" value="5"
+            /></label>
+            <label
+              >Added seconds per turn<input
+                name="bonus"
+                inputmode="numeric"
+                value="3"
+            /></label>
+            <label
+              >Turns per player<input
+                name="moves"
+                inputmode="numeric"
+                value="40"
+            /></label>
+          </fieldset>
+          <button type="submit">Calculate</button>
+          <button type="button" id="restore" class="secondary">Reset</button>
+        </form>
+        <div>
+          <p id="error" role="alert"></p>
+          <section id="report" hidden>
+            <span>ESTIMATED FINISH</span>
+            <h2 id="finish" aria-live="polite"></h2>
+            <strong id="deadline"></strong>
+            <p id="subtitle"></p>
+            <table>
+              <caption>
+                Round schedule in local time
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">No.</th>
+                  <th scope="col">Start</th>
+                  <th scope="col">Play ends</th>
+                  <th scope="col">Reset ends</th>
+                </tr>
+              </thead>
+              <tbody id="lines"></tbody>
+            </table>
+            <p id="note"></p>
+            <button type="button" id="copy">Copy schedule</button>
+            <button type="button" id="print" class="secondary">Print</button>
+            <p id="feedback" role="status"></p>
+            <textarea
+              id="plain"
+              aria-label="Plain text for copying"
+              hidden
+              readonly
+            ></textarea>
+          </section>
+          <noscript
+            >Enable JavaScript to calculate or use the worked example below.</noscript
+          >
+        </div>
+      </div>
+      <footer>
+        <h3>Why count both players?</h3>
+        <p>
+          With five minutes and a three-second increment, 40 turns each give 10
+          minutes of base time and four minutes of credit. Reserve 14 minutes
+          for play. A simple delay of the same length gives the same planning
+          budget, but a quick move forfeits unused delay. The actual game can
+          finish earlier. Extra moves can overrun either estimate.
+        </p>
+        <p>
+          The last reset counts. Breaks only occur between rounds. All tables
+          start together. For a clock change, a multi-stage event or staggered
+          pairings, check the plan by hand.
+        </p>
+        <a
+          href="https://github.com/poyeshsoftware/board-study-lab/tree/main/clock"
+          >Worked examples and source</a
+        >
+        <p>
+          For help choosing a format, read
+          <a href="https://boardgammon.com/blog/chess/blitz-vs-rapid-chess/"
+            >how blitz and rapid time controls differ</a
+          >. Our team at Poyesh Software develops Chess Moment.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
