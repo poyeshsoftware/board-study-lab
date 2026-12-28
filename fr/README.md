@@ -64,4 +64,21 @@ Le second script vérifie les totaux de 3 796 configurations. Un désaccord in
 
 Le [cahier interactif](https://poyeshsoftware.github.io/board-study-lab/rolls/) permet de regarder le détail d’un lancer, puis d’imprimer une grille vierge. Pour aller plus loin, le [jeu d’essai sur les tours complets](https://github.com/poyeshsoftware/board-study-lab/tree/main/turns) réintroduit un deuxième pion et les contraintes de priorité. La différence entre un chemin dégagé et un coup légal devient alors mesurable.
 
+## Deux grilles à départager
+
+Deux équipes annoncent le même résultat de 16 sur 36. La première a bloqué la case 2 et la seconde la case 3. Ont-elles coché les mêmes cases de leur tableau ? Avant de regarder la réponse, essayez de nommer les deux cellules qui diffèrent.
+
+| Cases interdites | Lancers réussis | Chemins encore ouverts |
+|---|---:|---:|
+| Aucune | 17 | 21 |
+| 2 | 16 | 18 |
+| 3 | 16 | 20 |
+| 2 et 4 | 14 | 16 |
+
+Le double 2 exige de passer par 2 et 4. Le double 3 exige de passer par 3. Interdire 2 fait disparaître le premier et interdire 3 fait disparaître le second. Le nombre de lancers est identique. Pour les deux lancers ordonnés 2–4 et 4–2, la première équipe a perdu une possibilité de trajet à chaque fois. De là viennent les deux chemins d’écart.
+
+Pour vérifier les cases une par une, lancez `python3 toutes.py` depuis le répertoire `fr`. Le [programme de contrôle](https://github.com/poyeshsoftware/board-study-lab/blob/main/fr/toutes.py) simule chaque déplacement jusqu’au premier obstacle, au dépassement ou à la réussite. Il vérifie aussi la symétrie du tableau quand les deux dés échangent leur rôle. Un changement de signe, une inversion de colonnes ou une mauvaise prise en compte des doubles peut échapper à la seule comparaison des totaux.
+
+Ce contrôle va plus loin que le fichier CSV. Pour une distance de douze, onze cases intermédiaires peuvent chacune être fermées ou ouvertes. On obtient 2 048 configurations rien que pour cette distance. Pour les distances de 1 à 12, la somme des puissances de deux vaut 4 095. À raison de 36 lancers par grille, le programme vérifie 147 420 résultats, y compris les configurations qui comptent plus de sept cases fermées.
+
 *Atelier libre de Poyesh Software, qui développe Boardgammon. Le texte et les programmes ont été produits avec l’aide d’une IA. Les calculs sont déterministes et reproductibles. Code MIT, support pédagogique CC BY 4.0.*

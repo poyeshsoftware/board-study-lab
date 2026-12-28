@@ -46,3 +46,13 @@ Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits]
 ## Next experiments
 
 [Who gets e5?](opposition/README.md) compares all six first moves in a pawn ending. [Can you legally play that hit?](turns/README.md) tests two full-turn rules across 43,200 roll decisions.
+
+## Programming workshops
+
+| Exercise | What to try | Acceptance check |
+|---|---|---|
+| [Arrow keys after a rotation](keyboard/README.md) · English | Check visual movement independently of the handler’s chess coordinates. Introduce a faulty orientation flag to make sure the test responds. | 512 correct transitions, 256 mismatches in the deliberately faulty comparison. |
+| [Deux dés, deux chemins](fr/README.md) · Français | Lancer `python3 fr/toutes.py` et comparer les grilles obtenues en interdisant le 2 puis le 3. | Deux grilles à 16 succès, deux cellules différentes. Contrôle de 147 420 lancers. |
+| [Wenn der letzte Zug fehlt](event-audit/README.md) · Deutsch | Die unabhängige Soll-Liste mit einem Ereignisprotokoll in DuckDB verbinden und fehlende Schritte von Wiederholungen trennen. | Drei von sieben Abläufen lassen sich eindeutig rekonstruieren. |
+
+The [mobility study](mobility/) is a self-published experiment with synthetic positions. Its baselines illustrate how a train/test split changes what a reported score means. No player telemetry was used.

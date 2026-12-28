@@ -43,4 +43,40 @@ python3 comparer.py ../rolls/layouts.csv
 </code></pre>
 <p>Le second script vérifie les totaux de 3 796 configurations. Un désaccord indique la distance et les obstacles en cause. L’échantillon publié ne contient pas toutes les configurations possibles. Un total exact ne prouve pas non plus que chaque case de la grille a été classée correctement. Deux erreurs en sens opposé pourraient s’annuler.</p>
 <p>Le <a href="https://poyeshsoftware.github.io/board-study-lab/rolls/">cahier interactif</a> permet de regarder le détail d’un lancer, puis d’imprimer une grille vierge. Pour aller plus loin, le <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/turns">jeu d’essai sur les tours complets</a> réintroduit un deuxième pion et les contraintes de priorité. La différence entre un chemin dégagé et un coup légal devient alors mesurable.</p>
+<h2>Deux grilles à départager</h2>
+<p>Deux équipes annoncent le même résultat de 16 sur 36. La première a bloqué la case 2 et la seconde la case 3. Ont-elles coché les mêmes cases de leur tableau ? Avant de regarder la réponse, essayez de nommer les deux cellules qui diffèrent.</p>
+<table>
+<thead>
+<tr>
+<th>Cases interdites</th>
+<th style="text-align: right;">Lancers réussis</th>
+<th style="text-align: right;">Chemins encore ouverts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aucune</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>2 et 4</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>Le double 2 exige de passer par 2 et 4. Le double 3 exige de passer par 3. Interdire 2 fait disparaître le premier et interdire 3 fait disparaître le second. Le nombre de lancers est identique. Pour les deux lancers ordonnés 2–4 et 4–2, la première équipe a perdu une possibilité de trajet à chaque fois. De là viennent les deux chemins d’écart.</p>
+<p>Pour vérifier les cases une par une, lancez <code>python3 toutes.py</code> depuis le répertoire <code>fr</code>. Le <a href="https://github.com/poyeshsoftware/board-study-lab/blob/main/fr/toutes.py">programme de contrôle</a> simule chaque déplacement jusqu’au premier obstacle, au dépassement ou à la réussite. Il vérifie aussi la symétrie du tableau quand les deux dés échangent leur rôle. Un changement de signe, une inversion de colonnes ou une mauvaise prise en compte des doubles peut échapper à la seule comparaison des totaux.</p>
+<p>Ce contrôle va plus loin que le fichier CSV. Pour une distance de douze, onze cases intermédiaires peuvent chacune être fermées ou ouvertes. On obtient 2 048 configurations rien que pour cette distance. Pour les distances de 1 à 12, la somme des puissances de deux vaut 4 095. À raison de 36 lancers par grille, le programme vérifie 147 420 résultats, y compris les configurations qui comptent plus de sept cases fermées.</p>
 <p><em>Atelier libre de Poyesh Software, qui développe Boardgammon. Le texte et les programmes ont été produits avec l’aide d’une IA. Les calculs sont déterministes et reproductibles. Code MIT, support pédagogique CC BY 4.0.</em></p></article><footer><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/fr">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer></main></html>
