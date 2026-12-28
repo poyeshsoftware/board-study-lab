@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Board Proof · Coordinates and contrast</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>BOARD PROOF &nbsp; / &nbsp; 01</header>
+      <h1>Check a diagram</h1>
+      <label for="orientation">Player at bottom</label>
+      <select id="orientation">
+        <option>White</option>
+        <option>Black</option>
+      </select>
+      <div id="inside" hidden>
+        <p>
+          Select one board with a single set of file and rank labels as direct
+          children, or select two shapes with solid fills.
+        </p>
+        <button id="read">Check selection</button>
+      </div>
+      <aside aria-live="polite" aria-atomic="true" id="results">
+        <h2 id="heading">Try a check</h2>
+        <div id="strips"></div>
+        <ul id="advice"></ul>
+      </aside>
+      <fieldset>
+        <legend>Test a color pair</legend>
+        <label>Mark<input type="color" id="mark" value="#83949b" /></label>
+        <label>Square<input type="color" id="square" value="#f7efe0" /></label>
+        <button id="pair">Compare fills</button>
+      </fieldset>
+      <fieldset>
+        <legend>Test a label order</legend>
+        <label
+          >Across from left<input
+            type="text"
+            id="files"
+            maxlength="8"
+            value="abdcefgh"
+            spellcheck="false"
+        /></label>
+        <label
+          >Down from top<input
+            type="text"
+            id="ranks"
+            maxlength="8"
+            value="87654321"
+            spellcheck="false"
+        /></label>
+        <button id="check">Check order</button>
+        <p>
+          Use a space for a missing label. Try hgfedcba and 12345678 with Black
+          at the bottom.
+        </p>
+      </fieldset>
+      <footer>
+        <a
+          href="https://github.com/poyeshsoftware/board-study-lab/tree/main/proof"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Worked examples and limits</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

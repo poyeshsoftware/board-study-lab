@@ -1,0 +1,8 @@
+{
+ "name": "Board Proof",
+ "description": "Check coordinate order, frame overflow and solid color pairs on a selected game board.",
+ "version": 2,
+ "code": "host.js",
+ "icon": "proof.png",
+ "permissions": ["content:read"]
+}

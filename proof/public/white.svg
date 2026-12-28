@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+<title>White king c6, queen b6, Black king a8. White at bottom</title><rect width="520" height="520" fill="#ffffff"/>
+<rect id="cell-a8" x="40" y="16" width="58" height="58" fill="#f7efe0"/>
+<circle cx="69" cy="45" r="22" stroke-width="2" fill="#142929" stroke="#142929"/>
+<text x="69" y="53" font-size="26" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold">k</text>
+<rect id="cell-b8" x="98" y="16" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-c8" x="156" y="16" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-d8" x="214" y="16" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-e8" x="272" y="16" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-f8" x="330" y="16" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-g8" x="388" y="16" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-h8" x="446" y="16" width="58" height="58" fill="#9fb9b4"/>
+<text x="20" y="52" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">8</text>
+<text x="69" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">a</text>
+<rect id="cell-a7" x="40" y="74" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-b7" x="98" y="74" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-c7" x="156" y="74" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-d7" x="214" y="74" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-e7" x="272" y="74" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-f7" x="330" y="74" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-g7" x="388" y="74" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-h7" x="446" y="74" width="58" height="58" fill="#f7efe0"/>
+<text x="20" y="110" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">7</text>
+<text x="127" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">b</text>
+<rect id="cell-a6" x="40" y="132" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-b6" x="98" y="132" width="58" height="58" fill="#9fb9b4"/>
+<circle cx="127" cy="161" r="22" stroke-width="2" fill="#ffffff" stroke="#142929"/>
+<text x="127" y="169" font-size="26" text-anchor="middle" fill="#142929" font-family="sans-serif" font-weight="bold">Q</text>
+<rect id="cell-c6" x="156" y="132" width="58" height="58" fill="#f7efe0"/>
+<circle cx="185" cy="161" r="22" stroke-width="2" fill="#ffffff" stroke="#142929"/>
+<text x="185" y="169" font-size="26" text-anchor="middle" fill="#142929" font-family="sans-serif" font-weight="bold">K</text>
+<rect id="cell-d6" x="214" y="132" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-e6" x="272" y="132" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-f6" x="330" y="132" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-g6" x="388" y="132" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-h6" x="446" y="132" width="58" height="58" fill="#9fb9b4"/>
+<text x="20" y="168" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">6</text>
+<text x="185" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">c</text>
+<rect id="cell-a5" x="40" y="190" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-b5" x="98" y="190" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-c5" x="156" y="190" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-d5" x="214" y="190" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-e5" x="272" y="190" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-f5" x="330" y="190" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-g5" x="388" y="190" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-h5" x="446" y="190" width="58" height="58" fill="#f7efe0"/>
+<text x="20" y="226" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">5</text>
+<text x="243" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">d</text>
+<rect id="cell-a4" x="40" y="248" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-b4" x="98" y="248" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-c4" x="156" y="248" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-d4" x="214" y="248" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-e4" x="272" y="248" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-f4" x="330" y="248" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-g4" x="388" y="248" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-h4" x="446" y="248" width="58" height="58" fill="#9fb9b4"/>
+<text x="20" y="284" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">4</text>
+<text x="301" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">e</text>
+<rect id="cell-a3" x="40" y="306" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-b3" x="98" y="306" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-c3" x="156" y="306" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-d3" x="214" y="306" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-e3" x="272" y="306" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-f3" x="330" y="306" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-g3" x="388" y="306" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-h3" x="446" y="306" width="58" height="58" fill="#f7efe0"/>
+<text x="20" y="342" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">3</text>
+<text x="359" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">f</text>
+<rect id="cell-a2" x="40" y="364" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-b2" x="98" y="364" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-c2" x="156" y="364" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-d2" x="214" y="364" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-e2" x="272" y="364" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-f2" x="330" y="364" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-g2" x="388" y="364" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-h2" x="446" y="364" width="58" height="58" fill="#9fb9b4"/>
+<text x="20" y="400" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">2</text>
+<text x="417" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">g</text>
+<rect id="cell-a1" x="40" y="422" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-b1" x="98" y="422" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-c1" x="156" y="422" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-d1" x="214" y="422" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-e1" x="272" y="422" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-f1" x="330" y="422" width="58" height="58" fill="#f7efe0"/>
+<rect id="cell-g1" x="388" y="422" width="58" height="58" fill="#9fb9b4"/>
+<rect id="cell-h1" x="446" y="422" width="58" height="58" fill="#f7efe0"/>
+<text x="20" y="458" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">1</text>
+<text x="475" y="507" font-size="21" text-anchor="middle" fill="#0f292e" font-family="sans-serif" font-weight="bold">h</text>
+</svg>
