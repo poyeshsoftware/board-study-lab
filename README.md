@@ -47,6 +47,8 @@ Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits]
 
 [Who gets e5?](opposition/README.md) compares all six first moves in a pawn ending. [Can you legally play that hit?](turns/README.md) tests two full-turn rules across 43,200 roll decisions.
 
+[Which choices were counted?](choices/README.md) compares 9,442 legal chess moves with the choices selected for a quiz. It also shows how to reconstruct the 36 ordered dice outcomes from 21 rows of backgammon data.
+
 ## Programming workshops
 
 | Exercise | What to try | Acceptance check |

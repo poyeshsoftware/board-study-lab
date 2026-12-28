@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which choices were counted? · Board Study Lab</title><link rel="stylesheet" href="../notes.css"><style>pre{overflow:auto;background:#153740;color:white;padding:1rem;font:16px/1.53 monospace}table{display:block;overflow:auto} h1{font-size:clamp(2rem,4.7vw,3.8rem)}</style><main><nav><a href="../">Board Study Lab</a> · Poyesh Software</nav><article><h1>Which choices were counted?</h1>
+<p>A puzzle writer selects three moves. A backgammon player sees a path to a hit. In each case a small set of choices hides a much larger calculation. These two classroom exercises ask what changes when we put the missing choices back.</p>
+<h2 id="chess">Chess · the quiz changes the answer</h2>
+<p>In the <a href="https://poyeshsoftware.github.io/board-study-lab/escape/#2026-12-28">first position</a>, White can play Qb4+, Qc4 or Qh1. One of these three moves is a stalemate. White can also play Kc2, which leaves Black a single escape on a2. Kc2 is absent from the question. What should the denominator be if we want to measure how often a legal move on this board stalemates Black?</p>
+<p>We expanded each of the 366 positions in Last Exit to include <strong>every legal first move</strong>. Each row represents one position and one White move. A second calculation using only square coordinates verified the moves and all their legal replies. There are 1,098 rows tagged as quiz choices in a pool of 9,442 rows.</p>
+<table>
+<thead>
+<tr>
+<th>Position after White’s move</th>
+<th style="text-align: right;">Shown in the quiz</th>
+<th style="text-align: right;">All legal moves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stalemate</td>
+<td style="text-align: right;">366 (33.33%)</td>
+<td style="text-align: right;">656 (6.95%)</td>
+</tr>
+<tr>
+<td>Checkmate</td>
+<td style="text-align: right;">148 (13.48%)</td>
+<td style="text-align: right;">236 (2.50%)</td>
+</tr>
+<tr>
+<td>Check with at least one reply</td>
+<td style="text-align: right;">218 (19.85%)</td>
+<td style="text-align: right;">1,714 (18.15%)</td>
+</tr>
+<tr>
+<td>No check, at least one reply</td>
+<td style="text-align: right;">366 (33.33%)</td>
+<td style="text-align: right;">6,836 (72.40%)</td>
+</tr>
+</tbody>
+</table>
+<p>Why the difference? Each puzzle deliberately offers one stalemate, one quiet continuation without check and either a checkmate or another checking move. The <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/">distinction between checkmate and stalemate</a> depends on whether the king is attacked when no reply remains. The choices were selected to teach that distinction.</p>
+<p><strong>Change the weighting.</strong> The third column gives every position-move pair equal weight. A board with 25 moves contributes five times as much as a board with five. Group by position before averaging to give every starting position equal weight. Try the following from the folder containing <a href="all-moves.csv">all-moves.csv</a>.</p>
+<pre><code class="language-python">from collections import defaultdict
+import csv
+from statistics import mean
+
+by_board = defaultdict(list)
+with open(&quot;all-moves.csv&quot;, newline=&quot;&quot;) as stream:
+    for row in csv.DictReader(stream):
+        by_board[row[&quot;position&quot;]].append(row[&quot;result&quot;] == &quot;stalemate&quot;)
+
+print(&quot;Moves in puzzle 1&quot;, len(by_board[&quot;1&quot;]))
+print(&quot;Each board counts once&quot;, format(mean(map(mean, by_board.values())), &quot;.2%&quot;))
+print(&quot;Each move counts once&quot;, format(mean(x for b in by_board.values() for x in b), &quot;.2%&quot;))
+</code></pre>
+<p>The first board has 26 legal moves. Giving each board the same weight produces 7.16% stalemates, compared with 6.95% when every move counts once. A learner can count the squares on the first diagram, then compare them with the <code>replies</code> column. The CSV records the pre-move position as FEN, the move in UCI notation, a binary <code>offered</code> flag, a result category and the check flag, count and destination squares after that move. <code>play</code> means a non-checking move with replies. A blank list means zero replies. <a href="chess-share.csv">Percentage table for charting</a>. Percentages are rounded separately.</p>
+<p>Both calculations use deliberately composed positions with a black king on the edge of the board and a white king and queen or rook. Every position admits a stalemate. Nothing here estimates how often people stalemate in real games.</p>
+<h2 id="backgammon">Backgammon · a hit that disappears</h2>
+<p>Take a 1 and a 2. In <a href="../turns/summary.csv">1,200 constructed positions</a>, a White checker could physically reach Black’s lone checker in 419 positions. In 19 of those, every possible hit would leave a die unused even though another sequence uses both. In 3 more, only one die can be used and hitting requires choosing the smaller one. Subtract both groups and 397 layouts have a legal hitting turn.</p>
+<p>The <a href="https://boardgammon.com/backgammon/rules/">rules for using both dice</a> apply to the turn as a whole. Try layout 2 before opening the answer key. Move from high points to low. White has checkers on 8 and 12 and thirteen already off. Black has a single checker on 6 and pairs on 5, 11, 14, 15, 16, 20 and 22. Neither bar holds a checker. If White plays 8 to 6, where could the 1 go? Compare 8 to 7 followed by 12 to 10.</p>
+<p><strong>Read across a row.</strong> The <a href="by-roll.csv">21-row table</a> has one entry for each pair of numbers. The plus sign separates the dice. A 1 and a 3 do not behave like two 2s. Each entry counts positions with at least one way to hit, regardless of how many hitting sequences exist. The two middle columns count disjoint reasons a geometric hit disappears. “More dice” applies when a non-hitting turn uses more dice. “Higher die” applies after that test when the high die is compulsory.</p>
+<p><strong>Read down a column.</strong> What if we draw a layout uniformly and roll two fair dice? A double appears once among 36 ordered rolls. Every unequal pair appears twice. Multiplying the unequal rows by two gives 43,200 equally weighted position-roll pairs. Of these, 28,842 have no open path, 636 fail the maximum-use test, 124 fail the higher-die test and 13,598 admit a legal hit. This is a calculation for the supplied set of layouts. The generator deliberately samples short distances.</p>
+<p>For a second exercise, compare 2 + 5 with 4 + 6. Which roll loses more hits to the high-die rule? Which loses more overall? Locate the excluded line in layout 37 in <a href="../turns/turns.csv">the complete decision table</a>. Check it against the <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/turns">turn generator and sampling notes</a>. Do not combine these data with the single-checker layouts by ID.</p>
+<h2>Reproduce both tables</h2>
+<p>Get a <a href="https://github.com/poyeshsoftware/board-study-lab/archive/refs/heads/main.zip">complete source copy</a>. Run the following in a fresh checkout, from its top-level directory. The first command checks the existing chess file using standard Python only. The rebuild overwrites the three CSV files in <code>choices</code>. Keep assertions enabled.</p>
+<pre><code class="language-sh">python3 choices/verify.py
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install chess==2.0.0
+python choices/tabulate.py
+python choices/verify.py
+</code></pre>
+<p>The second chess check uses the project’s independent ray-and-square routines. The backgammon cross-check compares the reason for every reversed pair of dice and recomputes weighted totals from the 21 rows. It reuses the turn decisions. For the two turn enumeration methods see the solvers in <a href="https://github.com/poyeshsoftware/board-study-lab/blob/main/turns/enumerate_turns.py">enumerate_turns.py</a>.</p>
+<p>Poyesh Software develops both teaching examples and the two games cited here. Code and text were prepared with AI assistance. All positions are synthetic, with no user records. Code MIT, original data and teaching material <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></article><footer><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/choices">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer></main></html>
