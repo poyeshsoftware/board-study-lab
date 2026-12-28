@@ -1,0 +1,108 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wenn der letzte Zug fehlt · Board Study Lab</title><link rel="stylesheet" href="../notes.css"><style>pre{overflow:auto;background:#153740;color:white;padding:1rem;font:16px/1.53 monospace}table{display:block;overflow:auto} h1{font-size:clamp(2rem,4.7vw,3.8rem)}</style><main><nav><a href="../">Board Study Lab</a> · Poyesh Software</nav><article><h1>Wenn der letzte Zug fehlt</h1>
+<p>Eine Partie besteht laut Abschlussmeldung aus drei Ereignissen. Die Datenbank enthält die Nummern 1 und 2. Wer lediglich die Differenz zwischen aufeinanderfolgenden Nummern untersucht, findet keine Lücke. Genau dieser harmlose Testfall zeigt, warum sich die Vollständigkeit eines Protokolls nur mit einer unabhängigen Erwartung prüfen lässt.</p>
+<p>Das Beispiel richtet sich an Entwickler, die aus einem Export eine verlässliche Reihenfolge rekonstruieren müssen. Zwei CSV-Dateien und eine SQL-Datei reichen aus. Sämtliche Zeilen sind erfunden. Es werden weder Produktionsdaten noch Zugangsdaten benötigt.</p>
+<h2>Zwei Ordnungen auseinanderhalten</h2>
+<p>In <a href="ereignisse.csv">ereignisse.csv</a> stehen die Spalten <code>game</code>, <code>arrived</code>, <code>seq</code> und <code>payload</code>. Die erste Zahl beschreibt innerhalb einer Partie die Reihenfolge des Eintreffens. Die zweite stammt aus der Anwendung und bezeichnet den logischen Schritt. Ein nachgeliefertes Ereignis darf daher eine kleinere Schrittnummer tragen als sein Vorgänger im Export.</p>
+<p>Die zweite Datei <a href="soll.csv">soll.csv</a> enthält den letzten erwarteten Schritt je Partie. In einer echten Anwendung könnte diese Angabe aus einer separat abgeschlossenen Sitzung stammen. Leitet man sie mit <code>max(seq)</code> aus denselben Daten ab, bleibt der fehlende Schluss unsichtbar. Ist die Sitzung noch offen, sollte man den Befund als vorläufig kennzeichnen.</p>
+<h2>Das Experiment starten</h2>
+<p>Legen Sie <a href="pruefung.sql">pruefung.sql</a>, <a href="pruefen.py">pruefen.py</a> und die beiden CSV-Dateien in ein Verzeichnis. Im lokalen Test lief DuckDB 2.0.1. Die Python-Variante kontrolliert zusätzlich die erwarteten Ergebnisse.</p>
+<pre><code class="language-sh">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install duckdb==2.0.1
+python pruefen.py
+</code></pre>
+<p>Mit einer vorhandenen DuckDB-Kommandozeile genügt alternativ <code>duckdb &lt; pruefung.sql</code>. Beide Varianten verwenden temporäre Sichten. Am Ende des Prozesses bleibt keine Datenbankdatei zurück.</p>
+<h2>Zuerst die Eingaben prüfen</h2>
+<p>Der Anfang der SQL-Datei gibt die Typen ausdrücklich vor. Die Partie braucht einen eindeutigen Eintrag im Sollbestand. Für ein Ereignis müssen Partie, Ankunftsnummer, Sequenz und Inhalt vorhanden sein. Ein unbekanntes Spiel oder eine Nummer oberhalb der vereinbarten Obergrenze beendet den Lauf. Andernfalls könnten diese Zeilen beim späteren Verbund mit der Sollmenge geräuschlos verschwinden.</p>
+<p>Im Beispiel sind die Schrittnummern klein. Ein produktiver Import sollte zusätzlich die Obergrenzen vor dem Erzeugen von Bereichen prüfen. Mit einem fehlerhaften Wert von mehreren Milliarden würde die Anfrage unnötig viele Zeilen anlegen.</p>
+<h2>Eine Zeile für jeden erwarteten Schritt</h2>
+<pre><code class="language-sql">WITH wanted AS (
+    SELECT game, unnest(range(1, last_seq + 1)) AS seq
+    FROM expected
+)
+SELECT game, seq,
+       count(e.arrived) AS copies,
+       count(DISTINCT e.payload) AS variants,
+       min(e.arrived) AS first_seen
+FROM wanted LEFT JOIN events e USING (game, seq)
+GROUP BY game, seq
+ORDER BY game, seq
+</code></pre>
+<p>Die obere Grenze von <code>range</code> ist ausgeschlossen. Der Ausdruck <code>last_seq + 1</code> sorgt dafür, dass auch der letzte Schritt auftaucht. Nach dem linken Verbund existiert für einen fehlenden Schritt eine Ergebniszeile mit leeren Ereignisfeldern. Deshalb zählt die Abfrage <code>e.arrived</code>. Mit <code>count(*)</code> hätte sogar ein fehlender Schritt scheinbar eine Kopie.</p>
+<p>Zwei identische Meldungen liefern zwei Kopien und eine Variante. Zwei verschiedene Meldungen für denselben Schlüssel liefern ebenfalls zwei Kopien, aber zwei Varianten. Im ersten Fall kann die Anwendung ein Ereignis wiederverwenden. Im zweiten muss sie entscheiden, welche Quelle maßgeblich ist. Der Beispielcode sperrt in diesem Fall die gesamte Partie für den Wiederaufbau.</p>
+<h2>Was bedeutet „zu früh“?</h2>
+<p>Für jeden Schritt bestimmt die Sicht <code>diagnostics</code> die bislang späteste erste Ankunft aller kleineren Schrittnummern. Ist die eigene erste Ankunft kleiner, kam dieser Schritt zu früh. Ein einfaches <code>lag</code> würde bei der Folge 4, 1, 2, 3 nur einen Teil solcher Fälle entdecken. Die Fensterfunktion sieht dagegen den gesamten vorangehenden Bereich.</p>
+<pre><code class="language-sql">max(first_seen) OVER (
+    PARTITION BY game ORDER BY seq
+    ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING
+)
+</code></pre>
+<p>Diese Kennzahl zählt betroffene Schritte. Für die Anzahl aller vertauschten Paare wäre eine andere Abfrage nötig. Wiederholungen verändern die erste Ankunft nicht. Eine Partie kann trotz vertauschter Eingangsmeldungen vollständig sein.</p>
+<h2>Sieben Partien zum Gegenprüfen</h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th style="text-align: right;">Fehlend</th>
+<th style="text-align: right;">Widersprüche</th>
+<th style="text-align: right;">Wiederholungen</th>
+<th style="text-align: right;">Zu früh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>alpha</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>beta</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>delta</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>epsilon</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>eta</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>gamma</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>zeta</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Bei <em>eta</em> fehlt die ganze Partie. Sie ist nur sichtbar, weil der Sollbestand den Ausgangspunkt der Abfrage bildet. Bei <em>gamma</em> melden zwei Ereignisse für denselben Schritt verschiedene Züge. Für die Rekonstruktion bleiben <em>alpha</em>, <em>epsilon</em> und <em>zeta</em>. Die letzte Abfrage sortiert ausdrücklich innerhalb von <code>string_agg</code>. Eine vorherige Sortierung der Eingabedatei wäre keine Zusicherung über die Reihenfolge innerhalb der Aggregation.</p>
+<h2>Zwei kleine Änderungen zum Ausprobieren</h2>
+<p>Ergänzen Sie in einer Kopie der CSV die Zeile <code>delta,3,3,c4</code>. Die Anzahl fehlender Ereignisse sinkt von vier auf drei, und <em>delta</em> erscheint in der Ausgabe. Die fest eingebauten Tests schlagen jetzt absichtlich an. Ändern Sie danach die letzte Meldung von <em>gamma</em> von <code>e5</code> in <code>c5</code>. Der Widerspruch wird zu einer Wiederholung.</p>
+<p>Eine rekonstruierbare Liste garantiert noch keine regelgerechte Partie. Beim <a href="https://boardgammon.com/chess/">Schach</a> braucht man unter anderem die Ausgangsstellung, beim <a href="https://boardgammon.com/backgammon/rules/">Backgammon</a> die tatsächlich verfügbaren Würfel. Die fachliche Prüfung beginnt erst mit dem Wiederabspielen der vollständig sortierten Ereignisse. Eine Korrektur im Originalprotokoll nimmt dieses Beispiel bewusst nicht vor.</p>
+<p><em>Poyesh Software entwickelt beide Spiele. Text und Beispielcode entstanden mit KI-Unterstützung. Die Messwerte stammen ausschließlich aus den mitgelieferten synthetischen Testdateien. Beispiele MIT, Text CC BY 4.0.</em></p></article><footer><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/event-audit">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer></main></html>
