@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Counting legal king replies against a bishop pair · Technical report 01
+    </title>
+    <link rel="stylesheet" href="../notes.css" />
+    <style>
+      h1 {
+        font-size: clamp(2rem, 4.6vw, 3.8rem);
+      }
+      h2 {
+        font-size: 1.75rem;
+      }
+      figure {
+        padding: 1.25rem 0;
+        margin: 0;
+      }
+      figcaption {
+        font-size: 0.96rem;
+      }
+      th,
+      td {
+        text-align: right;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      section {
+        break-inside: avoid;
+      }
+      code {
+        font-size: 0.88em;
+      }
+      @media print {
+        body {
+          background: white;
+          font-size: 10pt;
+        }
+        a {
+          color: inherit;
+        }
+        main {
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../">Board Study Lab</a> · Technical report 01 · 28 December
+        2026
+      </nav>
+      <article>
+        <h1>Counting legal king replies against a bishop pair</h1>
+        <p>
+          <strong>Poyesh Software</strong><br />Independent technical report,
+          version 1.0. Self-published, without peer review. AI assisted in
+          implementation, analysis and writing.
+        </p>
+        <h2>Abstract</h2>
+        <p>
+          A predictor asked to count a king’s legal moves can do surprisingly
+          well by knowing only whether the king is near an edge. To measure this
+          effect, we constructed 24,000 four-piece chess positions, removing
+          duplicates under rotation and reflection before fixing the train,
+          validation and test partitions. A constant median gives a mean
+          absolute error of 1.31675 legal moves on 4,000 held-out boards. A
+          model using only the number of edges touching the defending king
+          reduces this to 0.98975. Neither model ever predicts zero legal moves.
+          These results establish two transparent baselines for a spatial
+          reasoning exercise and expose the limitations of aggregate error for
+          rare terminal states.
+        </p>
+        <h2>1. A small problem with two different labels</h2>
+        <p>
+          Put a white king on c1 and white bishops on a3 and f7. Place the black
+          king on a1 and give Black the move. White’s king attacks b1 and b2.
+          The bishop on f7 covers a2 along e6, d5, c4 and b3. No piece attacks
+          a1. The mobility label is zero and the check label is false. This is a
+          stalemate. Distinguishing it from checkmate requires both labels. The
+          example occurs in the training partition.
+        </p>
+        <figure>
+          <svg
+            viewBox="0 0 442 330"
+            width="100%"
+            role="img"
+            aria-labelledby="studyTitle studyDesc"
+            style="max-width: 510px"
+          >
+            <title id="studyTitle">Escape squares in a corner</title>
+            <desc id="studyDesc">
+              Black on a1 has three geometric neighbors. White on c1 covers two
+              and the bishop on f7 covers a2. White also has a bishop on a3.
+            </desc>
+            <rect x="25" y="8" width="36" height="36" fill="#fbefd8" />
+            <rect x="61" y="8" width="36" height="36" fill="#a7c2ae" />
+            <rect x="97" y="8" width="36" height="36" fill="#fbefd8" />
+            <rect x="133" y="8" width="36" height="36" fill="#a7c2ae" />
+            <rect x="169" y="8" width="36" height="36" fill="#fbefd8" />
+            <rect x="205" y="8" width="36" height="36" fill="#a7c2ae" />
+            <rect x="241" y="8" width="36" height="36" fill="#fbefd8" />
+            <rect x="277" y="8" width="36" height="36" fill="#a7c2ae" />
+            <rect x="25" y="44" width="36" height="36" fill="#a7c2ae" />
+            <rect x="61" y="44" width="36" height="36" fill="#fbefd8" />
+            <rect x="97" y="44" width="36" height="36" fill="#a7c2ae" />
+            <rect x="133" y="44" width="36" height="36" fill="#fbefd8" />
+            <rect x="169" y="44" width="36" height="36" fill="#a7c2ae" />
+            <rect x="205" y="44" width="36" height="36" fill="#fbefd8" />
+            <rect x="241" y="44" width="36" height="36" fill="#a7c2ae" />
+            <rect x="277" y="44" width="36" height="36" fill="#fbefd8" />
+            <rect x="25" y="80" width="36" height="36" fill="#fbefd8" />
+            <rect x="61" y="80" width="36" height="36" fill="#a7c2ae" />
+            <rect x="97" y="80" width="36" height="36" fill="#fbefd8" />
+            <rect x="133" y="80" width="36" height="36" fill="#a7c2ae" />
+            <rect x="169" y="80" width="36" height="36" fill="#fbefd8" />
+            <rect x="205" y="80" width="36" height="36" fill="#a7c2ae" />
+            <rect x="241" y="80" width="36" height="36" fill="#fbefd8" />
+            <rect x="277" y="80" width="36" height="36" fill="#a7c2ae" />
+            <rect x="25" y="116" width="36" height="36" fill="#a7c2ae" />
+            <rect x="61" y="116" width="36" height="36" fill="#fbefd8" />
+            <rect x="97" y="116" width="36" height="36" fill="#a7c2ae" />
+            <rect x="133" y="116" width="36" height="36" fill="#fbefd8" />
+            <rect x="169" y="116" width="36" height="36" fill="#a7c2ae" />
+            <rect x="205" y="116" width="36" height="36" fill="#fbefd8" />
+            <rect x="241" y="116" width="36" height="36" fill="#a7c2ae" />
+            <rect x="277" y="116" width="36" height="36" fill="#fbefd8" />
+            <rect x="25" y="152" width="36" height="36" fill="#fbefd8" />
+            <rect x="61" y="152" width="36" height="36" fill="#a7c2ae" />
+            <rect x="97" y="152" width="36" height="36" fill="#fbefd8" />
+            <rect x="133" y="152" width="36" height="36" fill="#a7c2ae" />
+            <rect x="169" y="152" width="36" height="36" fill="#fbefd8" />
+            <rect x="205" y="152" width="36" height="36" fill="#a7c2ae" />
+            <rect x="241" y="152" width="36" height="36" fill="#fbefd8" />
+            <rect x="277" y="152" width="36" height="36" fill="#a7c2ae" />
+            <rect x="25" y="188" width="36" height="36" fill="#a7c2ae" />
+            <rect x="61" y="188" width="36" height="36" fill="#fbefd8" />
+            <rect x="97" y="188" width="36" height="36" fill="#a7c2ae" />
+            <rect x="133" y="188" width="36" height="36" fill="#fbefd8" />
+            <rect x="169" y="188" width="36" height="36" fill="#a7c2ae" />
+            <rect x="205" y="188" width="36" height="36" fill="#fbefd8" />
+            <rect x="241" y="188" width="36" height="36" fill="#a7c2ae" />
+            <rect x="277" y="188" width="36" height="36" fill="#fbefd8" />
+            <rect x="25" y="224" width="36" height="36" fill="#fbefd8" />
+            <rect x="61" y="224" width="36" height="36" fill="#a7c2ae" />
+            <rect x="97" y="224" width="36" height="36" fill="#fbefd8" />
+            <rect x="133" y="224" width="36" height="36" fill="#a7c2ae" />
+            <rect x="169" y="224" width="36" height="36" fill="#fbefd8" />
+            <rect x="205" y="224" width="36" height="36" fill="#a7c2ae" />
+            <rect x="241" y="224" width="36" height="36" fill="#fbefd8" />
+            <rect x="277" y="224" width="36" height="36" fill="#a7c2ae" />
+            <rect x="25" y="260" width="36" height="36" fill="#a7c2ae" />
+            <rect x="61" y="260" width="36" height="36" fill="#fbefd8" />
+            <rect x="97" y="260" width="36" height="36" fill="#a7c2ae" />
+            <rect x="133" y="260" width="36" height="36" fill="#fbefd8" />
+            <rect x="169" y="260" width="36" height="36" fill="#a7c2ae" />
+            <rect x="205" y="260" width="36" height="36" fill="#fbefd8" />
+            <rect x="241" y="260" width="36" height="36" fill="#a7c2ae" />
+            <rect x="277" y="260" width="36" height="36" fill="#fbefd8" />
+            <path
+              fill="none"
+              stroke="#a23b22"
+              stroke-width="2.7"
+              d="M223 62L43 242 M115 278L79 242 M115 278L79 278"
+            />
+            <g text-anchor="middle" fill="#16292c" font-size="29">
+              <text x="43" y="215">♗</text>
+              <text x="223" y="72">♗</text>
+              <text x="43" y="288">♚</text>
+              <text x="115" y="288">♔</text>
+            </g>
+            <g stroke="#a23b22" stroke-width="2" fill="#fff">
+              <circle cx="43" cy="242" r="5" />
+              <circle cx="79" cy="242" r="5" />
+              <circle cx="79" cy="278" r="5" />
+            </g>
+            <g font-size="13" fill="#16292c" text-anchor="middle">
+              <text x="43" y="315">a</text>
+              <text x="11" y="31">8</text>
+              <text x="79" y="315">b</text>
+              <text x="11" y="67">7</text>
+              <text x="115" y="315">c</text>
+              <text x="11" y="103">6</text>
+              <text x="151" y="315">d</text>
+              <text x="11" y="139">5</text>
+              <text x="187" y="315">e</text>
+              <text x="11" y="175">4</text>
+              <text x="223" y="315">f</text>
+              <text x="11" y="211">3</text>
+              <text x="259" y="315">g</text>
+              <text x="11" y="247">2</text>
+              <text x="295" y="315">h</text>
+              <text x="11" y="283">1</text>
+            </g>
+            <text x="328" y="195" font-size="14">White attacks</text>
+            <text x="328" y="216" font-size="14">a2, b1 and b2.</text>
+            <text x="328" y="248" font-size="14">Black to move.</text>
+          </svg>
+          <figcaption>
+            Figure 1. Open circles are the king’s three adjacent squares. The
+            bishop on a3 does not participate in this particular trap.
+          </figcaption>
+        </figure>
+        <p>
+          The learning task is to recover local geometry from four categorical
+          square names. It is not a request for a tournament result, a move
+          recommendation or an endgame tablebase. A rules implementation can
+          solve the problem exactly. The point of the benchmark is to measure
+          what a learned approximation uses and where it fails.
+        </p>
+        <h2>2. Construction</h2>
+        <p>
+          Index the board by <code>x + 8y</code>, beginning at a1. A seeded
+          pseudorandom generator in CPython 3.12 draws four different
+          coordinates for a white king, two white bishops and a black king.
+          Exclude adjacent kings and bishops on the same square color as each
+          other. Always give Black the move. Neither castling nor en passant is
+          available. The generator samples geometrically valid states without
+          checking that they can arise from a particular game history. The seed
+          is 310409.
+        </p>
+        <p>
+          For each candidate, reflect x, reflect y and interchange the axes in
+          all eight combinations. Within each transformed representation, sort
+          the two bishop squares so that swapping identical pieces cannot change
+          the key. Use the lexicographically least four-coordinate tuple as the
+          orbit identifier and accept only its first occurrence. Retain the
+          sampled orientation. The first 16,000 accepted boards are training
+          examples, the next 4,000 are validation examples and the last 4,000
+          are test examples. No orbit can span two partitions. This construction
+          does not exclude nearby but strategically similar positions.
+        </p>
+        <h2>3. Legal destinations and verification</h2>
+        <p>
+          For each position obtain the set of legal black king destinations from
+          <a href="https://github.com/niklasf/python-chess"
+            >the chess rules library</a
+          >, version 2.0.0. Separately enumerate squares with Chebyshev distance
+          one from the black king. Reject a destination within one square of the
+          white king. Remove the black king from its origin. When the
+          destination contains a bishop, remove that bishop as well. For each
+          surviving bishop on a diagonal through the destination, check whether
+          another white piece intervenes. If no piece intervenes, reject the
+          destination.
+        </p>
+        <p>
+          The generator compares exact sets of destinations and current check
+          status, rather than only their cardinalities. All 24,000 sets and
+          check indicators agreed. Capture availability follows from
+          intersection of the destination set and the initial bishop squares.
+          This is a software cross-check of shared chess assumptions. No
+          independent human adjudication was conducted.
+        </p>
+        <div class="scroll">
+          <table>
+            <caption>
+              Table 1. Constructed position counts. Terminal classes are rare.
+            </caption>
+            <thead>
+              <tr>
+                <th>Partition</th>
+                <th>Rows</th>
+                <th>In check</th>
+                <th>Can capture</th>
+                <th>Mate</th>
+                <th>Stalemate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Training</th>
+                <td>16,000</td>
+                <td>4,526</td>
+                <td>3,019</td>
+                <td>10</td>
+                <td>29</td>
+              </tr>
+              <tr>
+                <th>Validation</th>
+                <td>4,000</td>
+                <td>1,084</td>
+                <td>789</td>
+                <td>2</td>
+                <td>10</td>
+              </tr>
+              <tr>
+                <th>Test</th>
+                <td>4,000</td>
+                <td>1,064</td>
+                <td>718</td>
+                <td>3</td>
+                <td>7</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>4. A baseline for edge effects</h2>
+        <p>
+          The target is the number of legal replies, from zero to eight.
+          Minimize absolute error by predicting the training median, using the
+          lower median when two central observations differ. The constant
+          predictor always returns four. A second predictor groups rows by the
+          number of board edges touching the black king. For an interior square,
+          a non-corner edge and a corner the learned medians are five, four and
+          two, respectively. Neither method uses the other pieces, check or
+          capture labels. No validation or test labels were used to fit these
+          medians.
+        </p>
+        <div class="scroll">
+          <table>
+            <caption>
+              Table 2. Absolute error in moves and proportion of exact
+              predictions
+            </caption>
+            <thead>
+              <tr>
+                <th>Predictor</th>
+                <th>Validation MAE</th>
+                <th>Test MAE</th>
+                <th>Validation exact</th>
+                <th>Test exact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Constant</th>
+                <td>1.30800</td>
+                <td>1.31675</td>
+                <td>22.95%</td>
+                <td>23.75%</td>
+              </tr>
+              <tr>
+                <th>Edge count</th>
+                <td>0.96825</td>
+                <td>0.98975</td>
+                <td>31.425%</td>
+                <td>29.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The difference is 0.327 moves per test position. On the ten boards
+          with no legal moves both baselines miss every case. A predictor that
+          always claims there is at least one move would be correct on 3,990 of
+          4,000 binary mobility decisions, while overlooking every terminal
+          position. Report the full integer error, the distribution of true
+          counts and the errors at zero separately. Ten observations support
+          only a descriptive comparison.
+        </p>
+        <h2>5. Reproduction and limits</h2>
+        <p>
+          The accompanying deposit includes <code>mobility.py</code>,
+          <code>baseline.py</code>, a dictionary and
+          <code>bishop-replies.csv</code>. With CPython 3.12 and
+          <code>chess==2.0.0</code> installed, run the generator with assertions
+          enabled in a clean folder and then run the baseline script. The
+          serialised CSV has SHA-256
+          <code
+            >0dde5acd52451fe25f09446ff1b6686f68097f58b0c250d9b2e1f1ece22e1366</code
+          >
+          with CRLF line endings. Exclude the partition column and all target
+          columns from model inputs.
+        </p>
+        <p>
+          Sampling is independent of play frequency, so the results say nothing
+          about how often these positions occur in games. The geometry excludes
+          promoted same-color bishop pairs. With rotation and reflection
+          removed, a benchmark can still be sensitive to file and rank
+          encodings. For a useful extension, compare an encoding of bishop
+          offsets with absolute coordinates while holding the split fixed.
+        </p>
+        <p>
+          <strong>Disclosure.</strong> Poyesh Software develops board games. For
+          an instructional explanation of the distinction in Figure 1, see its
+          <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/"
+            >Chess Moment lesson on legal replies and checkmate</a
+          >. The lesson provides context only. No user games, service data or
+          outside game collections entered the dataset.
+        </p>
+      </article>
+      <footer>
+        © 2026 Poyesh Software.
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        <a href="../">Board Study Lab</a>
+      </footer>
+    </main>
+  </body>
+</html>
