@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Which rolls survive a blocked landing?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #173c3f;
+      background: #f6f5ee;
+      font:
+        17px/1.53 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(960px, 94%);
+      margin: 3vh auto;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 0.82em;
+    }
+    h1 {
+      font: bold clamp(34px, 5vw, 58px)/1.07 Georgia;
+      max-width: 21ch;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 1.15rem;
+    }
+    .eyebrow {
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font: bold 0.81rem monospace;
+      color: #12534c;
+    }
+    #readout {
+      border-block: 1px solid #97ada6;
+      padding: 14px 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4%;
+    }
+    section {
+      min-width: 0;
+    }
+    #inspect {
+      background: white;
+      border-radius: 20px;
+      padding: 1.3em;
+      box-shadow: 0 2px 6px #173c3f11;
+      align-self: start;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      background: #163f42;
+      color: white;
+      padding: 0.5em 0.8em;
+      border: 0;
+      border-radius: 0.5em;
+    }
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 4px;
+    }
+    td {
+      padding: 0;
+    }
+    td button {
+      font: 700 clamp(14px, 2.1vw, 20px)/1 monospace;
+      padding: 0.6em 0;
+      min-height: 44px;
+      width: 100%;
+      background: #c9e6d9;
+      color: #103e3e;
+    }
+    td button[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 3px #122e31;
+    }
+    td button[data-lost="order"] {
+      background: #d6e0fd;
+      color: #243869;
+    }
+    td button[data-lost="true"] {
+      background: #ffd8b6;
+      color: #552305;
+    }
+    :focus-visible {
+      outline: 3px dashed #7c2d75;
+      outline-offset: 1px;
+    }
+    th:first-child {
+      width: 1.6em;
+    }
+    caption {
+      text-align: left;
+      font-weight: bold;
+    }
+    label {
+      display: inline-block;
+      margin: 0 1em 0.7em 0;
+    }
+    a {
+      color: #085a56;
+    }
+    aside,
+    footer {
+      margin-top: 1.1em;
+      border-top: 1px solid #97ada6;
+      padding-top: 1em;
+      font-size: 0.94rem;
+    }
+    footer {
+      padding-bottom: 1em;
+    }
+    @media (max-width: 670px) {
+      article {
+        display: block;
+      }
+      #inspect {
+        margin-top: 1em;
+      }
+      table {
+        border-spacing: 3px;
+      }
+    }
+  </style>
+  <main>
+    <p class="eyebrow">Probability lab &nbsp; / &nbsp; one runner</p>
+    <h1>Which rolls survive a blocked landing?</h1>
+    <p>
+      One checker left on point 24. It moves toward 1 and bears off at 0. Start
+      with every landing open. Now give the opponent two checkers on a single
+      point. Can you still play every step of your roll?
+    </p>
+    <label
+      >Close point
+      <select id="point"></select></label
+    ><button id="sample">Try 2 and 3 at point 19</button>
+    <p role="status" id="readout"></p>
+    <article>
+      <section>
+        <table>
+          <caption>
+            First die down, second across
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">↓</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+              <th>6</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p>
+          ✓ All paths &nbsp; · &nbsp; ½ One order left &nbsp; · &nbsp; − Steps
+          lost<br />Click, use Tab then Enter or Space, or use the arrow keys.
+        </p>
+      </section>
+      <section id="inspect" aria-live="polite"></section>
+    </article>
+    <aside>
+      <h2>Why 36 squares?</h2>
+      <p>
+        Two fair independent dice give 36 equally likely ordered results. The
+        2–3 and 3–2 cells count separately, even though each lets you choose
+        either order of play. A double has one cell and up to four moves. ½
+        still counts as a full success. The fraction above counts rolls,
+        regardless of how many paths survive.
+      </p>
+      <p>
+        Try closing 22. With 2–3, playing the 2 first fails, but 24 → 21 → 19
+        survives. Close 19 instead. Both paths now stop early and the larger die
+        wins. For another test, close 12 and inspect 6–6. Can you find seven
+        points where a block never costs a step?
+      </p>
+      <p><button id="save">Download all 36 rows as CSV</button></p>
+      <details>
+        <summary>Read the columns and assumptions</summary>
+        <p>
+          Each row gives the dice in table order, the closed point (or open),
+          required steps, legal steps, number of complete paths before and after
+          the block, then maximal legal routes after both rule filters. A lone
+          24 denotes a pass. The model has one runner and no bar entries, hits
+          or opposing reply. On this starting square only four sixes can reach
+          0. It measures full use of the dice, not winning chances.
+        </p>
+      </details>
+    </aside>
+    <footer>
+      Compare the larger-die rule in the
+      <a href="https://boardgammon.com/backgammon/rules/"
+        >backgammon movement rules</a
+      >. A teaching exercise by Poyesh Software, developer of Boardgammon. MIT ·
+      AI-assisted.
+    </footer>
+  </main>
+  <script>
+    function turn(a, b, closed) {
+      const orders =
+        a === b
+          ? [[a, a, a, a]]
+          : [
+              [a, b],
+              [b, a],
+            ];
+      const paths = orders.map((order) => {
+        let p = [24];
+        for (const step of order) {
+          let next = p.at(-1) - step;
+          if (next === closed) break;
+          p.push(next);
+        }
+        return p;
+      });
+      const n = Math.max(...paths.map((p) => p.length)) - 1,
+        required = orders[0].length;
+      const keep = paths.filter((p) => p.length === n + 1);
+      const legal =
+        n <= 1 ? [keep.sort((x, y) => x.at(-1) - y.at(-1))[0]] : keep;
+      return {
+        required,
+        n,
+        paths,
+        legal,
+        complete: n === required ? legal.length : 0,
+      };
+    }
+    const q = (s) => document.querySelector(s),
+      point = q("#point"),
+      grid = q("tbody"),
+      cells = [];
+    let selected = 8,
+      rows = [];
+    point.add(new Option("All open", "-1"));
+    for (let i = 23; i >= 1; i--) point.add(new Option(String(i), String(i)));
+    point.value = "19";
+    function details() {
+      const a = 1 + Math.floor(selected / 6),
+        b = 1 + (selected % 6),
+        { required, n, legal, paths } = turn(a, b, +point.value);
+      cells.forEach((v, i) =>
+        v.setAttribute("aria-pressed", String(i === selected)),
+      );
+      const describe = (p) => p.join(" → ");
+      const lines = paths
+        .map(
+          (p, j) =>
+            "<li>" +
+            (a === b
+              ? "Four " + a + "s"
+              : j === 0
+                ? a + " then " + b
+                : b + " then " + a) +
+            " — " +
+            describe(p) +
+            (p.length === required + 1 ? "" : " · blocked on " + point.value) +
+            "</li>",
+        )
+        .join("");
+      const why =
+        n === required
+          ? "Every die can be used."
+          : n === 0
+            ? "No first landing is open. Pass."
+            : a === b
+              ? "The runner stops before the next blocked landing."
+              : paths.every((p) => p.length === 2)
+                ? "Either die alone is possible. Only the larger one is legal."
+                : "Only one first move is possible.";
+      q("#inspect").innerHTML =
+        "<h2>Roll " +
+        a +
+        " · " +
+        b +
+        " &nbsp; / &nbsp; " +
+        n +
+        " of " +
+        required +
+        " steps</h2><strong>Try each die order</strong><ul>" +
+        lines +
+        "</ul><p>" +
+        why +
+        "</p><strong>Keep after the rules</strong><p>" +
+        legal.map(describe).join("<br>") +
+        "</p>";
+    }
+    for (let a = 1; a <= 6; a++) {
+      const row = grid.insertRow();
+      let h = document.createElement("th");
+      h.scope = "row";
+      h.textContent = a;
+      row.append(h);
+      for (let b = 1; b <= 6; b++) {
+        const i = cells.length,
+          btn = document.createElement("button");
+        btn.onclick = () => {
+          selected = i;
+          details();
+        };
+        btn.onkeydown = (e) => {
+          let d = {
+            ArrowLeft: b > 1 ? -1 : 0,
+            ArrowRight: b < 6 ? 1 : 0,
+            ArrowUp: a > 1 ? -6 : 0,
+            ArrowDown: a < 6 ? 6 : 0,
+          }[e.key];
+          if (d !== undefined) {
+            e.preventDefault();
+            selected = i + d;
+            cells[selected].focus();
+            details();
+          }
+        };
+        row.insertCell().append(btn);
+        cells.push(btn);
+      }
+    }
+    function refresh() {
+      let k = 0;
+      rows = cells.map((btn, i) => {
+        const a = 1 + Math.floor(i / 6),
+          b = 1 + (i % 6),
+          { required, n, legal, paths, complete } = turn(a, b, +point.value);
+        const ok = n === required;
+        k += Number(ok);
+        const lostOrder = ok && complete < paths.length;
+        btn.textContent = lostOrder ? "½" : ok ? "✓" : "−" + (required - n);
+        btn.dataset.lost = lostOrder ? "order" : String(!ok);
+        btn.setAttribute(
+          "aria-label",
+          a +
+            " and " +
+            b +
+            ", " +
+            n +
+            " of " +
+            required +
+            " steps, " +
+            complete +
+            " of " +
+            paths.length +
+            " full paths",
+        );
+        return [
+          a,
+          b,
+          point.value === "-1" ? "open" : point.value,
+          required,
+          n,
+          paths.length,
+          complete,
+          legal.map((p) => p.join(">")).join("|"),
+        ].join(",");
+      });
+      q("#readout").textContent =
+        k +
+        " / 36 full rolls (" +
+        ((100 * k) / 36).toFixed(1) +
+        "%). " +
+        (point.value === "-1"
+          ? "All landings open."
+          : "Closing " +
+            point.value +
+            " costs " +
+            (36 - k) +
+            " of 36 outcomes.");
+      details();
+    }
+    point.onchange = refresh;
+    q("#sample").onclick = () => {
+      selected = 8;
+      point.value = "19";
+      refresh();
+    };
+    q("#save").onclick = () => {
+      const url = URL.createObjectURL(
+        new Blob(
+          [
+            [
+              "die_1,die_2,closed,required,played,paths_before,paths_after,legal_routes",
+              ...rows,
+            ].join("\r\n"),
+          ],
+          { type: "text/csv" },
+        ),
+      );
+      let link = document.createElement("a");
+      link.href = url;
+      link.download = "point-" + point.value + ".csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    };
+    refresh();
+  </script>
+</html>
