@@ -1,6 +1,8 @@
 # Board Study Lab
 
-What changes when one more landing point closes? Can a king be trapped and still draw? Four small experiments let students make a prediction, inspect a counterexample and reconstruct the answer without an account. Everything needed to play works offline.
+[One Roll to Hit](https://poyeshsoftware.github.io/board-study-lab/hit/) · A daily legal-move puzzle with a roll explorer, printable prompts and a CSV answer key. [How to teach it, reproduce the deck and test the solver](hit/README.md).
+
+What changes when one more landing point closes? Can a king be trapped and still draw? These experiments let students make a prediction, inspect a counterexample and reconstruct the answer without an account. Everything needed to play works offline.
 
 [Open the lab](https://poyeshsoftware.github.io/board-study-lab/) · [Get the complete source and tables](https://github.com/poyeshsoftware/board-study-lab/archive/refs/heads/main.zip) · [Reuse and credits](CREDITS.md)
 

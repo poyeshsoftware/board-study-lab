@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One Roll to Hit · Daily backgammon challenge</title>
+    <meta
+      name="description"
+      content="Is the hit legal? Make one call each day and replay the proof. Compare every roll on the same board and download the results."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="turn.js"></script>
+    <script defer src="pack.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav><a href="../">Board Study Lab</a><span id="stamp"></span></nav>
+      <header>
+        <h1>One Roll to Hit<span>.</span></h1>
+        <p>
+          White moves toward 1. Can you land on the blot marked 1 during a
+          <strong>legal complete turn</strong>?
+        </p>
+      </header>
+      <article>
+        <div>
+          <h2 id="roll"></h2>
+          <div id="board" aria-hidden="true"></div>
+          <p id="desc"></p>
+        </div>
+        <section>
+          <h2>Make your call</h2>
+          <p>
+            Use as many dice as possible. If only one of two different dice can
+            be used, play the larger one if you can.
+          </p>
+          <div class="buttons">
+            <button id="yes">Yes, hit</button><button id="no">No hit</button>
+          </div>
+          <div role="status" id="feedback"></div>
+          <button id="hint">Show a hint</button>
+        </section>
+      </article>
+      <section id="compare" hidden>
+        <h2>What if you rolled differently?</h2>
+        <p>
+          Choose any square to see one full line. The top and left numbers are
+          the two dice. Doubles let you use the same number up to four times.
+          The two orders of an unequal roll each count once.
+        </p>
+        <div class="compare">
+          <div>
+            <div id="grid" role="group" aria-label="Ordered rolls"></div>
+            <p id="stats"></p>
+          </div>
+          <div>
+            <p>
+              <strong>✓</strong> legal hit · <strong>×</strong> excluded hit ·
+              <strong>–</strong> out of reach
+            </p>
+            <p id="answer" aria-live="polite"></p>
+            <button id="csv">Download all 36 rolls</button>
+          </div>
+        </div>
+      </section>
+      <details>
+        <summary>How to read the position</summary>
+        <p>
+          White has two checkers left and thirteen already off. Black has seven
+          points with two checkers each (marked 2) and one unprotected checker
+          (marked 1). White can land on its own checkers or empty points.
+          Hitting sends the lone black checker to the bar. Neither side starts
+          on the bar.
+        </p>
+        <p>
+          The top row runs from 24 to 13, then the bottom row runs from 12 to 1.
+          For a roll of 2 and 5, try both orders and each checker. Once all
+          remaining white checkers are home on 1–6, a die may take a checker off
+          exactly or, if too large, remove the highest remaining checker. See
+          the
+          <a href="https://boardgammon.com/backgammon/rules/"
+            >backgammon rules for moving and bearing off</a
+          >.
+        </p>
+        <p>
+          A legal hit need not be the best move. These composed studies
+          deliberately overrepresent tricky cases. You cannot infer the
+          frequency of a hit in live matches from this collection.
+        </p>
+      </details>
+      <footer>
+        <button id="back" aria-label="Previous day">←</button
+        ><input
+          id="date"
+          type="date"
+          aria-label="Puzzle date"
+          min="1900-01-01"
+          max="2099-12-31"
+        /><button id="forward" aria-label="Next day">→</button
+        ><button id="today">Today</button><button id="print">Print</button>
+      </footer>
+      <p class="fine">
+        A new problem at midnight UTC, on a 366-day cycle. Bookmark any date. No
+        login, ads or tracking.
+        <a
+          href="https://github.com/poyeshsoftware/board-study-lab/tree/main/hit"
+          >Methods and tests</a
+        >
+        · Poyesh Software · CC BY 4.0
+      </p>
+    </main>
+  </body>
+</html>

@@ -35,3 +35,5 @@ summary{font-weight:680;cursor:pointer}
 #covers p{margin:7px 0;font-size:.92rem}
 @media(max-width:720px){.two{grid-template-columns:1fr}.grid{max-width:460px}.grid button{font-size:min(8.7vw,44px)}main{padding:16px 3px}.controls{gap:5px}.controls button{padding:7px;font-size:.81rem}header{font-size:.74rem}.intro{margin-bottom:16px}}
 @media print{.controls,footer,details,.archive,.legend{display:none}.two{grid-template-columns:1.15fr 1fr}.grid{print-color-adjust:exact}.grid button{border:1px solid #999;font-size:28px}.grid .white{color:black;text-shadow:none}.panel{box-shadow:none}}
+.grid i,.grid em{text-shadow:none}
+.grid i{background:#ffffffc9;border-radius:2px;line-height:1.1}
