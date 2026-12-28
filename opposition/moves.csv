@@ -1,0 +1,7 @@
+White move,Result,Drawing replies,All replies,Black can draw with
+Kc4,draw,4,8,Kd6 or Kd8 or Ke6 or Ke8
+Kc5,draw,1,7,Ke6
+Kc6,draw,1,6,Ke6
+Kd4,draw,4,8,Kd6 or Kd8 or Ke6 or Ke8
+Ke5,win,0,5,None
+e5,draw,1,5,Kd7

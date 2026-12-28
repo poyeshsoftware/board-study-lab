@@ -1,6 +1,6 @@
 # Board Study Lab
 
-What changes when one more landing point closes? Can a king be trapped and still draw? Two small experiments let students make a prediction, inspect a counterexample and reconstruct the answer without an account. Everything needed to play works offline.
+What changes when one more landing point closes? Can a king be trapped and still draw? Four small experiments let students make a prediction, inspect a counterexample and reconstruct the answer without an account. Everything needed to play works offline.
 
 [Open the lab](https://poyeshsoftware.github.io/board-study-lab/) · [Get the complete source and tables](https://github.com/poyeshsoftware/board-study-lab/archive/refs/heads/main.zip) · [Reuse and credits](CREDITS.md)
 
@@ -42,3 +42,7 @@ Rebuilding overwrites the two roll tables and the deck in place. Use a fresh cop
 The probability model ends as soon as the designated checker reaches a target. It cannot settle move legality for a whole board. The chess diagrams have just three pieces and three candidate moves each. Their distribution reflects deliberate lesson design. No win-rate, player-skill or fairness claims follow from these tables. Report a suspected error with the layout ID and dice or the puzzle date and move. Avoid sharing names, account details or game histories.
 
 Code is MIT licensed. The original lessons and data are CC BY 4.0. See [credits](CREDITS.md) for attribution and dependency details.
+
+## Next experiments
+
+[Who gets e5?](opposition/README.md) compares all six first moves in a pawn ending. [Can you legally play that hit?](turns/README.md) tests two full-turn rules across 43,200 roll decisions.
