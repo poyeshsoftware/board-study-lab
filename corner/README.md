@@ -18,6 +18,8 @@ For a text-only round, Tab to the square list and use the arrow keys to select a
 
 ## A longer paper game
 
+[Play the twelve-card edition on Screentop](https://screentop.gg/@poyeshsoftware/three-squares). Open a room and have the second player join it in a separate browser. Drag **one** card clear of the stack, give the verdict and explain the exits, then select that card and press **F** to reveal its answer. Keep played cards apart from the remaining stack. The twelve-card format uses six turns and a maximum of twelve points per player. The shorter activity above has a different score limit.
+
 [Print the twelve cards and separate answer key](https://poyeshsoftware.github.io/board-study-lab/corner/cards.html).
 Use single-sided A4 or US Letter paper with browser headers and footers off.
 Give each player six turns, alternating who answers. A correct verdict is worth

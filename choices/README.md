@@ -4,6 +4,8 @@ A puzzle writer selects three moves. A backgammon player sees a path to a hit. I
 
 ## Chess · the quiz changes the answer
 
+[Compare the eight percentages in Tableau Public](https://public.tableau.com/app/profile/peyman.ghaderkourehpaz/viz/Whatchessquizzesleaveout-9442legalmoveson366boards/Sheet1). Cover the blue bars and predict how often each outcome occurs in the complete move pool. Then compare the lengths within each pair. The two pools overlap. The orange choices are a subset of the blue pool, so adding the two percentages has no statistical meaning.
+
 In the [first position](https://poyeshsoftware.github.io/board-study-lab/escape/#2026-12-28), White can play Qb4+, Qc4 or Qh1. One of these three moves is a stalemate. White can also play Kc2, which leaves Black a single escape on a2. Kc2 is absent from the question. What should the denominator be if we want to measure how often a legal move on this board stalemates Black?
 
 We expanded each of the 366 positions in Last Exit to include **every legal first move**. Each row represents one position and one White move. A second calculation using only square coordinates verified the moves and all their legal replies. There are 1,098 rows tagged as quiz choices in a pool of 9,442 rows.

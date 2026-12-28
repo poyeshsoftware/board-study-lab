@@ -5,7 +5,7 @@ Try two questions before sending a chess diagram to print. Do the axes still
 make sense from the other side of the table? Does a marker remain distinct on
 both types of square?
 
-Board Proof has a local checker and a read-only Penpot integration preview.
+Board Proof has a local checker and a read-only Penpot integration.
 The browser version accepts colors and typed labels. The plugin adds selection
 inspection for label bounds and simple fills. Nothing recolors a layer or
 changes the document. Make any corrections in the editor and use its normal
@@ -58,7 +58,7 @@ Two swatches cannot certify a final diagram. For example, opacity inherited
 from a group, a patterned background, shadows, strokes or the printed size of
 a label can change what a reader sees.
 
-## Penpot preview
+## Penpot setup
 
 The [manifest](https://poyeshsoftware.github.io/board-study-lab/proof/public/manifest.json)
 is for testing in a disposable design. See the [Penpot plugin guide](https://help.penpot.app/plugins/create-a-plugin/)
@@ -104,8 +104,22 @@ node examples.mjs
 ```
 
 The SVG generator recreates both diagrams. Type checks use Penpot plugin types
-1.7.0. Native editor behavior, physical printing and Hub approval have not been
-verified. Please report the smallest reproducing example without a private file.
+1.7.0. The hosted integration was checked in a disposable Penpot design on 28 December 2026.
+The following cases also make a short regression test after an editor update.
+
+| Selection | Change | Expected result |
+|---|---|---|
+| A board without text | Run the check | Missing labels on both axes |
+| A board with 16 native labels | Choose White | [Eight files and eight ranks in order](examples/labels.jpg) |
+| The same board | Choose Black without moving the labels | [Both sequences reversed](examples/direction.jpg) |
+| Two new rectangles with the same fill | Keep the default opacity | 1.000 to 1 |
+| The same rectangles | Set fill opacity to 50% | Restore full opacity before comparing |
+| Two opaque rectangles | Use #123c41 and #b1b2b5 | [5.665 to 1, plus grayscale swatches](examples/contrast.jpg) |
+
+The host can omit the opacity of a newly drawn shape. Board Proof now treats
+an omitted value as fully opaque. A specified opacity below 100% still stops
+the comparison. These tests cover the editor. Verify your exported and printed
+sheet separately. Please report the smallest reproducing example without a private file.
 
 Poyesh Software develops Chess Moment. AI-assisted implementation and original
 diagrams. [MIT license](LICENSE).
