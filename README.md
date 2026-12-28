@@ -16,6 +16,7 @@ What changes when one more landing point closes? Can a king be trapped and still
 | Task | Start here | Try this check |
 |---|---|---|
 | Set the schedule | [Club Clock Planner](clock/README.md) | Compare a 40-turn estimate with 60 turns and check the room deadline. |
+| Test a timer | [Turn Bench](turn-bench/README.md) | Replay a bouncing switch, pause and counter rollover on a simulated Arduino Uno. |
 | Keep the scores | [Calc scorebook](scorebook/README.md) | Change Chess C9 from 3 to 1 in the example and find both rows marked Fix. |
 | Teach a corner position | [The last three squares](corner/README.md) | Explain why the queen is protected on b7 but can be captured on a7. |
 | Draw a teaching aid | [Study marks](marks/README.md) and [Board Proof](proof/README.md) | Rotate the example with upright text and check both axes. |

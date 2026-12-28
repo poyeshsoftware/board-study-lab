@@ -1,0 +1,40 @@
+<svg width="1440" height="1080" viewBox="0 0 1440 1080" xmlns="http://www.w3.org/2000/svg"><title>Arduino Uno simulation of a two-player timer</title>
+<rect x="0" y="0" width="1440" height="1080" rx="0" fill="#f6f3e8"/>
+<rect x="0" y="0" width="1440" height="258" rx="0" fill="#102631"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="77" y="68" font-weight="700" font-size="25" fill="#79e5c8" text-anchor="start">TURN BENCH      /      ARDUINO UNO R3      /      SIMULATION</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="72" y="166" font-weight="750" font-size="86" fill="#f6f3e8" text-anchor="start">Five edges. One turn.</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="77" y="222" font-weight="500" font-size="34" fill="#f6f3e8" text-anchor="start">Switch bounce, a 16 ms filter and a clock that rolls over mid-press</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="78" y="321" font-weight="700" font-size="34" fill="#102631" text-anchor="start">01    Left button during the first handoff</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1355" y="323" font-weight="500" font-size="23" fill="#5c6e71" text-anchor="end">Time since reset (ms)</text>
+<polyline points="289.0,360 289.0,601" stroke="#d3d5cc" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="289.0" y="635" font-weight="500" font-size="24" fill="#5c6e71" text-anchor="middle">70</text>
+<polyline points="489.0,360 489.0,601" stroke="#d3d5cc" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="489.0" y="635" font-weight="500" font-size="24" fill="#5c6e71" text-anchor="middle">80</text>
+<polyline points="689.0,360 689.0,601" stroke="#d3d5cc" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="689.0" y="635" font-weight="500" font-size="24" fill="#5c6e71" text-anchor="middle">90</text>
+<polyline points="889.0,360 889.0,601" stroke="#d3d5cc" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="889.0" y="635" font-weight="500" font-size="24" fill="#5c6e71" text-anchor="middle">100</text>
+<polyline points="1089.0,360 1089.0,601" stroke="#d3d5cc" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1089.0" y="635" font-weight="500" font-size="24" fill="#5c6e71" text-anchor="middle">110</text>
+<polyline points="1289.0,360 1289.0,601" stroke="#d3d5cc" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1289.0" y="635" font-weight="500" font-size="24" fill="#5c6e71" text-anchor="middle">120</text>
+<rect x="749.0" y="362" width="320" height="239" rx="0" fill="#d3eae1"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="909.0" y="397" font-weight="700" font-size="25" fill="#036455" text-anchor="middle">16 ms nominal</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="78" y="435" font-weight="600" font-size="26" fill="#102631" text-anchor="start">Pressed</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="78" y="501" font-weight="600" font-size="26" fill="#102631" text-anchor="start">Released</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="78" y="588" font-weight="600" font-size="26" fill="#102631" text-anchor="start">Reported side</text>
+<polyline points="289.0,493 489.0,493 489.0,426 549.0,426 549.0,493 589.0,493 589.0,426 669.0,426 669.0,493 749.0,493 749.0,426 1289.0,426" stroke="#b23e19" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<rect x="289.0" y="543" width="805.8000000000002" height="58" rx="4" fill="#036455"/>
+<rect x="1094.8000000000002" y="543" width="194.19999999999982" height="58" rx="4" fill="#102631"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="307.0" y="582" font-weight="600" font-size="27" fill="#f6f3e8" text-anchor="start">Left</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="1112.8000000000002" y="582" font-weight="600" font-size="27" fill="#f6f3e8" text-anchor="start">Right</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="78" y="692" font-weight="500" font-size="27" fill="#5c6e71" text-anchor="start">The UART callback fires at 110.29 ms. The timer measures the stable interval in whole ticks.</text>
+<polyline points="78,735 1360,735" stroke="#bec8be" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="78" y="805" font-weight="700" font-size="34" fill="#102631" text-anchor="start">02    Remaining time at the pause and restart</text>
+<rect x="77" y="843" width="624" height="164" rx="16" fill="#102631"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="106" y="898" font-weight="700" font-size="25" fill="#79e5c8" text-anchor="start">PAUSE    /    CLOCK 124 ms</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="105" y="966" font-weight="650" font-size="41" fill="#f6f3e8" text-anchor="start">L   217 ms    /    R   124 ms</text>
+<rect x="735" y="843" width="624" height="164" rx="16" fill="#102631"/>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="764" y="898" font-weight="700" font-size="25" fill="#79e5c8" text-anchor="start">RUN    /    CLOCK 225 ms</text>
+<text font-family="Helvetica Neue,Arial,sans-serif" x="763" y="966" font-weight="650" font-size="41" fill="#f6f3e8" text-anchor="start">L   217 ms    /    R   124 ms</text>
+</svg>

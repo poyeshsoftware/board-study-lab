@@ -1,0 +1,13 @@
+{
+  "name": "turn-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Replay switch traces on an emulated Arduino Uno",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "dependencies": {
+    "avr8js": "0.21.2"
+  }
+}
