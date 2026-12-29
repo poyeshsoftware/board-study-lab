@@ -13,7 +13,7 @@
   "icon": "clock.png",
   "categories": [
     "Productivity",
-    "Utilities"
+    "Fun"
   ],
   "commands": [
     {
@@ -28,15 +28,20 @@
     "dev": "ray develop",
     "lint": "ray lint",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "build:web": "esbuild web.ts --bundle --target=es2020 --outfile=public/plan.js"
+    "build:web": "esbuild web.ts --bundle --target=es2020 --outfile=public/plan.js",
+    "fix-lint": "ray lint --fix"
   },
   "dependencies": {
     "@raycast/api": "2.18.1"
   },
   "devDependencies": {
+    "@raycast/eslint-config": "2.2.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
-    "typescript": "^5.9.3",
-    "esbuild": "0.28.2"
-  }
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
 }

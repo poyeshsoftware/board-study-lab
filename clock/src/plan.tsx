@@ -25,6 +25,7 @@ function Timetable({ plan }: { plan: ReturnType<typeof makePlan> }) {
       plan.warning +
       "**" +
       (plan.close === null ? "" : " · Room closes at " + at(plan.close)),
+    ...(plan.fit ? [plan.fit] : []),
     "Round | Start | Clock budget ends | Buffer ends\n---|---|---|---\n" +
       rows.join("\n"),
     "### " + plan.method + " budget per round",
@@ -84,7 +85,7 @@ export default function Command() {
       <Form.TextField
         id="closing"
         title="Room Closes (24h)"
-        placeholder="Optional"
+        placeholder="Optional, e.g. 20:15"
         info="An earlier or equal time means the following day."
       />
       <Form.TextField id="rounds" title="Rounds" defaultValue="5" />

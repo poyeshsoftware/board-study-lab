@@ -56,6 +56,32 @@
     }
     const slack = close === null ? null : close - finish;
     const warning = slack === null ? "No room deadline set" : slack === 0 ? "Exact fit. No time in reserve" : slack > 0 ? span(slack) + " left before closing" : span(-slack) + " past closing";
+    const windowSeconds = close === null ? null : close - start;
+    const capacity = windowSeconds === null ? null : Math.min(24, Math.floor((windowSeconds + pause) / (block + pause)));
+    const breakLimit = windowSeconds === null || rounds === 1 || windowSeconds < rounds * block ? null : Math.min(
+      120,
+      Math.floor((windowSeconds - rounds * block) / ((rounds - 1) * 60))
+    );
+    const guidance = [];
+    if (capacity !== null && windowSeconds !== null) {
+      guidance.push(
+        capacity === 24 ? "All 24 supported rounds fit at this pace." : capacity === 0 ? "Even one round with its reset would miss closing." : "At this pace, the room fits " + capacity + (capacity === 1 ? " complete round." : " complete rounds.")
+      );
+      if (slack !== null && slack < 0 && rounds > 1) {
+        if (breakLimit === null) {
+          guidance.push(
+            "Removing every break would still leave " + span(rounds * block - windowSeconds) + " to cut from play or resets."
+          );
+        } else {
+          const revised = start + rounds * block + (rounds - 1) * breakLimit * 60;
+          const change = breakLimit === 0 ? "Skip the breaks" : "Set each break to " + breakLimit + (breakLimit === 1 ? " minute" : " minutes");
+          guidance.push(
+            change + " to finish all " + rounds + " rounds by " + at(revised) + ". This alternative keeps both clocks and all resets unchanged."
+          );
+        }
+      }
+    }
+    const fit = guidance.join(" ");
     const method = input.mode === "delay" ? "Simple delay" : input.mode === "fixed" ? "Fixed clock" : "Increment";
     const note = input.mode === "delay" ? "Delay applies only during each turn. Unused seconds expire." : input.mode === "increment" ? "Assumes one credit per planned turn. Longer games can exceed this budget." : "Fixed base per player. There is no added turn time.";
     const text = [
@@ -67,6 +93,7 @@
       "Break between rounds \xB7 " + span(pause) + " | Buffer each round \xB7 " + span(buffer),
       "Elapsed \xB7 " + span(finish - start) + (close === null ? "" : " | Closing \xB7 " + at(close)),
       warning,
+      ...fit ? [fit] : [],
       note,
       "Planning estimate in local time. No clock changes included."
     ].join("\n");
@@ -80,6 +107,9 @@
       times,
       close,
       slack,
+      capacity,
+      breakLimit,
+      fit,
       warning,
       method,
       note,
@@ -115,7 +145,7 @@
       get("deadline").textContent = p.warning + (p.close === null ? "" : " \xB7 " + at(p.close));
       get("deadline").classList.toggle("late", p.slack !== null && p.slack < 0);
       get("subtitle").textContent = p.method + " \xB7 " + values.base + " min per side" + (fixed ? "" : " + " + values.bonus + " s \xD7 " + values.moves + " turns per side") + ". Each round includes " + values.buffer + " min for reset. Breaks take " + values.pause + " min.";
-      get("note").textContent = p.note + " Total time including the final reset is " + span(p.finish - p.start) + ". No clock changes included.";
+      get("note").textContent = (p.fit ? p.fit + " " : "") + p.note + " Total time including the final reset is " + span(p.finish - p.start) + ". No clock changes included.";
       get("lines").replaceChildren(
         ...p.times.map((row, i) => {
           const tr = document.createElement("tr");

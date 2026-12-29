@@ -42,6 +42,7 @@ function refresh() {
       values.pause +
       " min.";
     get("note").textContent =
+      (p.fit ? p.fit + " " : "") +
       p.note +
       " Total time including the final reset is " +
       span(p.finish - p.start) +

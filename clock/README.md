@@ -8,7 +8,8 @@ needed. The same calculation also powers the Raycast command in this folder.
 
 ## Can five rounds fit in the room?
 
-The room is available from 18:30 to 20:15. Use five minutes per player and a
+The room is available from 18:30 to 20:15. In Raycast, enter 20:15 in
+**Room Closes**. The browser has that time filled in. Use five minutes per player and a
 three-second increment. Plan for 40 turns by **each** player. Allow two minutes
 to collect a result and reset the table, and five minutes between rounds.
 
@@ -30,6 +31,21 @@ Try 60 turns per player. Each game now receives an extra two minutes and the
 last reset ends at 20:20. The same booking is five minutes short. Shortening
 each of the four breaks by one minute would still leave a one-minute overrun.
 Leave time to clear the room if that is part of the booking.
+
+### Fit the booking without guessing
+
+Enter a closing time to see how many full rounds fit with the current
+settings, up to 24. With 60 turns per side, five 18-minute blocks take
+90 minutes before breaks. The 105-minute booking leaves 15 minutes for
+four gaps. Each break can last at most three whole minutes. Set it to
+three and the last reset ends at 20:12. The planner reports that option
+without changing the original five-minute schedule.
+
+When a schedule is late, compare the proposed finish with the original
+in the copied plan. If even removing every break is insufficient, the
+report tells you how much time you still have to find. Reducing the
+round count might be more realistic than shortening games. The calculation
+never drops the last reset or rounds a partial minute up.
 
 ## Choose a clock
 
@@ -92,9 +108,9 @@ testing, run `npm run dev` with the desktop app installed and select
 only the finish time. Go back to adjust settings. Verify the three worked
 cases above with the desktop app before proposing a Store release.
 
-This is a source preview. Native Raycast interaction and store publication
-remain pending. The manifest author field uses the project account name
-until the Raycast handle can be verified. No marketplace affiliation implied.
+The Raycast author handle is `poyeshsoftware`. Run `npm run lint` to check
+the manifest, icon, code style and formatting. This is a source preview.
+Native Raycast testing and store review are pending.
 
 Poyesh Software develops Chess Moment. Built with AI assistance.
 [MIT license](LICENSE).

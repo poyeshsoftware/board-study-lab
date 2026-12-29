@@ -95,6 +95,57 @@ export function makePlan(input: Inputs) {
         : slack > 0
           ? span(slack) + " left before closing"
           : span(-slack) + " past closing";
+  // Count complete blocks. The last block needs a reset but no following break.
+  const windowSeconds = close === null ? null : close - start;
+  const capacity =
+    windowSeconds === null
+      ? null
+      : Math.min(24, Math.floor((windowSeconds + pause) / (block + pause)));
+  const breakLimit =
+    windowSeconds === null || rounds === 1 || windowSeconds < rounds * block
+      ? null
+      : Math.min(
+          120,
+          Math.floor((windowSeconds - rounds * block) / ((rounds - 1) * 60)),
+        );
+  const guidance = [];
+  if (capacity !== null && windowSeconds !== null) {
+    guidance.push(
+      capacity === 24
+        ? "All 24 supported rounds fit at this pace."
+        : capacity === 0
+          ? "Even one round with its reset would miss closing."
+          : "At this pace, the room fits " +
+            capacity +
+            (capacity === 1 ? " complete round." : " complete rounds."),
+    );
+    if (slack !== null && slack < 0 && rounds > 1) {
+      if (breakLimit === null) {
+        guidance.push(
+          "Removing every break would still leave " +
+            span(rounds * block - windowSeconds) +
+            " to cut from play or resets.",
+        );
+      } else {
+        const revised = start + rounds * block + (rounds - 1) * breakLimit * 60;
+        const change =
+          breakLimit === 0
+            ? "Skip the breaks"
+            : "Set each break to " +
+              breakLimit +
+              (breakLimit === 1 ? " minute" : " minutes");
+        guidance.push(
+          change +
+            " to finish all " +
+            rounds +
+            " rounds by " +
+            at(revised) +
+            ". This alternative keeps both clocks and all resets unchanged.",
+        );
+      }
+    }
+  }
+  const fit = guidance.join(" ");
   const method =
     input.mode === "delay"
       ? "Simple delay"
@@ -128,6 +179,7 @@ export function makePlan(input: Inputs) {
       span(finish - start) +
       (close === null ? "" : " | Closing · " + at(close)),
     warning,
+    ...(fit ? [fit] : []),
     note,
     "Planning estimate in local time. No clock changes included.",
   ].join("\n");
@@ -141,6 +193,9 @@ export function makePlan(input: Inputs) {
     times,
     close,
     slack,
+    capacity,
+    breakLimit,
+    fit,
     warning,
     method,
     note,

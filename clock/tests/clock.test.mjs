@@ -113,3 +113,55 @@ test("Exact accumulation including day rollover for all round counts", () => {
     }
   }
 });
+test("Room capacity counts complete blocks only, with the last reset", () => {
+  assert.equal(run().capacity, 5);
+  const p = run({ moves: "60" });
+  assert.equal(p.capacity, 4);
+  assert.equal(p.breakLimit, 3);
+  assert.match(p.fit, /3 minutes.*20:12:00/);
+  assert.equal(at(p.finish), "20:20:00");
+  assert.ok(p.text.includes(p.fit));
+  assert.equal(run({ closing: "" }).capacity, null);
+  assert.equal(run({ closing: "" }).fit, "");
+  assert.equal(run({ closing: "18:30" }).capacity, 24);
+});
+test("A late round cannot be repaired with negative breaks", () => {
+  const p = run({ closing: "18:42", rounds: "1" });
+  assert.equal(p.capacity, 0);
+  assert.equal(p.breakLimit, null);
+  assert.match(p.fit, /Even one/);
+  assert.doesNotMatch(p.fit, /break/);
+  const q = run({ closing: "19:49" });
+  assert.equal(q.breakLimit, null);
+  assert.match(q.fit, /0h 01m 00s to cut/);
+  const r = run({ closing: "19:50" });
+  assert.equal(r.breakLimit, 0);
+  assert.match(r.fit, /Skip the breaks.*19:50:00/);
+});
+test("Capacity and recovery match enumeration of overnight schedules", () => {
+  for (const time of [
+    "23:51",
+    "00:02",
+    "00:03",
+    "00:37",
+    "01:14",
+    "05:52",
+    "23:50",
+  ]) {
+    for (const bonus of ["0", "1", "7", "180"]) {
+      const params = { start: "23:50", closing: time, bonus, moves: "21" };
+      const expected = Array.from({ length: 24 }, (_, i) =>
+        run({ ...params, rounds: String(i + 1) }),
+      ).filter((p) => p.slack >= 0).length;
+      const p = run(params);
+      assert.equal(p.capacity, expected);
+      if (p.breakLimit !== null) {
+        assert.ok(run({ ...params, pause: String(p.breakLimit) }).slack >= 0);
+        if (p.breakLimit < 120)
+          assert.ok(
+            run({ ...params, pause: String(p.breakLimit + 1) }).slack < 0,
+          );
+      } else assert.ok(run({ ...params, pause: "0" }).slack < 0);
+    }
+  }
+});
