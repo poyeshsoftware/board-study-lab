@@ -6,6 +6,10 @@ A short landing path may be illegal because another sequence uses more dice. The
 
 **Layout 37 tests a different rule.** White on 7 and 16, blot on 5, blocks on 6, 11, 14, 15, 17, 20, 24. With 2 and 5, either die could be played alone. No complete sequence plays both. The 5 must be used. Playing 7 to 5 would illegally choose the smaller die. See the [movement rules](https://boardgammon.com/backgammon/rules/).
 
+## Test a move generator in Java
+
+[Walk through the Java 17 and JUnit example](java/README.md). Run eight tests against the reference decisions. Then deliberately weaken one filter and see which counterexample exposes it. The Java solver also handles a two-checker stack.
+
 ## Download and verify
 
 - [1,200 layouts and aggregate counts](summary.csv)
