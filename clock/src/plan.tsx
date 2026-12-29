@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   Action,
   ActionPanel,
@@ -54,11 +55,31 @@ function Timetable({ plan }: { plan: ReturnType<typeof makePlan> }) {
 }
 export default function Command() {
   const { push } = useNavigation();
+  // Keep the editable values in the command while the preview is on the stack.
+  // Empty fields and the ignored fixed-clock fields should survive Back as typed.
+  const [values, setValues] = useState<Inputs>({
+    start: "18:30",
+    closing: "",
+    rounds: "5",
+    base: "5",
+    mode: "increment",
+    bonus: "3",
+    moves: "40",
+    buffer: "2",
+    pause: "5",
+  });
+  const field = (id: keyof Inputs) => ({
+    id,
+    value: values[id],
+    onChange: (value: string) =>
+      setValues((prev) => ({ ...prev, [id]: value })),
+  });
   async function submit(data: Inputs) {
     try {
       const plan = makePlan(
         data.mode === "fixed" ? { ...data, bonus: "0", moves: "1" } : data,
       );
+      setValues({ ...data });
       push(<Timetable plan={plan} />);
     } catch (e) {
       await showToast({
@@ -80,46 +101,51 @@ export default function Command() {
         </ActionPanel>
       }
     >
-      <Form.Description text="Budget both clocks at one table. Enter whole numbers and local times. Each round can contain many simultaneous games." />
-      <Form.TextField id="start" title="Start (24h)" defaultValue="18:30" />
+      <Form.Description text="Plan one table in local time. Each round can include many simultaneous games." />
       <Form.TextField
-        id="closing"
+        {...field("start")}
+        title="Start (24h)"
+        placeholder="HH:MM"
+      />
+      <Form.TextField
+        {...field("closing")}
         title="Room Closes (24h)"
         placeholder="Optional, e.g. 20:15"
         info="An earlier or equal time means the following day."
       />
-      <Form.TextField id="rounds" title="Rounds" defaultValue="5" />
+      <Form.TextField {...field("rounds")} title="Rounds" placeholder="1–24" />
       <Form.Separator />
-      <Form.TextField id="base" title="Minutes per Player" defaultValue="5" />
-      <Form.Dropdown id="mode" title="Clock Mode" defaultValue="increment">
+      <Form.TextField
+        {...field("base")}
+        title="Minutes per Player"
+        placeholder="1–240"
+      />
+      <Form.Dropdown {...field("mode")} title="Clock Mode">
         <Form.Dropdown.Item value="increment" title="Increment" />
         <Form.Dropdown.Item value="delay" title="Simple Delay" />
-        <Form.Dropdown.Item
-          value="fixed"
-          title="Fixed (Ignores Added Seconds and Turns)"
-        />
+        <Form.Dropdown.Item value="fixed" title="Fixed (No Turn Allowance)" />
       </Form.Dropdown>
       <Form.TextField
-        id="bonus"
+        {...field("bonus")}
         title="Added Seconds per Turn"
-        defaultValue="3"
+        placeholder="0–180"
       />
       <Form.TextField
-        id="moves"
+        {...field("moves")}
         title="Turns per Player"
-        defaultValue="40"
+        placeholder="1–300"
         info="Leave at 40 for zero increment. Fixed mode ignores this field."
       />
       <Form.TextField
-        id="buffer"
+        {...field("buffer")}
         title="Buffer Minutes per Round"
-        defaultValue="2"
+        placeholder="0–60"
         info="Include result entry and table reset, even after the last round."
       />
       <Form.TextField
-        id="pause"
+        {...field("pause")}
         title="Break Minutes"
-        defaultValue="5"
+        placeholder="0–120"
         info="Between rounds only."
       />
     </Form>

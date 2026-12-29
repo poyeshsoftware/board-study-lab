@@ -104,13 +104,17 @@ The [tests](tests/clock.test.mjs) cover invalid input, no bonus, overnight
 events, the final reset and the difference between clock mode and time budget.
 The distribution build type-checks the Raycast command. For local Raycast
 testing, run `npm run dev` with the desktop app installed and select
-**Plan Club Rounds**. Press Return to preview. Copy the full schedule or
-only the finish time. Go back to adjust settings. Verify the three worked
-cases above with the desktop app before proposing a Store release.
+**Plan Club Rounds**. Use **Preview Schedule** (⌘ Return on Mac).
+Copy the full schedule or only the finish time. Press Escape to return,
+change one field and preview again. The closing time and other settings
+are held in the current form, so adjusting a break keeps the original
+clock settings intact.
 
-The Raycast author handle is `poyeshsoftware`. Run `npm run lint` to check
-the manifest, icon, code style and formatting. This is a source preview.
-Native Raycast testing and store review are pending.
+The [Raycast submission](https://github.com/raycast/extensions/pull/36180)
+contains the standalone command and captures from the macOS distribution
+build. The native check reproduced all three finishes in the example above.
+The author handle is `poyeshsoftware`. Run `npm run lint` to check the
+manifest, icon, code style and formatting.
 
 Poyesh Software develops Chess Moment. Built with AI assistance.
 [MIT license](LICENSE).
