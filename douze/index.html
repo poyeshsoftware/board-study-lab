@@ -1,0 +1,70 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Douze, mais avec quels dés ?</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:20px 24px;color:#18323c;background:#fbfaf4;font:17px/1.53 system-ui,sans-serif}
+p,li{max-width:72ch}h1{font:700 clamp(38px,6vw,65px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:19px 0}h2{font:700 26px/1.18 Georgia,serif}h3{font-size:19px}
+a{color:#006254;text-underline-offset:3px}select,button{padding:9px 13px;background:#fff;border:1px solid #3c6063;border-radius:4px;color:#193e42;font:inherit;min-height:44px}button{cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ba3f09;outline-offset:3px}
+nav,.control{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}nav{font-weight:bold;font-size:15px;margin-bottom:20px}
+.control{background:#e2eee8;padding:12px 17px;border-radius:6px;margin-top:22px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:12px 0 20px}
+table{width:100%;border-spacing:3px;table-layout:fixed;font-variant-numeric:tabular-nums}th,td{text-align:center;height:39px;background:#fff;border-radius:5px;border:1px solid #dfe6e2}th{background:#263f4c;color:white;border:0}tbody th{background:#943921}
+td.hit{color:#043834;font-weight:bold;background:#a9e3ca;box-shadow:inset 0 0 0 2px currentColor}td.hit::after{content:" ✓";font-size:.76em}
+caption{text-align:left;font-weight:bold;padding:10px 0}small,footer{font-size:14px}small{font-weight:700;color:#763621}
+.results{border-top:2px solid #18444a;padding-top:12px}summary{cursor:pointer;font-weight:bold;margin:16px 0}details{border-bottom:1px solid #b6c4be}
+output{display:block;overflow-wrap:anywhere}footer{margin-top:32px;border-top:1px solid #7e9b91;padding-top:14px}
+@media(max-width:680px){body{padding:14px}.boards{grid-template-columns:1fr;gap:0}th,td{font-size:15px;height:33px}.control{padding:10px;gap:8px}td.hit::after{font-size:11px}}
+@media print{body{padding:0;font:10.7pt/1.26 serif;color:#111;background:white}nav,.control,button,footer{display:none}.boards{grid-template-columns:1fr 1fr;gap:12px}th,td{background:#fff;color:black;border:1px solid #555;height:24px}h1{font-size:25pt}.hit{border:2px solid #222}table,details,.results{break-inside:avoid}h2{font-size:15pt}a{color:inherit}}
+</style>
+<main><small>PROBABILITÉS &nbsp; / &nbsp; À DEUX &nbsp; / &nbsp; 25 MINUTES</small>
+<h1>Douze, mais avec quels dés ?</h1>
+<p>Votre partenaire marque un point quand la somme des deux dés vaut 12. Vous marquez un point quand le lancer offre 12 pas au backgammon. Le même lancer sert à vous deux. Avez-vous les mêmes chances ? Pouvez-vous marquer ensemble ?</p>
+<nav aria-label="Fichiers"><a href="douze.xlsx" download>Classeur à modifier</a><a href="verifier.py" download>Programme Python</a><a href="README.md">Fiche pour la classe</a></nav>
+<p>On utilise deux dés équilibrés et indépendants, l’un rouge, l’autre blanc. On joue après le coup d’ouverture. Un double offre quatre déplacements de la valeur d’un dé. Pour tout autre lancer, on additionne les deux valeurs. On ignore les obstacles sur le plateau.</p>
+<noscript>Les tableaux interactifs demandent JavaScript. Le classeur et la fiche permettent de réaliser l’activité sans JavaScript.</noscript>
+<section id="interactive" hidden>
+<div class="control"><label for="n">Total recherché</label><select id="n"></select><button id="swap">Masquer les réponses</button><button onclick="window.print()">Imprimer</button></div>
+<p>Le dé rouge indique la ligne et le blanc la colonne. Repérez les cases cochées dans chaque grille.</p>
+<div class="boards" id="tables"></div>
+<div class="results" aria-live="polite"><output id="report"></output></div></section>
+<h2>Comment être sûr du résultat ?</h2>
+<details><summary>Pour 12, suivez les deux doubles.</summary>
+<p>La somme atteint 12 uniquement avec (6, 6). Or ce double offre 24 pas. Il faut (3, 3) pour obtenir 12 pas, et sa somme vaut 6. Chacun a donc une chance sur 36 de marquer. Il est impossible de marquer ensemble.</p></details>
+<details><summary>Pour 4, entourez les couples communs.</summary>
+<p>On trouve (1, 3) et (3, 1) dans les deux tableaux. Pour la somme s’ajoute (2, 2). Pour les pas s’ajoute (1, 1). Les deux listes contiennent trois couples chacune. Leur réunion en contient quatre, car deux couples ont été comptés deux fois.</p></details>
+<details><summary>Pour 7, peut-on conclure sans dresser la liste ?</summary>
+<p>La somme et les pas offerts ne diffèrent que sur la diagonale. Les deux totaux y sont pairs. Pour une cible impaire, les mêmes couples conviennent donc dans les deux grilles. Pour 7, ils sont six.</p></details>
+<h2>Du tableur au programme</h2>
+<p>Dans le classeur, changez C5. Observez les coordonnées des cases avant de lire les effectifs. En K11, on compte les positions où les deux conditions sont vraies simultanément. Dans le programme, l’opérateur <code>&amp;</code> donne l’intersection des deux ensembles de couples. La commande <code>python3 verifier.py 4</code> permet de comparer les listes.</p>
+<p>Pour finir, cherchez une cible réalisable avec la somme mais impossible avec les pas. Puis inversez la question. Justifiez les deux réponses à partir de la diagonale.</p>
+<footer>Consultez <a href="https://www.ffbg.fr/backgammon/regles-du-jeu">la règle des doubles de la Fédération française de backgammon</a> et, pour une séance bilingue, <a href="https://boardgammon.com/backgammon/rules/#doubles" lang="en">Doubles in backgammon</a>. Poyesh Software édite Boardgammon et propose cet exercice avec l’aide de l’IA. Aucune expérimentation en classe n’est revendiquée.</footer></main>
+<script>
+const el=k=>document.getElementById(k),n=el('n'),swap=el('swap');
+for(let i=2;i<=24;i++)n.add(new Option(i,i));n.value='12';let show=true;
+function redraw(){
+ const target=Number(n.value),pairs=[[],[]];el('tables').replaceChildren();
+ for(let game=0;game<2;game++){
+  const t=document.createElement('table');
+  t.createCaption().textContent=(game?'Pas offerts':'Somme des dés')+' pour une cible de '+target;
+  const row=t.createTHead().insertRow();
+  for(let i=0;i<7;i++){const th=document.createElement('th');th.scope='col';th.textContent=i||'Dés';row.append(th)}
+  const body=t.createTBody();
+  for(let i=1;i<=6;i++){
+   const r=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=i;r.append(th);
+   for(let j=1;j<=6;j++){
+    const v=game&&i===j?4*i:i+j,c=r.insertCell();c.textContent=v;
+    if(v===target){pairs[game].push('('+i+', '+j+')');if(show)c.className='hit'}
+   }
+  }
+  el('tables').append(t);
+ }
+ const [a,b]=pairs,both=a.filter(x=>b.includes(x)),either=new Set([...a,...b]);
+ const result=el('report');result.replaceChildren();
+ for(const [label,items] of [['Somme',a],['Pas offerts',b],['En commun',both],['Au moins une règle',[...either]]]){
+  const p=document.createElement('div'),strong=document.createElement('strong');strong.textContent=label+' ('+items.length+'/36) ';p.append(strong,items.join(', ')||'Aucun couple');result.append(p);
+ }
+ result.hidden=!show;result.style.display=show?'block':'none';swap.textContent=show?'Masquer les réponses':'Afficher les réponses'
+}
+n.onchange=redraw;swap.onclick=()=>{show=!show;if(!show)document.querySelectorAll('details').forEach(x=>x.open=false);redraw()};
+el('interactive').hidden=false;redraw()
+</script></html>
