@@ -1,0 +1,106 @@
+﻿Statut géo;Région;Département;Lignes source;Clubs;Clubs_actifs
+1.Champ geoc;Auvergne-Rhône-Alpes;01;13;13;13
+1.Champ geoc;Auvergne-Rhône-Alpes;03;5;5;5
+1.Champ geoc;Auvergne-Rhône-Alpes;07;4;4;4
+1.Champ geoc;Auvergne-Rhône-Alpes;15;1;1;1
+1.Champ geoc;Auvergne-Rhône-Alpes;26;4;4;4
+1.Champ geoc;Auvergne-Rhône-Alpes;38;13;13;13
+1.Champ geoc;Auvergne-Rhône-Alpes;42;4;4;4
+1.Champ geoc;Auvergne-Rhône-Alpes;43;2;2;2
+1.Champ geoc;Auvergne-Rhône-Alpes;63;3;4;4
+1.Champ geoc;Auvergne-Rhône-Alpes;69;19;23;22
+1.Champ geoc;Auvergne-Rhône-Alpes;73;4;4;4
+1.Champ geoc;Auvergne-Rhône-Alpes;74;10;10;10
+1.Champ geoc;Bourgogne-Franche-Comté;21;3;6;6
+1.Champ geoc;Bourgogne-Franche-Comté;25;4;4;4
+1.Champ geoc;Bourgogne-Franche-Comté;39;2;3;3
+1.Champ geoc;Bourgogne-Franche-Comté;58;1;1;1
+1.Champ geoc;Bourgogne-Franche-Comté;70;3;3;2
+1.Champ geoc;Bourgogne-Franche-Comté;71;5;5;5
+1.Champ geoc;Bourgogne-Franche-Comté;89;5;5;5
+1.Champ geoc;Bourgogne-Franche-Comté;90;1;1;1
+1.Champ geoc;Bretagne;22;10;10;10
+1.Champ geoc;Bretagne;29;13;14;14
+1.Champ geoc;Bretagne;35;17;20;20
+1.Champ geoc;Bretagne;56;12;12;12
+1.Champ geoc;Centre-Val de Loire;18;2;2;2
+1.Champ geoc;Centre-Val de Loire;28;4;5;5
+1.Champ geoc;Centre-Val de Loire;36;3;3;3
+1.Champ geoc;Centre-Val de Loire;37;10;10;10
+1.Champ geoc;Centre-Val de Loire;41;6;6;6
+1.Champ geoc;Centre-Val de Loire;45;6;6;6
+1.Champ geoc;Corse;2A;2;2;2
+1.Champ geoc;Corse;2B;6;7;7
+1.Champ geoc;Grand Est;08;8;9;9
+1.Champ geoc;Grand Est;10;5;5;5
+1.Champ geoc;Grand Est;51;5;5;5
+1.Champ geoc;Grand Est;52;2;2;2
+1.Champ geoc;Grand Est;54;7;8;8
+1.Champ geoc;Grand Est;55;2;2;2
+1.Champ geoc;Grand Est;57;16;21;21
+1.Champ geoc;Grand Est;67;28;30;30
+1.Champ geoc;Grand Est;68;22;23;22
+1.Champ geoc;Grand Est;88;5;5;4
+1.Champ geoc;Guadeloupe;971;7;7;7
+1.Champ geoc;Guyane;973;2;3;3
+1.Champ geoc;Hauts-de-France;02;6;6;6
+1.Champ geoc;Hauts-de-France;59;29;30;30
+1.Champ geoc;Hauts-de-France;60;10;10;10
+1.Champ geoc;Hauts-de-France;62;13;13;13
+1.Champ geoc;Hauts-de-France;80;5;5;5
+1.Champ geoc;La Réunion;974;11;11;11
+1.Champ geoc;Martinique;972;4;4;4
+1.Champ geoc;Normandie;14;10;10;9
+1.Champ geoc;Normandie;27;8;8;8
+1.Champ geoc;Normandie;50;6;7;7
+1.Champ geoc;Normandie;61;4;4;4
+1.Champ geoc;Normandie;76;11;12;12
+1.Champ geoc;Nouvelle-Aquitaine;16;5;5;5
+1.Champ geoc;Nouvelle-Aquitaine;17;8;8;8
+1.Champ geoc;Nouvelle-Aquitaine;19;4;4;4
+1.Champ geoc;Nouvelle-Aquitaine;24;2;2;2
+1.Champ geoc;Nouvelle-Aquitaine;33;13;17;17
+1.Champ geoc;Nouvelle-Aquitaine;40;6;6;6
+1.Champ geoc;Nouvelle-Aquitaine;47;6;6;6
+1.Champ geoc;Nouvelle-Aquitaine;64;5;8;8
+1.Champ geoc;Nouvelle-Aquitaine;79;4;4;4
+1.Champ geoc;Nouvelle-Aquitaine;86;3;3;3
+1.Champ geoc;Nouvelle-Aquitaine;87;3;3;3
+1.Champ geoc;Occitanie;09;3;3;3
+1.Champ geoc;Occitanie;11;11;11;10
+1.Champ geoc;Occitanie;12;3;3;3
+1.Champ geoc;Occitanie;30;9;9;9
+1.Champ geoc;Occitanie;31;10;13;13
+1.Champ geoc;Occitanie;32;5;5;5
+1.Champ geoc;Occitanie;34;17;18;18
+1.Champ geoc;Occitanie;46;5;5;5
+1.Champ geoc;Occitanie;48;1;1;1
+1.Champ geoc;Occitanie;65;7;7;7
+1.Champ geoc;Occitanie;66;5;5;5
+1.Champ geoc;Occitanie;81;8;8;8
+1.Champ geoc;Occitanie;82;3;3;3
+1.Champ geoc;Pays de la Loire;44;17;17;17
+1.Champ geoc;Pays de la Loire;49;7;7;7
+1.Champ geoc;Pays de la Loire;53;7;7;7
+1.Champ geoc;Pays de la Loire;72;9;9;9
+1.Champ geoc;Pays de la Loire;85;8;8;8
+1.Champ geoc;Provence-Alpes-Côte d'Azur;04;4;4;4
+1.Champ geoc;Provence-Alpes-Côte d'Azur;05;2;2;2
+1.Champ geoc;Provence-Alpes-Côte d'Azur;06;8;11;11
+1.Champ geoc;Provence-Alpes-Côte d'Azur;13;19;20;20
+1.Champ geoc;Provence-Alpes-Côte d'Azur;83;14;14;13
+1.Champ geoc;Provence-Alpes-Côte d'Azur;84;8;9;9
+1.Champ geoc;Île-de-France;75;17;41;40
+1.Champ geoc;Île-de-France;77;18;19;19
+1.Champ geoc;Île-de-France;78;22;23;23
+1.Champ geoc;Île-de-France;91;15;15;15
+1.Champ geoc;Île-de-France;92;19;19;19
+1.Champ geoc;Île-de-France;93;17;18;18
+1.Champ geoc;Île-de-France;94;18;18;17
+1.Champ geoc;Île-de-France;95;18;19;18
+2.Hors Champ geoc;COM;975;1;1;1
+2.Hors Champ geoc;COM;977;1;1;1
+2.Hors Champ geoc;COM;987;1;1;0
+2.Hors Champ geoc;COM;988;1;4;4
+2.Hors Champ geoc;Monaco;980;1;1;1
+3.NR;NR - Non réparti;NR;1;1;1

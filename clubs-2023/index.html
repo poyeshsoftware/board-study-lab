@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combien de clubs d’échecs en 2023 ? · Le jeu en chiffres</title>
+<style>
+:root{--ink:#112f30;--muted:#4e6461;--bg:#f6f5ee;--green:#006757;--gold:#ffce73;--line:#d8dfd8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--green);text-underline-offset:.2em}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c24a06;outline-offset:3px}
+main,header,footer{width:min(1040px,92%);margin:auto}header,.row,.toolbar,.foot,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:78px;border-bottom:1px solid #bec9c3}.brand,.eyebrow,.year{font-size:.77rem;letter-spacing:.13em;font-weight:720;text-transform:uppercase}.brand{display:flex;gap:11px;align-items:center}.brand svg{background:var(--ink);border-radius:8px}.year{color:var(--green);letter-spacing:.06em}
+h1,h2,.num{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;letter-spacing:-.04em;line-height:1.04}h1{font-size:clamp(2.4rem,5.6vw,4.6rem);padding:36px 0 15px}h2{font-size:clamp(1.7rem,3.8vw,2.4rem)}p{margin:0}.lede{max-width:760px;font-size:1.1rem;color:#355453}.stats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#123d3b;color:white;border-radius:16px;padding:24px 8px;margin:26px 0 22px;overflow:hidden}.stat{padding:0 24px;position:relative}.stat+.stat{border-left:1px solid #ffffff3d}.num{display:block;color:#fff9e9;font-size:clamp(2.6rem,6vw,4rem);line-height:1.12}.stat:nth-child(2) .num{color:var(--gold)}.stat p{font-size:.94rem;color:#e3f2e9}.stats:before{content:"";position:absolute;inset:0 0 0 72%;background:repeating-conic-gradient(#ffffff09 0 25%,transparent 0 50%) 0 0/72px 72px;mask-image:linear-gradient(to right,transparent,#000)}
+.panel{padding:28px 32px 22px;background:#fffefa;border:1px solid var(--line);border-radius:16px}.eyebrow{display:block;color:var(--green);margin:0 0 9px}.note,.caption,footer,.method{color:var(--muted);font-size:.94rem}.caption{margin-top:7px}.toolbar{margin:22px 0 19px;align-items:flex-end}.switch{display:flex;background:#eff2ed;border-radius:10px;padding:4px;gap:2px;max-width:100%}button,select{cursor:pointer;color:inherit;font:inherit;border:1px solid transparent;min-height:42px;border-radius:7px;font-size:.95rem;background:transparent;padding:7px 13px;font-weight:600}.switch button[aria-pressed=true]{background:var(--ink);color:#fff}.toolbar label{font-size:.86rem;font-weight:650}select{max-width:100%;margin-left:6px;border-color:#b1c2b9;background:white}.row{align-items:flex-end}.download{border:1px solid var(--green);color:var(--green);font-size:.9rem}.download:hover,.list button:hover{background:#edf5ee}
+.summary{display:block;border-top:1px solid var(--line);padding:16px 0 12px;font-size:.94rem;font-weight:650}.list{margin:0;padding:0;list-style:none}.list li{border-top:1px solid #e8ede7}.list li:first-child{border-top:none}.list button,.list .plain{display:grid;grid-template-columns:28% 1fr 44px 25px;align-items:center;width:100%;gap:12px;min-height:44px;font-size:.92rem;font-weight:500;line-height:1.22;text-align:left;padding:9px 5px}.list .plain{grid-template-columns:28% 1fr 44px}.bar{height:13px;border-radius:3px;background:#edf0e9;display:block;position:relative;overflow:hidden}.bar i{position:absolute;height:100%;left:0;top:0;background:#167765;border-radius:3px}.active .bar i{background:#b9781e}.count{font-weight:720;text-align:right}.arr{color:var(--green);text-align:center;font-size:1.2rem}.foot{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.foot p{max-width:620px}.return{color:var(--green);text-decoration:underline;text-underline-offset:4px;padding-left:0}button[hidden]{display:none}
+.method{margin:36px 0}.method h2{color:var(--ink);font-size:1.95rem}.method p{margin-top:12px;max-width:860px}.method table{width:100%;border-collapse:collapse;margin:15px 0;color:var(--ink)}th,td{text-align:right;border-bottom:1px solid #ced8d2;padding:8px 4px}th:first-child,td:first-child{text-align:left}tfoot{font-weight:bold}.method a,footer a{font-weight:600}footer{border-top:1px solid #b8c5bd;padding:22px 0 34px}
+@media(max-width:720px){.stat{padding:0 13px}.panel{padding:20px 14px}.list button,.list .plain{grid-template-columns:minmax(0,43%) 1fr 29px 12px;gap:6px;font-size:.83rem;padding:9px 0}.list .plain{grid-template-columns:43% 1fr 30px}.list li span{overflow-wrap:anywhere}.toolbar label{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%}select{font-size:.84rem;min-width:0;max-width:75%}.toolbar{margin-top:12px}.switch{width:100%}.switch button{flex:1;padding:5px}.method table{font-size:.85rem}}
+@media(max-width:520px){header{height:64px}.brand,.year{font-size:.65rem;letter-spacing:.065em}.stats{padding:18px 0}.stat{padding:0 10px}.stat p{font-size:.81rem;line-height:1.35}.num{font-size:2.1rem;margin-bottom:5px}h1{padding-top:26px}.lede{font-size:1rem}.method table{font-size:.76rem}th,td{padding:8px 3px}select{max-width:70%}.row{gap:7px}}
+@media print{body,.panel,.stats{background:white;color:black}.stats .stat *{color:black}.toolbar,.download,.return,.arr,footer{display:none}.panel{padding:10px}.list button,.list .plain{min-height:0;padding:5px}.method{break-before:page}.bar{print-color-adjust:exact}a{color:black}}
+code{overflow-wrap:anywhere}.method li{margin-bottom:10px}@media print{.method h2{break-after:avoid}.method li{break-inside:avoid}#summary{display:block}}</style></head>
+<body>
+<header><span class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><path fill="#ffda91" d="M8 7h5v4h3V7h4v4h3V7h5v7l-4 3v6H12v-6l-4-3zm2 18h16l2 4H8z"/></svg>Le jeu en chiffres</span><span class="year">Échecs · 2023</span></header>
+<main>
+<h1>Combien de clubs d’échecs ?</h1>
+<p class="lede">Une seule ligne du fichier de l’INJEP réunit cinq clubs à Bordeaux. Compter les lignes ferait donc disparaître quatre clubs dès cet exemple. Que donne la somme pour l’ensemble de la fédération ?</p>
+<div class="stats" aria-label="Ensemble du fichier pour la Fédération française des échecs">
+<div class="stat"><strong class="num">822</strong><p>lignes du fichier pour les échecs</p></div>
+<div class="stat"><strong class="num">898</strong><p>clubs recensés par la fédération</p></div>
+<div class="stat"><strong class="num">887</strong><p>clubs avec au moins une licence annuelle</p></div>
+</div>
+<section class="panel" aria-labelledby="titre">
+<div class="row"><div><span class="eyebrow">Dans le champ du géocodage</span><h2 id="titre" tabindex="-1">Les 17 régions représentées</h2></div><a class="note" href="#methode">Pourquoi 889 clubs ici ?</a></div>
+<p class="caption" id="hint">Sélectionnez une région pour afficher ses départements. Les totaux en haut de page restent ceux de la fédération.</p>
+<div class="toolbar">
+<div class="switch" role="group" aria-label="Mesure"><button type="button" aria-pressed="true" id="all">Tous les clubs</button><button type="button" aria-pressed="false" id="active">Clubs actifs</button></div>
+<label for="region">Région<select id="region"><option value="">Toutes les régions</option></select></label>
+</div>
+<div class="summary" id="summary" aria-live="polite"></div>
+<ol class="list" id="list"></ol><noscript>Activez JavaScript pour consulter le détail régional ou utilisez le tableau de synthèse ci-dessous.</noscript>
+<div class="foot"><p class="note" id="scale"></p><button class="download" id="save" type="button">↓ Télécharger la vue en CSV</button></div>
+<button type="button" class="return" hidden id="back">← Toutes les régions</button>
+</section>
+<section class="method" id="methode">
+<h2>Où sont les neuf autres clubs ?</h2>
+<p>Le champ du géocodage couvre ici 889 clubs. Les huit clubs recensés à Monaco et dans les collectivités d’outre-mer figurent à part. Un dernier club n’est rattaché à aucun territoire dans le fichier.</p>
+<table aria-label="Passage des lignes aux clubs par périmètre"><thead><tr><th>Périmètre</th><th>Lignes</th><th>Clubs</th><th>Actifs</th></tr></thead>
+<tbody><tr><td>Champ du géocodage</td><td>816</td><td>889</td><td>879</td></tr><tr><td>Hors champ</td><td>5</td><td>8</td><td>7</td></tr><tr><td>Non réparti</td><td>1</td><td>1</td><td>1</td></tr></tbody>
+<tfoot><tr><td>Fédération entière</td><td>822</td><td>898</td><td>887</td></tr></tfoot></table>
+<p><strong>Calcul.</strong> Dans le millésime 2023, le code 220 désigne la Fédération française des échecs. Les données sont ventilées par commune et, le cas échéant, par quartier prioritaire. On additionne les colonnes <code>Clubs</code> et <code>Clubs_actifs</code> séparément, sans y ajouter les établissements professionnels agréés. L’INJEP classe un club comme actif dès la première licence annuelle.</p>
+<p><strong>Limites.</strong> Le millésime correspond à la saison 2022–2023 ou à l’année civile 2023 selon la fédération. Ces chiffres historiques ne donnent ni l’adresse d’un lieu de jeu ni ses horaires actuels. Un département absent du fichier reste absent du graphique. On ne lui attribue pas la valeur zéro.</p>
+<p><strong>Source.</strong> INJEP-MEDES, ministère chargé des Sports, recensement des licences et clubs sportifs, géocodage Insee. <a href="https://www.data.gouv.fr/datasets/donnees-geocodees-issues-du-recensement-des-licences-et-clubs-aupres-des-federations-sportives-agreees-par-le-ministere-charge-des-sports">Jeu de données et licence ouverte</a> · <a href="https://static.data.gouv.fr/resources/donnees-geocodees-issues-du-recensement-des-licences-et-clubs-aupres-des-federations-sportives-agreees-par-le-ministere-charge-des-sports/20251229-163249/clubs-data-2023.csv">Fichier du 29 décembre 2025</a> · <a href="https://static.data.gouv.fr/resources/donnees-geocodees-issues-du-recensement-des-licences-et-clubs-aupres-des-federations-sportives-agreees-par-le-ministere-charge-des-sports/20251229-163445/clubs-dictionnaire-des-variables.xlsx">Dictionnaire des variables</a>.</p>
+<h2>Comment vérifier les chiffres ?</h2>
+<p>Avant d’ouvrir le <a href="clubs-echecs-2023.csv" download>tableau des 105 groupes</a>, choisissez le point-virgule comme séparateur et importez la colonne Département au format texte. Vous conserverez les zéros initiaux et les codes 2A et 2B.</p>
+<ol><li>Dans le fichier source, filtrez la fédération 220. À Bordeaux, le code 33063 apparaît notamment avec la mention HZ et cinq clubs. Cette ligne compte une fois dans la première colonne de résultats, cinq fois dans la deuxième.</li>
+<li>Dans le tableau agrégé, additionnez les colonnes Lignes source, Clubs et Clubs_actifs. La différence entre les deux dernières, 898 − 887 = 11, compte les clubs sans licence annuelle enregistrée. Elle ne permet pas de conclure à onze fermetures.</li>
+<li>Sélectionnez une région et comparez les deux graphiques. Une barre de même longueur peut représenter un effectif différent si le maximum change. Vérifiez le nombre affiché.</li></ol>
+<p>Pour refaire le calcul, téléchargez <a href="build_clubs.py" download>le script Python</a> et <a href="index.html" download>cette page</a> dans le même dossier. Lancez <code>python3 build_clubs.py</code> avec Python 3.9 ou plus récent. La première exécution récupère le fichier officiel et vérifie son empreinte. En cas de changement du fichier, le programme s’arrête. Consultez <a href="README.md">le protocole de reproduction</a>.</p>
+<p><button class="download" type="button" id="full">↓ Les 105 groupes du fichier en CSV</button></p>
+</section>
+</main>
+<footer><span>Réutilisation indépendante de Poyesh Software, équipe de Chess Moment · 30 décembre 2026. Aucune affiliation à la fédération. <a href="https://github.com/poyeshsoftware/board-study-lab/issues">Signaler une erreur</a>.</span><span>Pour débuter aux échecs · <a href="https://boardgammon.com/fr/chess/learn/check-mate-stalemate/">Échec, mat et pat avec Chess Moment</a></span></footer>
+<script type="application/json" id="data">[["1.Champ geoc","Auvergne-Rhône-Alpes","01",13,13,13],["1.Champ geoc","Auvergne-Rhône-Alpes","03",5,5,5],["1.Champ geoc","Auvergne-Rhône-Alpes","07",4,4,4],["1.Champ geoc","Auvergne-Rhône-Alpes","15",1,1,1],["1.Champ geoc","Auvergne-Rhône-Alpes","26",4,4,4],["1.Champ geoc","Auvergne-Rhône-Alpes","38",13,13,13],["1.Champ geoc","Auvergne-Rhône-Alpes","42",4,4,4],["1.Champ geoc","Auvergne-Rhône-Alpes","43",2,2,2],["1.Champ geoc","Auvergne-Rhône-Alpes","63",3,4,4],["1.Champ geoc","Auvergne-Rhône-Alpes","69",19,23,22],["1.Champ geoc","Auvergne-Rhône-Alpes","73",4,4,4],["1.Champ geoc","Auvergne-Rhône-Alpes","74",10,10,10],["1.Champ geoc","Bourgogne-Franche-Comté","21",3,6,6],["1.Champ geoc","Bourgogne-Franche-Comté","25",4,4,4],["1.Champ geoc","Bourgogne-Franche-Comté","39",2,3,3],["1.Champ geoc","Bourgogne-Franche-Comté","58",1,1,1],["1.Champ geoc","Bourgogne-Franche-Comté","70",3,3,2],["1.Champ geoc","Bourgogne-Franche-Comté","71",5,5,5],["1.Champ geoc","Bourgogne-Franche-Comté","89",5,5,5],["1.Champ geoc","Bourgogne-Franche-Comté","90",1,1,1],["1.Champ geoc","Bretagne","22",10,10,10],["1.Champ geoc","Bretagne","29",13,14,14],["1.Champ geoc","Bretagne","35",17,20,20],["1.Champ geoc","Bretagne","56",12,12,12],["1.Champ geoc","Centre-Val de Loire","18",2,2,2],["1.Champ geoc","Centre-Val de Loire","28",4,5,5],["1.Champ geoc","Centre-Val de Loire","36",3,3,3],["1.Champ geoc","Centre-Val de Loire","37",10,10,10],["1.Champ geoc","Centre-Val de Loire","41",6,6,6],["1.Champ geoc","Centre-Val de Loire","45",6,6,6],["1.Champ geoc","Corse","2A",2,2,2],["1.Champ geoc","Corse","2B",6,7,7],["1.Champ geoc","Grand Est","08",8,9,9],["1.Champ geoc","Grand Est","10",5,5,5],["1.Champ geoc","Grand Est","51",5,5,5],["1.Champ geoc","Grand Est","52",2,2,2],["1.Champ geoc","Grand Est","54",7,8,8],["1.Champ geoc","Grand Est","55",2,2,2],["1.Champ geoc","Grand Est","57",16,21,21],["1.Champ geoc","Grand Est","67",28,30,30],["1.Champ geoc","Grand Est","68",22,23,22],["1.Champ geoc","Grand Est","88",5,5,4],["1.Champ geoc","Guadeloupe","971",7,7,7],["1.Champ geoc","Guyane","973",2,3,3],["1.Champ geoc","Hauts-de-France","02",6,6,6],["1.Champ geoc","Hauts-de-France","59",29,30,30],["1.Champ geoc","Hauts-de-France","60",10,10,10],["1.Champ geoc","Hauts-de-France","62",13,13,13],["1.Champ geoc","Hauts-de-France","80",5,5,5],["1.Champ geoc","La Réunion","974",11,11,11],["1.Champ geoc","Martinique","972",4,4,4],["1.Champ geoc","Normandie","14",10,10,9],["1.Champ geoc","Normandie","27",8,8,8],["1.Champ geoc","Normandie","50",6,7,7],["1.Champ geoc","Normandie","61",4,4,4],["1.Champ geoc","Normandie","76",11,12,12],["1.Champ geoc","Nouvelle-Aquitaine","16",5,5,5],["1.Champ geoc","Nouvelle-Aquitaine","17",8,8,8],["1.Champ geoc","Nouvelle-Aquitaine","19",4,4,4],["1.Champ geoc","Nouvelle-Aquitaine","24",2,2,2],["1.Champ geoc","Nouvelle-Aquitaine","33",13,17,17],["1.Champ geoc","Nouvelle-Aquitaine","40",6,6,6],["1.Champ geoc","Nouvelle-Aquitaine","47",6,6,6],["1.Champ geoc","Nouvelle-Aquitaine","64",5,8,8],["1.Champ geoc","Nouvelle-Aquitaine","79",4,4,4],["1.Champ geoc","Nouvelle-Aquitaine","86",3,3,3],["1.Champ geoc","Nouvelle-Aquitaine","87",3,3,3],["1.Champ geoc","Occitanie","09",3,3,3],["1.Champ geoc","Occitanie","11",11,11,10],["1.Champ geoc","Occitanie","12",3,3,3],["1.Champ geoc","Occitanie","30",9,9,9],["1.Champ geoc","Occitanie","31",10,13,13],["1.Champ geoc","Occitanie","32",5,5,5],["1.Champ geoc","Occitanie","34",17,18,18],["1.Champ geoc","Occitanie","46",5,5,5],["1.Champ geoc","Occitanie","48",1,1,1],["1.Champ geoc","Occitanie","65",7,7,7],["1.Champ geoc","Occitanie","66",5,5,5],["1.Champ geoc","Occitanie","81",8,8,8],["1.Champ geoc","Occitanie","82",3,3,3],["1.Champ geoc","Pays de la Loire","44",17,17,17],["1.Champ geoc","Pays de la Loire","49",7,7,7],["1.Champ geoc","Pays de la Loire","53",7,7,7],["1.Champ geoc","Pays de la Loire","72",9,9,9],["1.Champ geoc","Pays de la Loire","85",8,8,8],["1.Champ geoc","Provence-Alpes-Côte d'Azur","04",4,4,4],["1.Champ geoc","Provence-Alpes-Côte d'Azur","05",2,2,2],["1.Champ geoc","Provence-Alpes-Côte d'Azur","06",8,11,11],["1.Champ geoc","Provence-Alpes-Côte d'Azur","13",19,20,20],["1.Champ geoc","Provence-Alpes-Côte d'Azur","83",14,14,13],["1.Champ geoc","Provence-Alpes-Côte d'Azur","84",8,9,9],["1.Champ geoc","Île-de-France","75",17,41,40],["1.Champ geoc","Île-de-France","77",18,19,19],["1.Champ geoc","Île-de-France","78",22,23,23],["1.Champ geoc","Île-de-France","91",15,15,15],["1.Champ geoc","Île-de-France","92",19,19,19],["1.Champ geoc","Île-de-France","93",17,18,18],["1.Champ geoc","Île-de-France","94",18,18,17],["1.Champ geoc","Île-de-France","95",18,19,18],["2.Hors Champ geoc","COM","975",1,1,1],["2.Hors Champ geoc","COM","977",1,1,1],["2.Hors Champ geoc","COM","987",1,1,0],["2.Hors Champ geoc","COM","988",1,4,4],["2.Hors Champ geoc","Monaco","980",1,1,1],["3.NR","NR - Non réparti","NR",1,1,1]]</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const raw=JSON.parse(byId('data').textContent);
+const geo=raw.filter(r=>r[0]==='1.Champ geoc');
+const regions=[...new Set(geo.map(r=>r[1]))].sort((a,b)=>a.localeCompare(b,'fr'));
+const picker=byId('region');
+for(const r of regions)picker.add(new Option(r,r));
+let metric=1,view=[];
+function draw(){
+ const chosen=picker.value;
+ const totals=new Map();
+ for(const [,reg,dept,,all,active] of geo){
+  if(chosen&&chosen!==reg)continue;
+  const key=chosen?dept:reg;
+  const x=totals.get(key)||[key,0,0];x[1]+=all;x[2]+=active;totals.set(key,x);
+ }
+ view=[...totals.values()].sort((a,b)=>b[metric]-a[metric]||a[0].localeCompare(b[0],'fr'));
+ const max=view[0][metric];
+ byId('titre').textContent=chosen||'Les 17 régions représentées';
+ byId('hint').textContent=chosen?'Les départements sont identifiés par leur code officiel.':'Sélectionnez une région pour afficher ses départements. Les totaux en haut de page restent ceux de la fédération.';
+ byId('back').hidden=!chosen;
+ byId('active').setAttribute('aria-pressed',String(metric===2));byId('all').setAttribute('aria-pressed',String(metric===1));
+ const sum=i=>view.reduce((s,x)=>s+x[i],0);
+ byId('summary').textContent=(metric===2?'Barres · Clubs actifs · ':'Barres · Tous les clubs · ')+(chosen||'Ensemble des régions')+' · '+sum(1)+' clubs, dont '+sum(2)+' actifs';
+ byId('scale').textContent='La barre la plus longue représente '+max+' club'+(max!==1?'s':'')+(metric===2?(max!==1?' actifs':' actif'):'')+'. L’échelle s’adapte à la sélection.';
+ const list=byId('list');list.replaceChildren();list.classList.toggle('active',metric===2);
+ for(const row of view){
+  const n=row[metric],li=document.createElement('li'),line=document.createElement(chosen?'div':'button');
+  const label=document.createElement('span'),bar=document.createElement('span'),fill=document.createElement('i'),count=document.createElement('span');
+  label.textContent=chosen?'Département '+row[0]:row[0];count.textContent=n;count.className='count';
+  bar.className='bar';bar.setAttribute('aria-hidden','true');fill.style.width=(100*n/max)+'%';bar.append(fill);line.append(label,bar,count);
+  if(!chosen){
+   const arr=document.createElement('span');arr.className='arr';arr.textContent='›';arr.setAttribute('aria-hidden','true');line.append(arr);
+   line.type='button';line.addEventListener('click',()=>select(row[0]));
+  }else line.className='plain';
+  li.append(line);list.append(li);
+ }
+}
+function select(name){picker.value=name;draw();byId('titre').focus()}
+byId('back').onclick=()=>select('');picker.onchange=draw;
+byId('all').onclick=()=>{metric=1;draw()};byId('active').onclick=()=>{metric=2;draw()};
+function download(filename,rows){
+ const text=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+byId('save').onclick=()=>download('echecs-2023-'+(picker.value||'regions')+'.csv',[['Région',...(picker.value?['Département']:[]),'Clubs','Clubs_actifs'],...view.map(x=>picker.value?[picker.value,...x]:x)]);
+byId('full').onclick=()=>download('clubs-echecs-2023.csv',[['Statut géo','Région','Département','Lignes source','Clubs','Clubs_actifs'],...raw]);
+draw();
+</script></body></html>
