@@ -128,9 +128,9 @@
     },
     {
       "parameters": {
-        "content": "### How it works\nUse this after a club tournament, before sending standings. A manual run checks the whole draw for a single round robin. It flags repeated opponents even with reversed colours, a player appearing twice in a round, missing games and score errors. An odd field needs one unscored bye per player and round.\n\n### Setup\nRun the included four-player example. Open the last node on the active path and download its CSV. The report flags line 6. Enter 0-1 in that row’s empty result in the input node and rerun. Now expect six games and no errors.\n\n### Customization\nReplace both inputs with your own numbered seats and full results. Use 2 to 32 players. Keep the exact header. Scores are 1-0, 0-1 or 1/2-1/2. For a bye write 2,3,BYE, including the last comma. Use one line per record. Limit the text to 32768 characters and 1002 physical lines.\n\nLine or round 0 means no single source line or valid round applies. Fix malformed rows first, then rerun. Verify scores against the original sheets. No credentials or external calls. Use seat numbers only, since execution history may retain the input. Tested on n8n 2.50.22.",
+        "content": "## Audit a round-robin score sheet\n\n### How it works\n\nUse this after a club tournament, before sending standings. A manual run checks the whole draw for a single round robin. It flags repeated opponents even with reversed colours, a player appearing twice in a round, missing games and score errors. An odd field needs one unscored bye per player and round.\n\n\n\n### Setup\n\nRun the included four-player example. Open the last node on the active path and download its CSV. The report flags line 6. Enter 0-1 in that row’s empty result in the input node and rerun. Now expect six games and no errors.\n\n\n\n### Customization\n\nReplace both inputs with your own numbered seats and full results. Use 2 to 32 players. Keep the exact header. Scores are 1-0, 0-1 or 1/2-1/2. For a bye write 2,3,BYE, including the last comma. Use one line per record. Limit the text to 32768 characters and 1002 physical lines.\n\n\n\nLine or round 0 means no single source line or valid round applies. Fix malformed rows first, then rerun. Verify scores against the original sheets. No credentials or external calls. Use seat numbers only, since execution history may retain the input. Tested on n8n 2.50.22.",
         "width": 520,
-        "height": 960,
+        "height": 1180,
         "color": 1
       },
       "type": "n8n-nodes-base.stickyNote",
@@ -144,7 +144,7 @@
     },
     {
       "parameters": {
-        "content": "## Prepare the score sheet\nUse one entry for the whole event. Paste text directly into the fixed csv field. Never paste names or email addresses.",
+        "content": "## Prepare the score sheet\n\nUse one entry for the whole event. Paste text directly into the fixed csv field. Never paste names or email addresses.",
         "width": 544,
         "height": 512,
         "color": 7
@@ -160,7 +160,7 @@
     },
     {
       "parameters": {
-        "content": "## Find the first place to look\nIncorrect scores still count as scheduled games. A broken row may also leave a missing player. Resolve the numbered lines before chasing gaps.",
+        "content": "## Find the first place to look\n\nIncorrect scores still count as scheduled games. A broken row may also leave a missing player. Resolve the numbered lines before chasing gaps.",
         "width": 544,
         "height": 512,
         "color": 7
@@ -176,7 +176,7 @@
     },
     {
       "parameters": {
-        "content": "## Download one file\nWith errors, the lower path produces a row for each finding. A clean sheet uses the upper path. No results are sent or edited.",
+        "content": "## Download one file\n\nWith errors, the lower path produces a row for each finding. A clean sheet uses the upper path. No results are sent or edited.",
         "width": 384,
         "height": 736,
         "color": 7
