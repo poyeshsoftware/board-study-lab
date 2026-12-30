@@ -1,0 +1,68 @@
+{
+  "width": 1100,
+  "height": 685,
+  "storymap": {
+    "language": "en",
+    "map_type": "osm:standard",
+    "map_as_image": false,
+    "slides": [
+      {
+        "text": {
+          "headline": "Who put a chessboard here?",
+          "text": "<p>A new table, a park opening and a line in a planning report leave different traces. Can you tell which dates belong to the tables? Follow five New York records, then check your answers. The pins locate sites approximately, in time order.</p><p lang=\"fr\">Qui a posé cet échiquier ici ? Une inauguration et un rapport ne disent pas la même chose. À quoi correspondent les cinq dates ? Les repères situent les lieux de façon approximative.</p><p><a href=\"https://poyeshsoftware.github.io/board-study-lab/park-tables/\">Answers and printable activity · Corrigé et fiche</a></p>"
+        },
+        "type": "overview"
+      },
+      {
+        "text": {
+          "headline": "1952 · Central Park",
+          "text": "<p>The pavilion dates to 1952. The Conservancy describes 24 tables around it today. Could you put the same number on a drawing of opening day?</p><p lang=\"fr\">Le pavillon date de 1952. Selon la Central Park Conservancy, 24 tables de jeu entourent aujourd’hui le pavillon. Peut-on en dessiner autant sur un plan du jour de l’ouverture ?</p><p><a href=\"https://www.centralparknyc.org/locations/chess-checkers-house\">Central Park Conservancy</a></p>"
+        },
+        "location": {
+          "lat": 40.76911,
+          "lon": -73.97464
+        }
+      },
+      {
+        "text": {
+          "headline": "1997 · Underwood Park",
+          "text": "<p>A renovation brought chess and checkers tables, benches and play spaces to the park. Which sentence in the record ties the tables themselves to that work?</p><p lang=\"fr\">Lors du réaménagement, le parc a reçu des tables pour les échecs et les dames, des bancs et des aires de jeux. Quelle phrase rattache les tables à ces travaux ?</p><p><a href=\"https://nycgovparks.org/parks/B259/history\">NYC Parks · Underwood</a></p>"
+        },
+        "location": {
+          "lat": 40.68857,
+          "lon": -73.96642
+        }
+      },
+      {
+        "text": {
+          "headline": "2009 · Albert Capsouto Park",
+          "text": "<p>A former parking lot opened as a park in 2009. The city places chess tables near the southwest gate. Does a precise location also give you an installation date?</p><p lang=\"fr\">Un ancien parking est devenu un parc en 2009. La Ville situe les tables d’échecs près de l’entrée sud-ouest. Cette précision suffit-elle pour dater leur installation ?</p><p><a href=\"https://nycgovparks.org/parks/capsouto-park\">NYC Parks · Capsouto</a></p>"
+        },
+        "location": {
+          "lat": 40.72202,
+          "lon": -74.00588
+        }
+      },
+      {
+        "text": {
+          "headline": "2021 · Morningside Park",
+          "text": "<p>Two playgrounds appear in the same paragraph. The 123rd Street work was in 2019. Which street belongs with the chess and table tennis facilities in the 2021 account?</p><p lang=\"fr\">Le même paragraphe mentionne deux aires de jeux. Les travaux de la 123ᵉ Rue datent de 2019. Dans quelle rue la Ville situe-t-elle les tables d’échecs et de ping-pong en 2021 ?</p><p><a href=\"https://nycgovparks.org/parks/morningside-park/history\">NYC Parks · Morningside</a></p>"
+        },
+        "location": {
+          "lat": 40.80663,
+          "lon": -73.95772
+        }
+      },
+      {
+        "text": {
+          "headline": "2025 · MacDonald Park",
+          "text": "<p>A March 2025 rezoning report mentions chess tables in passing. Page 4 lists four open spaces in one paragraph. Which one does the report associate with chess tables?</p><p lang=\"fr\">Un rapport d’urbanisme de mars 2025 mentionne des tables d’échecs au passage. À la page 4, un même paragraphe énumère quatre espaces publics. Auquel le rapport attribue-t-il des tables d’échecs ?</p><p><a href=\"https://www.nyc.gov/assets/planning/download/pdf/about/cpc/240250.pdf#page=4\">NYC City Planning Commission · PDF p. 4</a></p>"
+        },
+        "location": {
+          "lat": 40.72217,
+          "lon": -73.84663
+        }
+      }
+    ]
+  }
+}
