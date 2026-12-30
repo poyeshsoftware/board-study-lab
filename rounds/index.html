@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Who sits out? · Board Study Lab</title><style>
+*{box-sizing:border-box}html{background:#f8f6ee;color:#163338;font:17px/1.58 system-ui,sans-serif}body{max-width:925px;margin:auto;padding:20px 24px}header,.row,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}header{font-weight:730;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 0 18px;border-bottom:1px solid #8da49f}h1,h2,h3{font:500 clamp(2.15rem,6.6vw,4.55rem)/1.06 Georgia,serif;letter-spacing:-.037em;margin:28px 0 16px}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.55rem}a{color:#006454}main>p:first-of-type{font-size:1.15rem}.paper,details,figure{padding:20px 25px;border:1px solid #bac8c0;background:#fffefa;border-radius:12px;margin:17px 0}figure{padding:15px}figcaption,.note,footer{font-size:.91rem;color:#35575a}summary{cursor:pointer;font-weight:650}summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ae450e;outline-offset:3px}input,select,button{font:inherit;color:inherit;padding:8px;max-width:100%}button{cursor:pointer;font-size:.96rem;font-weight:600;background:white;border:1px solid #5e8680;border-radius:7px;min-height:44px}button:hover,button[aria-pressed=true],button.on{color:white;background:#075447}button.on:after{content:" ✓"}table{border-collapse:collapse;width:100%;margin:12px auto}th,td{border:1px solid #b5c4ba;padding:5px;text-align:center}th{background:#dce7dc}.grid{table-layout:fixed}td button{width:100%;padding:4px}td{padding:4px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap}output{display:block;color:#154238;padding:12px;background:#edebd9;border-radius:8px;margin:12px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}footer{margin-top:33px;padding:17px 0;border-top:1px solid #bcc9ba}svg{display:block;max-width:100%;height:auto}li+li{margin-top:6px}p,li,a{overflow-wrap:anywhere}.rank{font-size:.9rem}.narrow{max-width:20em}article{break-inside:avoid}
+@media(max-width:620px){body{padding:10px 12px}.paper,figure,details{padding:10px}.two{grid-template-columns:1fr}td,th{font-size:.87rem;padding:2px}.grid button{font-size:.81rem;min-height:40px;padding:0}.grid td{padding:1px}}
+@media print{body{padding:0}html{background:white;color:black;font-size:10pt}h1{font-size:23pt}h2{font-size:17pt}.noPrint,.row button,output{display:none!important}details{break-before:page;border:0;padding:0}details summary{font-size:16pt}.grid button{min-height:24px;padding:1px}.paper,figure{padding:7px;break-inside:avoid}.two{grid-template-columns:1fr 1fr}.two figure{margin-top:0}section,table{break-inside:avoid}a{color:inherit}footer{font-size:9pt}}
+#settings{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#settings label{font-size:.92em;display:grid;gap:4px}select,input{font:inherit;color:#12383a;padding:.7em;border:1px solid #76968c;background:white;border-radius:.5em;max-width:100%}input{width:7em}#status{border-block:2px solid #23605d;padding:12px 0;margin:18px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:12px}article{background:white;border:1px solid #bbccc4;padding:1em;border-radius:12px}article h3{margin:0 0 .4em;font-size:1.55em}article p{font-variant-numeric:tabular-nums;margin:0;padding:5px 0;display:flex;justify-content:space-between;border-top:1px solid #c9d6d3}.rest{color:#8f4129}article small{font-weight:400}.notes{break-inside:auto}
+@media print{body{line-height:1.18;font-size:10pt}#settings,header,footer,.notes,main>p{display:none!important}h1{font-size:20pt;margin:0}#status{margin:.5em 0;padding:.4em 0}#cards{display:block;columns:3;column-gap:9px;break-inside:auto}article{border:1px dashed #567;margin:0 0 10px;padding:.7em;break-inside:avoid}article p{padding:3px 0}article h3{font-size:15pt}}</style></head>
+<body><header><span>Board Study Lab</span><span>Club desk · Round robin</span></header><main><h1>Who sits out?</h1><p>Give each player a number. Everyone meets once. With an odd number of players, each person rests for one round. You can hand out the numbers on paper and keep all names off this page.</p>
+<form class="paper" id="settings"><label>Players · 2 to 32 <input id="count" value="7" required inputmode="numeric" pattern="[2-9]|[12][0-9]|3[0-2]"></label>
+<label>Follow one player <select id="who"><option value="0">All tables</option></select></label>
+<button type="submit">Recalculate</button><button type="button" id="paper">Print this view</button><button type="button" id="csv">Full CSV</button></form>
+<div id="status" role="status" aria-live="polite"></div><noscript>Use the seven-player CSV linked below for a printable example.</noscript>
+<section id="cards" aria-label="Round cards"></section>
+<section class="notes"><h2>Read a table card</h2>
+<p>The number on the left has side A. In chess, let A take White. In backgammon, A can set up the board. Keep the normal opening roll to choose who moves first. See <a href="https://boardgammon.com/backgammon/rules/">Boardgammon’s opening-roll rule</a>.</p>
+<p>The seven-player example starts with 2 against 7, 6 against 3 and 4 against 5. Player 1 rests. Choose player 3 above and check their first table. They start on side B at table 2. Now try eight players. The total is still seven rounds. The eighth player replaces the spare seat, so nobody rests.</p>
+<h2>What does the check mean?</h2>
+<p>For seven players, each person needs six opponents. Seven times six counts each game twice, once from each chair. That leaves 21 games, with three tables running over seven rounds. The checker counts each unordered pair once, verifies attendance and byes in each round and limits the difference between sides to one per player over the session.</p>
+<p>This is a casual round robin, with no ranking or tie breaks. It does not optimise consecutive colours or how often players change tables. If somebody arrives after play starts, a new draw may repeat earlier games. Finish the current draw or record a separate second session.</p>
+<p><a href="example-7.csv">Seven-player CSV</a> · <a href="rotation.py">Python generator and audit</a> · <a href="test_rotation.py">Tests</a> · <a href="Form1.py">Anvil form</a> · <a href="README.md">Teaching guide</a></p>
+<p class="note">Poyesh Software makes Boardgammon and Chess Moment. All calculations run on this device. No account is needed.</p></section></main>
+<footer><span>Assign each player a number once</span><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/rounds">Poyesh Software · MIT</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+let saved=[];
+addEventListener('beforeprint',()=>{saved=[...document.querySelectorAll('details')].map(e=>[e,e.open]);saved.forEach(([e])=>e.open=true)});
+addEventListener('afterprint',()=>saved.forEach(([e,b])=>e.open=b));
+
+function draw(n) {
+ const m = n%2?n:n-1;
+ return Array.from({length:m},(_,t)=>{
+  const pairs=[];
+  if(n%2===0)pairs.push(t%2?[t+1,n]:[n,t+1]);
+  for(let i=1;i<=Math.floor(m/2);i++){
+   const a=(t+i)%m+1,b=(t-i+m)%m+1;
+   pairs.push(i%2?[a,b]:[b,a]);
+  }
+  return {pairs,bye:n%2?t+1:0};
+ })
+}
+function audit(n,rounds) {
+ const all=new Set(),balance=Array(n).fill(0),rests=Array(n).fill(0);
+ if(rounds.length!==n-(n%2===0?1:0))return false;
+ for(const {pairs,bye}of rounds){
+  const used=new Set();
+  if(pairs.length!==Math.floor(n/2)||!Number.isInteger(bye)||(n%2?bye<1||bye>n:bye!==0))return false;
+  if(bye){used.add(bye);rests[bye-1]++}
+  for(const [a,b]of pairs){
+   const key=Math.min(a,b)+'-'+Math.max(a,b);
+   if(a===b||[a,b].some(x=>!Number.isInteger(x)||x<1||x>n||used.has(x))||all.has(key))return false;
+   used.add(a);used.add(b);all.add(key);balance[a-1]++;balance[b-1]--;
+  }
+  if(used.size!==n)return false;
+ }
+ return all.size===n*(n-1)/2 && balance.every(x=>Math.abs(x)<=1) && rests.every(x=>x===n%2);
+}
+let current=[];
+function render(){
+ let n=Number($('count').value),who=Number($('who').value);
+ current=[];$('cards').replaceChildren();$('csv').disabled=$('paper').disabled=$('who').disabled=true;
+ if(!$('count').checkValidity()||n<2||n>32){$('status').textContent='Enter a whole number from 2 to 32 without leading zeros.';return}
+ const rounds=draw(n);
+ if(!audit(n,rounds)){$('status').textContent='The pairing check failed. Do not use this draw.';return}
+ if($('who').options.length!==n+1){
+  $('who').replaceChildren(new Option('All tables','0'));
+  for(let i=1;i<=n;i++)$('who').append(new Option('Player '+i,String(i)));
+  if(who>n)who=0;$('who').value=String(who);
+ }
+ current=rounds;$('csv').disabled=$('paper').disabled=$('who').disabled=false;
+ $('status').innerHTML='<b>'+n+' players · '+(n===2?'1 round · 1 pair':rounds.length+' rounds · '+n*(n-1)/2+' distinct pairs')+'</b><br>'+((n%2)?'One bye each':'No byes')+' · Sides checked · '+(who?'Player '+who:'All tables');
+ $('cards').innerHTML=rounds.map(({pairs,bye},i)=>'<article><h3>Round '+(i+1)+'</h3>'+pairs.map(([a,b],j)=>who&&a!==who&&b!==who?'':'<p>Table '+(j+1)+' <b>'+a+' <small>vs</small> '+b+'</b></p>').join('')+(bye&&(!who||bye===who)?'<p class="rest">Bye <b>'+bye+'</b></p>':'')+'</article>').join('');
+}
+$('settings').onsubmit=e=>{e.preventDefault();render()};
+$('count').oninput=render;$('who').onchange=render;$('paper').onclick=()=>window.print();
+$('csv').onclick=()=>{
+ if(!current.length)return;
+ const rows=['Round,Table,Seat A,Seat B,Bye'];
+ current.forEach(({pairs,bye},i)=>{pairs.forEach(([a,b],j)=>rows.push([i+1,j+1,a,b,''].join(',')));if(bye)rows.push([i+1,'','','',bye].join(','))});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\r\n')+'\r\n'],{type:'text/csv'}));
+ a.download='rounds-'+$('count').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};render();</script></body></html>
