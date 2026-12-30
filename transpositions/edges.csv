@@ -1,0 +1,24 @@
+From Type,From Name,Edge Type,To Type,To Name
+Position,P00,Nf3,Position,P01
+Position,P01,d5,Position,P02
+Position,P02,d4,Position,P03
+Position,P00,d4,Position,P04
+Position,P04,d5,Position,P05
+Position,P05,Nf3,Position,P03
+Position,P00,h4,Position,P06
+Position,P06,Nf6,Position,P07
+Position,P07,Rh3,Position,P08
+Position,P08,Ng8,Position,P09
+Position,P09,Rh1,Position,P10
+Position,P10,Nf6,Position,P11
+Position,P11,Nf3,Position,P12
+Position,P12,Ng8,Position,P13
+Position,P07,Nf3,Position,P14
+Position,P14,Ng8,Position,P15
+Position,P00,e4,Position,P16
+Position,P16,a6,Position,P17
+Position,P17,e5,Position,P18
+Position,P18,d5,Position,P19
+Position,P16,d5,Position,P20
+Position,P20,e5,Position,P21
+Position,P21,a6,Position,P22

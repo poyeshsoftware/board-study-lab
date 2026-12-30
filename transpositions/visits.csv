@@ -1,0 +1,27 @@
+Route,Ply,From,SAN,To,Strict FEN,Halfmove clock,Fullmove number
+A1,1,P00,Nf3,P01,rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1,1,1
+A1,2,P01,d5,P02,rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq d6 0 2,0,2
+A1,3,P02,d4,P03,rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq d3 0 2,0,2
+A2,1,P00,d4,P04,rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1,0,1
+A2,2,P04,d5,P05,rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq d6 0 2,0,2
+A2,3,P05,Nf3,P03,rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 1 2,1,2
+B1,1,P00,h4,P06,rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b KQkq h3 0 1,0,1
+B1,2,P06,Nf6,P07,rnbqkb1r/pppppppp/5n2/8/7P/8/PPPPPPP1/RNBQKBNR w KQkq - 1 2,1,2
+B1,3,P07,Rh3,P08,rnbqkb1r/pppppppp/5n2/8/7P/7R/PPPPPPP1/RNBQKBN1 b Qkq - 2 2,2,2
+B1,4,P08,Ng8,P09,rnbqkbnr/pppppppp/8/8/7P/7R/PPPPPPP1/RNBQKBN1 w Qkq - 3 3,3,3
+B1,5,P09,Rh1,P10,rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b Qkq - 4 3,4,3
+B1,6,P10,Nf6,P11,rnbqkb1r/pppppppp/5n2/8/7P/8/PPPPPPP1/RNBQKBNR w Qkq - 5 4,5,4
+B1,7,P11,Nf3,P12,rnbqkb1r/pppppppp/5n2/8/7P/5N2/PPPPPPP1/RNBQKB1R b Qkq - 6 4,6,4
+B1,8,P12,Ng8,P13,rnbqkbnr/pppppppp/8/8/7P/5N2/PPPPPPP1/RNBQKB1R w Qkq - 7 5,7,5
+B2,1,P00,h4,P06,rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b KQkq h3 0 1,0,1
+B2,2,P06,Nf6,P07,rnbqkb1r/pppppppp/5n2/8/7P/8/PPPPPPP1/RNBQKBNR w KQkq - 1 2,1,2
+B2,3,P07,Nf3,P14,rnbqkb1r/pppppppp/5n2/8/7P/5N2/PPPPPPP1/RNBQKB1R b KQkq - 2 2,2,2
+B2,4,P14,Ng8,P15,rnbqkbnr/pppppppp/8/8/7P/5N2/PPPPPPP1/RNBQKB1R w KQkq - 3 3,3,3
+C1,1,P00,e4,P16,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1,0,1
+C1,2,P16,a6,P17,rnbqkbnr/1ppppppp/p7/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2,0,2
+C1,3,P17,e5,P18,rnbqkbnr/1ppppppp/p7/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2,0,2
+C1,4,P18,d5,P19,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3,0,3
+C2,1,P00,e4,P16,rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1,0,1
+C2,2,P16,d5,P20,rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2,0,2
+C2,3,P20,e5,P21,rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2,0,2
+C2,4,P21,a6,P22,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3,0,3

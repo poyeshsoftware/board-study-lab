@@ -1,0 +1,24 @@
+Node Type,Node Name,Description,Position key
+Position,P00,Initial position,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -
+Position,P01,After A1 ply 1,rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq -
+Position,P02,After A1 ply 2,rnbqkbnr/ppp1pppp/8/3p4/8/5N2/PPPPPPPP/RNBQKB1R w KQkq -
+Position,P03,"After A1 ply 3, A2 ply 3",rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq -
+Position,P04,After A2 ply 1,rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -
+Position,P05,After A2 ply 2,rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -
+Position,P06,"After B1 ply 1, B2 ply 1",rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b KQkq -
+Position,P07,"After B1 ply 2, B2 ply 2",rnbqkb1r/pppppppp/5n2/8/7P/8/PPPPPPP1/RNBQKBNR w KQkq -
+Position,P08,After B1 ply 3,rnbqkb1r/pppppppp/5n2/8/7P/7R/PPPPPPP1/RNBQKBN1 b Qkq -
+Position,P09,After B1 ply 4,rnbqkbnr/pppppppp/8/8/7P/7R/PPPPPPP1/RNBQKBN1 w Qkq -
+Position,P10,After B1 ply 5,rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b Qkq -
+Position,P11,After B1 ply 6,rnbqkb1r/pppppppp/5n2/8/7P/8/PPPPPPP1/RNBQKBNR w Qkq -
+Position,P12,After B1 ply 7,rnbqkb1r/pppppppp/5n2/8/7P/5N2/PPPPPPP1/RNBQKB1R b Qkq -
+Position,P13,After B1 ply 8,rnbqkbnr/pppppppp/8/8/7P/5N2/PPPPPPP1/RNBQKB1R w Qkq -
+Position,P14,After B2 ply 3,rnbqkb1r/pppppppp/5n2/8/7P/5N2/PPPPPPP1/RNBQKB1R b KQkq -
+Position,P15,After B2 ply 4,rnbqkbnr/pppppppp/8/8/7P/5N2/PPPPPPP1/RNBQKB1R w KQkq -
+Position,P16,"After C1 ply 1, C2 ply 1",rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -
+Position,P17,After C1 ply 2,rnbqkbnr/1ppppppp/p7/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -
+Position,P18,After C1 ply 3,rnbqkbnr/1ppppppp/p7/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq -
+Position,P19,After C1 ply 4,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6
+Position,P20,After C2 ply 2,rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -
+Position,P21,After C2 ply 3,rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq -
+Position,P22,After C2 ply 4,rnbqkbnr/1pp1pppp/p7/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq -

@@ -1,0 +1,7 @@
+ID,Placement,Turn,Class,Question,Explanation
+A,7k/5K2/5Q2/8/8/8/8/8,b,check,"Noirs au trait · Roi noir h8 · Roi blanc f7 · Dame blanche f6","La dame donne échec sur la diagonale f6–g7–h8. Le roi blanc contrôle g8 et g7. La case h7 reste libre. Le seul coup légal est Rh7."
+B,8/8/8/8/8/8/1rk5/K7,w,stalemate,"Blancs au trait · Roi blanc a1 · Roi noir c2 · Tour noire b2","La tour ne vise pas a1. Elle contrôle a2 et b1. Impossible de prendre la tour en b2, car le roi noir la protège. Les Blancs n’ont pas d’autre pièce. Pat."
+C,7k/5K2/8/8/8/8/8/7R,b,mate,"Noirs au trait · Roi noir h8 · Roi blanc f7 · Tour blanche h1","La tour donne échec sur la colonne h et contrôle h7. Le roi blanc couvre g7 et g8. Le roi noir ne peut ni atteindre la tour ni interposer une autre pièce. Mat."
+D,7k/5K1R/8/8/8/8/8/8,b,check,"Noirs au trait · Roi noir h8 · Roi blanc f7 · Tour blanche h7","La tour donne échec mais le roi blanc ne protège pas h7. Il couvre g7 et g8. Le seul coup légal est donc Rxh7. Les deux rois restent seuls après cette prise."
+E,k7/2K5/Q7/8/8/8/8/8,b,mate,"Noirs au trait · Roi noir a8 · Roi blanc c7 · Dame blanche a6","La dame attaque a8 et garde a7. Le roi blanc interdit b7 et b8. Le roi noir est trop loin pour prendre la dame et aucune pièce ne peut couper la ligne. Mat."
+F,7k/5K2/6Q1/8/8/8/8/8,b,stalemate,"Noirs au trait · Roi noir h8 · Roi blanc f7 · Dame blanche g6","La dame contrôle h7 mais pas h8. Le roi blanc garde g7 et g8. Le roi noir n’est pas en échec et les Noirs ne peuvent jouer aucun coup. Pat."

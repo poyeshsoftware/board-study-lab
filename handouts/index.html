@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A chessboard for the classroom · Board Study Lab</title><style>
+*{box-sizing:border-box}html{background:#f8f6ee;color:#163338;font:17px/1.58 system-ui,sans-serif}body{max-width:925px;margin:auto;padding:20px 24px}header,.row,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}header{font-weight:730;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 0 18px;border-bottom:1px solid #8da49f}h1,h2,h3{font:500 clamp(2.15rem,6.6vw,4.55rem)/1.06 Georgia,serif;letter-spacing:-.037em;margin:28px 0 16px}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.55rem}a{color:#006454}main>p:first-of-type{font-size:1.15rem}.paper,details,figure{padding:20px 25px;border:1px solid #bac8c0;background:#fffefa;border-radius:12px;margin:17px 0}figure{padding:15px}figcaption,.note,footer{font-size:.91rem;color:#35575a}summary{cursor:pointer;font-weight:650}summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ae450e;outline-offset:3px}input,select,button{font:inherit;color:inherit;padding:8px;max-width:100%}button{cursor:pointer;font-size:.96rem;font-weight:600;background:white;border:1px solid #5e8680;border-radius:7px;min-height:44px}button:hover,button[aria-pressed=true],button.on{color:white;background:#075447}button.on:after{content:" ✓"}table{border-collapse:collapse;width:100%;margin:12px auto}th,td{border:1px solid #b5c4ba;padding:5px;text-align:center}th{background:#dce7dc}.grid{table-layout:fixed}td button{width:100%;padding:4px}td{padding:4px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap}output{display:block;color:#154238;padding:12px;background:#edebd9;border-radius:8px;margin:12px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}footer{margin-top:33px;padding:17px 0;border-top:1px solid #bcc9ba}svg{display:block;max-width:100%;height:auto}li+li{margin-top:6px}p,li,a{overflow-wrap:anywhere}.rank{font-size:.9rem}.narrow{max-width:20em}article{break-inside:avoid}
+@media(max-width:620px){body{padding:10px 12px}.paper,figure,details{padding:10px}.two{grid-template-columns:1fr}td,th{font-size:.87rem;padding:2px}.grid button{font-size:.81rem;min-height:40px;padding:0}.grid td{padding:1px}}
+@media print{body{padding:0}html{background:white;color:black;font-size:10pt}h1{font-size:23pt}h2{font-size:17pt}.noPrint,.row button,output{display:none!important}details{break-before:page;border:0;padding:0}details summary{font-size:16pt}.grid button{min-height:24px;padding:1px}.paper,figure{padding:7px;break-inside:avoid}.two{grid-template-columns:1fr 1fr}.two figure{margin-top:0}section,table{break-inside:avoid}a{color:inherit}footer{font-size:9pt}}
+[hidden]{display:none!important}.tools textarea{box-sizing:border-box;width:100%;font-size:1rem;padding:8px}.tools select{font:inherit;padding:8px}.summary{min-width:0}code{overflow-wrap:anywhere}.summary h2{margin-top:0}#sheets{display:none}#board,.grid8{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-self:start;max-width:400px;font:bold clamp(14px,3vw,23px)/1 monospace}#board span,.grid8 span{display:grid;place-items:center;aspect-ratio:1}.shade{background:#a6bab9}.light{background:#f9f2d8}.black,.white{width:85%;height:85%;display:grid;place-items:center;border:1.6px solid #142b2e;border-radius:50%}.black{background:#142b2e;color:white}.white{background:white;color:black}.coord{font-size:.77em}#err{color:#8e2711}button[aria-pressed=true]{background:#793819;color:white;outline:2px solid #a34a10}#answers button{font-size:.97em}#reply{border-left:4px solid #91511e;padding:4px 14px}#reply:empty{display:none}@media print{header,.guide,main>p,.noPrint,footer{display:none!important}.all #card,.all h1{display:none!important}.all #sheets{display:block}.grid8,#board{font-size:16pt;width:92mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.grid8 span,#board span{outline:.2pt solid #999}.grid8 .coord,#board .coord{outline:0}.black,.white{color:black!important;background:white!important;border-width:2px}.black{border-style:double;border-width:3px}.pair{break-after:page}.pair .paper{margin:5mm 0;padding:2mm}.key h3{margin:4mm 0 1mm}h2{margin-top:0}p{margin-top:2mm}}</style></head>
+<body><header><span>Board Study Lab</span><span>FEN · English / Français</span></header><main><h1>A chessboard for the classroom</h1><p>Paste just the placement field of a standard chess FEN. Print a board and its square list, or test yourself with six French cards. No account, external scripts, tracking or game upload.</p>
+<div class="paper tools noPrint"><label for="fen">Piece placement · eight ranks, from 8 to 1</label><textarea id="fen" rows="2" maxlength="160" spellcheck="false">7k/5K2/5Q2/8/8/8/8/8</textarea>
+<div class="row"><label for="turn">Turn</label><select id="turn"><option value="b">Black</option><option value="w">White</option></select><button id="draw">Draw my board</button><button id="flip">Flip board</button><button id="print">Print this position</button></div><p role="alert" id="err"></p></div>
+<article id="card" class="paper">
+<div class="two"><div id="board" aria-hidden="true"></div><div class="summary"><h2 id="title"></h2><p id="side"></p><div id="list"></div><p><code id="copy"></code></p><p id="prompt"></p><p>Move / Coup __________________</p></div></div></article>
+<section class="noPrint" lang="fr"><h2>Six positions à classer</h2><p>Choisissez une lettre. Le roi est-il attaqué ? Cherchez ensuite un coup qui le sauve. En notation française, R désigne le roi, D la dame et T la tour. Sur le diagramme, les lettres anglaises K, Q et R désignent ces trois pièces. Les majuscules représentent les Blancs.</p><div class="row" id="cards"></div>
+<div class="row" id="answers"><button data-test="check">Échec avec défense</button><button data-test="mate">Échec et mat</button><button data-test="stalemate">Pat</button></div>
+<p role="status" id="reply"></p><button id="printall">Imprimer les six fiches et le corrigé</button></section>
+<section class="guide"><h2>How to read and test a placement</h2><p>Uppercase letters describe White. Lowercase letters describe Black. K means king, Q queen, R rook, B bishop, N knight and P pawn. A digit skips empty squares and a slash starts a new rank. <code>7k</code> puts a black king on the last square of a rank. With White below, a1 is at bottom left.</p>
+<p>The editor checks notation only. It accepts a blank board or even two white kings. It cannot certify legal play, infer the side to move, reconstruct castling, handle an en passant history or solve an arbitrary diagram. The answer key applies only to the six prepared examples. The custom drawing stays on this device.</p>
+<p>Try <code>8/8/8/8/8/8/4K3/7k</code> with White to move. The list should say White king e2 and Black king h1 after a flip as well. Split the first 8 into 44 to test the error message. A full six-field FEN must be trimmed to the first field.</p><p lang="fr">Pour comparer les cases de fuite avec d’autres exemples, voir <a href="https://boardgammon.com/fr/chess/learn/check-mate-stalemate/">la leçon de Chess Moment sur le mat et le pat</a>, réalisée par notre équipe.</p>
+<p><a href="positions.csv">Six positions and explanations</a> · <a href="check.py">Verify the cards</a> · <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/handouts">Teacher notes</a></p></section><div id="sheets" lang="fr"></div></main>
+<footer><p>Poyesh Software · Original exercises with AI assistance, checked with python-chess.</p><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/handouts">Poyesh Software · MIT</a></footer>
+<script type="application/json" id="data">[{"ID": "A", "Placement": "7k/5K2/5Q2/8/8/8/8/8", "Turn": "b", "Class": "check", "Question": "Noirs au trait · Roi noir h8 · Roi blanc f7 · Dame blanche f6", "Explanation": "La dame donne échec sur la diagonale f6–g7–h8. Le roi blanc contrôle g8 et g7. La case h7 reste libre. Le seul coup légal est Rh7."}, {"ID": "B", "Placement": "8/8/8/8/8/8/1rk5/K7", "Turn": "w", "Class": "stalemate", "Question": "Blancs au trait · Roi blanc a1 · Roi noir c2 · Tour noire b2", "Explanation": "La tour ne vise pas a1. Elle contrôle a2 et b1. Impossible de prendre la tour en b2, car le roi noir la protège. Les Blancs n’ont pas d’autre pièce. Pat."}, {"ID": "C", "Placement": "7k/5K2/8/8/8/8/8/7R", "Turn": "b", "Class": "mate", "Question": "Noirs au trait · Roi noir h8 · Roi blanc f7 · Tour blanche h1", "Explanation": "La tour donne échec sur la colonne h et contrôle h7. Le roi blanc couvre g7 et g8. Le roi noir ne peut ni atteindre la tour ni interposer une autre pièce. Mat."}, {"ID": "D", "Placement": "7k/5K1R/8/8/8/8/8/8", "Turn": "b", "Class": "check", "Question": "Noirs au trait · Roi noir h8 · Roi blanc f7 · Tour blanche h7", "Explanation": "La tour donne échec mais le roi blanc ne protège pas h7. Il couvre g7 et g8. Le seul coup légal est donc Rxh7. Les deux rois restent seuls après cette prise."}, {"ID": "E", "Placement": "k7/2K5/Q7/8/8/8/8/8", "Turn": "b", "Class": "mate", "Question": "Noirs au trait · Roi noir a8 · Roi blanc c7 · Dame blanche a6", "Explanation": "La dame attaque a8 et garde a7. Le roi blanc interdit b7 et b8. Le roi noir est trop loin pour prendre la dame et aucune pièce ne peut couper la ligne. Mat."}, {"ID": "F", "Placement": "7k/5K2/6Q1/8/8/8/8/8", "Turn": "b", "Class": "stalemate", "Question": "Noirs au trait · Roi noir h8 · Roi blanc f7 · Dame blanche g6", "Explanation": "La dame contrôle h7 mais pas h8. Le roi blanc garde g7 et g8. Le roi noir n’est pas en échec et les Noirs ne peuvent jouer aucun coup. Pat."}]</script><script>
+const $=id=>document.getElementById(id);
+let saved=[];
+addEventListener('beforeprint',()=>{saved=[...document.querySelectorAll('details')].map(e=>[e,e.open]);saved.forEach(([e])=>e.open=true)});
+addEventListener('afterprint',()=>saved.forEach(([e,b])=>e.open=b));
+const cards=JSON.parse($('data').textContent);
+const names={k:'king',q:'queen',r:'rook',p:'pawn',n:'knight',b:'bishop'};
+const fr={check:'Échec avec défense',mate:'Échec et mat',stalemate:'Pat'};
+function parseBoard(value){
+ const lines=value.trim().split('/');
+ if(lines.length!==8) throw Error('Use eight ranks separated by seven slashes.');
+ return lines.map((row,i)=>{
+  if(!/^[1-8kqrnbpKQRNBP]+$/.test(row))throw Error('Rank '+(8-i)+' contains an invalid letter, space, zero or empty field. Paste the placement field only.');
+  if(/[1-8]{2}/.test(row))throw Error('Rank '+(8-i)+' has adjacent digits. Combine each empty run into one digit.');
+  let cells=row.replace(/[1-8]/g,n=>'.'.repeat(Number(n)));
+  if(cells.length!==8)throw Error('Rank '+(8-i)+' covers '+cells.length+' squares. Each rank needs exactly eight.');
+  return cells;
+ });
+}
+function append(to,tag,text,kind=''){
+ let e=document.createElement(tag);e.className=kind;e.textContent=text;to.append(e);return e
+}
+function diagram(to,rows,flip){
+ to.replaceChildren();let files='abcdefgh';let order=[0,1,2,3,4,5,6,7];
+ if(flip)order.reverse();
+ for(let i of order){
+  append(to,'span',8-i,'coord');
+  for(let j of order){
+   const c=rows[i][j];let el=append(to,'span','',(i+j)%2?'shade':'light');
+   if(c!=='.')append(el,'b',c,c===c.toUpperCase()?'white':'black');
+  }
+ }
+ append(to,'span','','coord');for(let j of order)append(to,'span',files[j],'coord')
+}
+let card=null,flipped=false,shown=null;
+function paint(){
+ diagram($('board'),shown.rows,flipped);$('list').replaceChildren();
+ $('title').textContent=card?'Fiche '+card.ID:'Custom position';
+ $('side').textContent=(shown.turn==='w'?'White':'Black')+' to move · '+(flipped?'Black':'White')+' below';
+ $('copy').textContent=shown.fen;$('prompt').textContent=card?card.Question:'Syntax only. Legality unchecked.';
+ let pieces=[[],[]];shown.rows.forEach((s,i)=>[...s].forEach((v,j)=>{if(v!=='.')pieces[v===v.toUpperCase()?0:1].push(names[v.toLowerCase()]+' '+'abcdefgh'[j]+(8-i))}));
+ ['White','Black'].forEach((name,i)=>append($('list'),'p',name+' · '+(pieces[i].join(', ')||'none')));
+ $('card').hidden=false;$('answers').hidden=!card;$('reply').textContent='';$('err').textContent='';
+ for(let b of $('cards').children)b.setAttribute('aria-pressed',String(card&&b.textContent===card.ID||false));
+ $('flip').disabled=$('print').disabled=false
+}
+function invalidate(){
+ card=null;shown=null;$('card').hidden=true;$('answers').hidden=true;$('reply').textContent='';
+ $('err').textContent='Select Draw my board to check your changes.';$('print').disabled=$('flip').disabled=true;
+ for(let b of $('cards').children)b.setAttribute('aria-pressed','false');
+}
+$('fen').oninput=$('turn').onchange=invalidate;
+$('draw').onclick=()=>{
+ const fen=$('fen').value.trim();invalidate();
+ try{shown={fen,turn:$('turn').value,rows:parseBoard(fen)};paint()}catch(e){$('err').textContent=e.message}
+};
+$('flip').onclick=()=>{flipped=!flipped;paint()};
+$('print').onclick=()=>window.print();
+$('printall').onclick=()=>{document.body.classList.add('all');try{window.print()}finally{document.body.classList.remove('all')}};
+function choose(c){
+ card=c;flipped=false;shown={fen:c.Placement,turn:c.Turn,rows:parseBoard(c.Placement)};
+ $('fen').value=c.Placement;$('turn').value=c.Turn;paint()
+}
+let sheet;
+for(let [i,c] of cards.entries()){
+ let b=append($('cards'),'button',c.ID);b.setAttribute('aria-label','Fiche '+c.ID);b.onclick=()=>choose(c);
+ if(i%2===0){sheet=append($('sheets'),'section','','pair');append(sheet,'h2','Échec, mat ou pat ? · '+(1+i/2)+' / 3');append(sheet,'p','Classe chaque position. Si une défense existe, indique le coup. K = roi, Q = dame, R = tour. Majuscules pour les Blancs.')}
+ let a=append(sheet,'article','','two paper');
+ let grid=append(a,'div','','grid8');diagram(grid,parseBoard(c.Placement),false);
+ let right=append(a,'div','');append(right,'h2','Fiche '+c.ID);append(right,'p',c.Question);append(right,'p','Réponse ___________________');append(right,'p','Justification ________________')
+}
+let key=append($('sheets'),'section','','key');append(key,'h2','Corrigé · Échec, mat ou pat ?');
+for(const c of cards){append(key,'h3',c.ID+' · '+fr[c.Class]);append(key,'p',c.Explanation)}
+append(key,'p','R = roi, x = prise. Positions composées par Poyesh Software avec assistance d’IA. Vérification des coups avec python-chess.');
+for(let b of $('answers').children)b.onclick=()=>{if(card)$('reply').textContent=(card.Class===b.dataset.test?'Exact. ':'À revoir. ')+fr[card.Class]+'. '+card.Explanation};
+choose(cards[0]);</script></body></html>
