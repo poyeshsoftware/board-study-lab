@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One row, five chess clubs · Board Study Lab</title><style>
+*{box-sizing:border-box}html{background:#f8f6ee;color:#163338;font:17px/1.58 system-ui,sans-serif}body{max-width:925px;margin:auto;padding:20px 24px}header,.row,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}header{font-weight:730;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 0 18px;border-bottom:1px solid #8da49f}h1,h2,h3{font:500 clamp(2.15rem,6.6vw,4.55rem)/1.06 Georgia,serif;letter-spacing:-.037em;margin:28px 0 16px}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.55rem}a{color:#006454}main>p:first-of-type{font-size:1.15rem}.paper,details,figure{padding:20px 25px;border:1px solid #bac8c0;background:#fffefa;border-radius:12px;margin:17px 0}figure{padding:15px}figcaption,.note,footer{font-size:.91rem;color:#35575a}summary{cursor:pointer;font-weight:650}summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ae450e;outline-offset:3px}input,select,button{font:inherit;color:inherit;padding:8px;max-width:100%}button{cursor:pointer;font-size:.96rem;font-weight:600;background:white;border:1px solid #5e8680;border-radius:7px;min-height:44px}button:hover,button[aria-pressed=true],button.on{color:white;background:#075447}button.on:after{content:" ✓"}table{border-collapse:collapse;width:100%;margin:12px auto}th,td{border:1px solid #b5c4ba;padding:5px;text-align:center}th{background:#dce7dc}.grid{table-layout:fixed}td button{width:100%;padding:4px}td{padding:4px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap}output{display:block;color:#154238;padding:12px;background:#edebd9;border-radius:8px;margin:12px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}footer{margin-top:33px;padding:17px 0;border-top:1px solid #bcc9ba}svg{display:block;max-width:100%;height:auto}li+li{margin-top:6px}p,li,a{overflow-wrap:anywhere}.rank{font-size:.9rem}.narrow{max-width:20em}article{break-inside:avoid}
+@media(max-width:620px){body{padding:10px 12px}.paper,figure,details{padding:10px}.two{grid-template-columns:1fr}td,th{font-size:.87rem;padding:2px}.grid button{font-size:.81rem;min-height:40px;padding:0}.grid td{padding:1px}}
+@media print{body{padding:0}html{background:white;color:black;font-size:10pt}h1{font-size:23pt}h2{font-size:17pt}.noPrint,.row button,output{display:none!important}details{break-before:page;border:0;padding:0}details summary{font-size:16pt}.grid button{min-height:24px;padding:1px}.paper,figure{padding:7px;break-inside:avoid}.two{grid-template-columns:1fr 1fr}.two figure{margin-top:0}section,table{break-inside:avoid}a{color:inherit}footer{font-size:9pt}}
+body{padding-top:12px}#dash>.paper{margin-top:8px}h1{font-size:clamp(2rem,4.4vw,3rem);margin:.45em 0 .1em;line-height:1.04}.lead,.intro{margin:4px 0}.intro{color:#8e4828;font-weight:650}#dash{display:grid;grid-template-columns:1.65fr 1fr;gap:14px}.dark{color:#fff;background:#143a3c;border:none}.dark strong{font-size:1.38em;font-variant-numeric:tabular-nums}.rail{background:#355659;height:9px;border-radius:4px;margin:3px 0 7px}.rail span{display:block;background:#f3be77;height:100%;border-radius:4px}#clubs .rail span{background:#abe3d2}#active .rail span{background:#aac5ff}.example>*{display:block}.example label{font-size:.92em}.example p{line-height:1.4;margin:10px 0}#gap{margin:15px 0 0}.paper{min-width:0}textarea,select{width:100%;padding:6px;border:1px solid #617777;background:white;color:#163338;font:inherit;border-radius:6px}textarea,pre{font:1rem/1.5 monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}#error{color:#8d2015}#source{font-size:.95em}#state{font-size:14px;font-weight:400}@media(max-width:660px){#dash{grid-template-columns:1fr}}@media print{.dark{background:white;color:black}.rail{border:1px solid black}.rail span{border:3px solid black}.example button{display:none}}</style></head>
+<body><header><span>Board Study Lab</span><span>CSV lab · <span id="state">Embedded CSV</span></span></header><main><h1>One row, five chess clubs</h1><p class="intro">France · Chess federation · 2023</p>
+<p class="lead">If the file has 822 rows for chess, how many clubs does that represent?</p>
+<div id="dash">
+<section class="paper dark"><div id="rows"><div><strong>822</strong> source rows</div><div class="rail"><span style="width:91.54%"></span></div></div>
+<div id="clubs"><div><strong>898</strong> clubs</div><div class="rail"><span style="width:100%"></span></div></div>
+<div id="active"><div><strong>887</strong> with an annual licence</div><div class="rail"><span style="width:98.78%"></span></div></div><p id="gap" role="status">Counting rows alone misses 76 clubs.</p></section>
+<section class="paper example"><b>Audit one group</b><label for="choose">Clubs · active · rows</label><select id="choose"></select><p id="math"></p><button id="omit">Leave this group out</button></section>
+</div>
+<p id="source">Embedded copy of the eight frequency groups.</p>
+<h2>How can eight lines stand for 822 rows?</h2>
+<p>Each line below collects original rows with the same two counts. Read <code>5,4,1</code> as one source row with five clubs, of which four have at least one annual licence. Removing that line should reduce the totals by one, five and four, respectively. Try it. Then compare with <code>1,0,9</code>. Nine rows can disappear without changing the last bar at all.</p>
+<article class="paper"><label for="csv">Edit the reduced CSV locally</label><textarea rows="10" cols="44" id="csv" spellcheck="false">clubs_per_row,active_per_row,source_rows
+1,0,9
+1,1,766
+2,1,1
+2,2,30
+3,3,7
+4,4,5
+5,4,1
+5,5,3
+</textarea><div class="row"><button id="run">Calculate my table</button><button id="reset">Restore original</button><a href="multiplicity.csv">Download original</a></div>
+<p id="error" role="alert"></p></article>
+<h2>From the lesson to the calculation</h2>
+<p>In The Coding Train’s <a href="https://thecodingtrain.com/tracks/data-and-apis-in-javascript/data/1-client-side/2-tabular-data">Working with Tabular Data</a>, a text response becomes rows, then fields. Here the last field is a frequency. Start with one line and test the difference between counting, summing and weighting before using all eight.</p>
+<pre><code>const [clubs, active, rows] = '5,4,1'.split(',').map(Number)
+const contribution = [rows, rows * clubs, rows * active]
+// [1, 5, 4]</code></pre>
+<p>This parser accepts a deliberately narrow format with three nonnegative integers per line. Quoted commas need a proper CSV parser. <a href="counts.js">Read the counting functions</a> or <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/club-counts">run the tests and rebuild the file</a>. A reset restores the embedded snapshot. Edited numbers stay in this tab and are never uploaded.</p>
+<h2>Where these figures come from</h2><p>The public sports census groups records by geography. This calculation includes the full French chess federation scope, even records outside the geocoding coverage or with missing geography. It counts reported affiliations for this federation, not addresses suitable for a visit. “Active” means at least one annual licence in this data. A club without one may still meet.</p></main>
+<footer><p><a href="https://www.data.gouv.fr/datasets/donnees-geocodees-issues-du-recensement-des-licences-et-clubs-aupres-des-federations-sportives-agreees-par-le-ministere-charge-des-sports">INJEP–MEDES · French Ministry of Sports</a>, geocoding by Insee. 2023 data, published 29 December 2025, Licence Ouverte. Frequency table derived from federation 220. <a href="../clubs-2023/">Regional explorer in French</a>.</p><p>Poyesh Software, the team behind <a href="https://boardgammon.com/chess/">Chess Moment</a>. Developed with AI assistance. MIT applies to the code.</p><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/club-counts">Poyesh Software · Source code</a></footer>
+<script src="counts.js"></script><script>
+const $=id=>document.getElementById(id);
+let saved=[];
+addEventListener('beforeprint',()=>{saved=[...document.querySelectorAll('details')].map(e=>[e,e.open]);saved.forEach(([e])=>e.open=true)});
+addEventListener('afterprint',()=>saved.forEach(([e,b])=>e.open=b));
+
+const original=$('csv').value;
+let groups=[],omit=false,source='Original · 2023';
+function render(){
+ let i=$('choose').selectedIndex, r=groups[i];
+ const n=totals(groups.filter((_,k)=>!omit||k!==i)), max=Math.max(1,...totals(groups));
+ ['rows','clubs','active'].forEach((el,k)=>{
+   $(el).querySelector('strong').textContent=n[k];
+   $(el).querySelector('span').style.width=(n[k]*100/max)+'%';
+ });
+ const diff=n[1]-n[0];
+ $('gap').textContent=diff>0?'Row count falls short by '+diff+'.':diff<0?'Row count exceeds clubs by '+(-diff)+'.':'Row count and clubs match.';
+ $('math').textContent=r.n+' × '+r.clubs+' = '+(r.n*r.clubs)+' clubs. '+r.n+' × '+r.active+' = '+(r.n*r.active)+' active.';
+ $('omit').textContent=omit?'Include this group':'Leave this group out';
+ $('source').textContent=source+(omit?' · Excluding '+$('choose').value:' · All groups');
+}
+function load(data,name){
+ const next=parse(data);
+ groups=next;source=name;omit=false;
+ $('choose').replaceChildren(...groups.map(({clubs,active,n})=>new Option([clubs,active,n].join(', '))));
+ $('choose').selectedIndex=Math.max(0,groups.findIndex(r=>r.clubs===5&&r.active===4));
+ $('error').textContent='';render()
+}
+$('choose').onchange=()=>{omit=false;render()};
+$('omit').onclick=()=>{omit=!omit;render()};
+$('run').onclick=()=>{try{load($('csv').value,'Your calculation')}catch(e){$('error').textContent=e.message+' The chart still shows the last valid calculation.'}};
+$('reset').onclick=()=>{$('csv').value=original;load(original,'Original · 2023')};
+load(original,'Original · 2023');
+// Only use a fetched copy when it matches the embedded version.
+if(location.protocol.startsWith('http'))fetch('multiplicity.csv').then(r=>{
+ if(!r.ok)throw Error('fetch');return r.text()
+}).then(t=>{
+ if(t.trim().replaceAll('\r','')!==original.trim().replaceAll('\r',''))throw Error('snapshot');
+ parse(t);$('state').textContent='CSV checked'
+}).catch(()=>{$('state').textContent='Embedded CSV'});
+</script></body></html>

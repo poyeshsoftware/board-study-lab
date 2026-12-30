@@ -1,0 +1,12 @@
+const {readFileSync}=require('node:fs');
+const {deepEqual,throws}=require('node:assert/strict');
+const {parse,totals}=require('./counts.js');
+const t=readFileSync(__dirname+'/multiplicity.csv','utf8');
+const x=parse(t);
+deepEqual(totals(x),[822,898,887]);
+deepEqual(totals(x.filter(r=>r.clubs!==5||r.active!==4)),[821,893,883]);
+deepEqual(totals(x.filter(r=>r.active!==0)),[813,889,887]);
+deepEqual(totals(parse(t.replaceAll('\r',''))),[822,898,887]);
+for(const bad of ['1,3,1','a,1,1','1,0,0','1,0,-1','1,1,1,1','0.5,0,1','123456,1,1','<script>,0,1'])throws(()=>parse(t.trim()+'\n'+bad));
+throws(()=>parse('wrong\n1,2,3'));
+console.log('Totals, two removals, newlines and invalid fixtures passed.');
