@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One tap, two moves · Board Study Lab</title><style>
+*{box-sizing:border-box}html{background:#f8f6ee;color:#163338;font:17px/1.58 system-ui,sans-serif}body{max-width:925px;margin:auto;padding:20px 24px}header,.row,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}header{font-weight:730;font-size:.81rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 0 18px;border-bottom:1px solid #8da49f}h1,h2,h3{font:500 clamp(2.15rem,6.6vw,4.55rem)/1.06 Georgia,serif;letter-spacing:-.037em;margin:28px 0 16px}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.55rem}a{color:#006454}main>p:first-of-type{font-size:1.15rem}.paper,details,figure{padding:20px 25px;border:1px solid #bac8c0;background:#fffefa;border-radius:12px;margin:17px 0}figure{padding:15px}figcaption,.note,footer{font-size:.91rem;color:#35575a}summary{cursor:pointer;font-weight:650}summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ae450e;outline-offset:3px}input,select,button{font:inherit;color:inherit;padding:8px;max-width:100%}button{cursor:pointer;font-size:.96rem;font-weight:600;background:white;border:1px solid #5e8680;border-radius:7px;min-height:44px}button:hover,button[aria-pressed=true],button.on{color:white;background:#075447}button.on:after{content:" ✓"}table{border-collapse:collapse;width:100%;margin:12px auto}th,td{border:1px solid #b5c4ba;padding:5px;text-align:center}th{background:#dce7dc}.grid{table-layout:fixed}td button{width:100%;padding:4px}td{padding:4px}pre,code{overflow-wrap:anywhere;white-space:pre-wrap}output{display:block;color:#154238;padding:12px;background:#edebd9;border-radius:8px;margin:12px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}footer{margin-top:33px;padding:17px 0;border-top:1px solid #bcc9ba}svg{display:block;max-width:100%;height:auto}li+li{margin-top:6px}p,li,a{overflow-wrap:anywhere}.rank{font-size:.9rem}.narrow{max-width:20em}article{break-inside:avoid}
+@media(max-width:620px){body{padding:10px 12px}.paper,figure,details{padding:10px}.two{grid-template-columns:1fr}td,th{font-size:.87rem;padding:2px}.grid button{font-size:.81rem;min-height:40px;padding:0}.grid td{padding:1px}}
+@media print{body{padding:0}html{background:white;color:black;font-size:10pt}h1{font-size:23pt}h2{font-size:17pt}.noPrint,.row button,output{display:none!important}details{break-before:page;border:0;padding:0}details summary{font-size:16pt}.grid button{min-height:24px;padding:1px}.paper,figure{padding:7px;break-inside:avoid}.two{grid-template-columns:1fr 1fr}.two figure{margin-top:0}section,table{break-inside:avoid}a{color:inherit}footer{font-size:9pt}}
+#demo{background:#133936;max-width:100%;margin:1rem 0;border-radius:12px;overflow:hidden}canvas{display:block;width:100%!important;height:auto!important;cursor:pointer;touch-action:manipulation}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.stats strong{font-size:1.55rem;font-variant-numeric:tabular-nums}pre{padding:1rem;font:1rem/1.45 monospace;background:#153e41;color:white;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}.lead{font-size:1.19em}.top button[aria-pressed=true]{background:#79361b;color:white;box-shadow:0 0 0 3px #d99057}button{max-width:100%;white-space:normal}#log{margin:0}td,th{text-align:left}@media print{pre{background:white;color:black;border:1px solid #bbb;break-inside:avoid}h2{break-after:avoid}}</style></head>
+<body><header><span>Board Study Lab</span><span>Phaser 4.3 · input lab</span></header><main><h1>One tap, two moves</h1><p class="lead">A checker jumps two spaces on one tap. The animation looks guilty. Count the listeners before you change the easing curve.</p>
+<div class="paper top"><div class="row"><button id="broken" disabled aria-pressed="false">Repeated subscription</button><button id="fixed" disabled aria-pressed="true">Single subscription</button></div>
+<p>Select a mode to reset. Press <b>Resize</b> once, then tap the rail once or press <b>Move</b>. Compare the number of moves with the number of listeners.</p>
+<div id="demo" aria-label="Nine stops. The Move button provides the same action as tapping this rail."></div>
+<div class="row"><button id="reshape" disabled>Resize</button><button id="step" disabled>Move</button><button id="clear" disabled>Reset</button></div>
+<div role="status" aria-atomic="true"><div class="stats"><span><strong id="size">0</strong> resizes</span><span><strong id="bindings">0</strong> listeners</span><span><strong id="total">0</strong> moves</span></div><p id="log">Loading the local Phaser library. If it does not load, use the code walkthrough below.</p></div></div>
+<h2>1. Make the error repeatable</h2>
+<p>Imagine that a resize rebuilds a board. Each rebuild connects a move handler to the turn event. The old handler survives because the scene survives. After one resize, one input triggers two calls. After two resizes it triggers three. Our tiny scene uses a real Phaser canvas and a separate emitter for just this command. The repeated subscription is an intentional mistake in our code.</p>
+<pre><code>let lastWidth = this.scale.width
+const step = () =&gt; { turns += 1 }
+turn.on('step', step)
+this.scale.on('resize', () =&gt; {
+  if (this.scale.width === lastWidth) return
+  lastWidth = this.scale.width
+  turn.on('step', step)  // one more subscription each time
+  layout()
+})</code></pre>
+<p>Tap <b>Repeated subscription</b>. Resize twice. Does the listener count change before you move? Now tap once. The total is three although you supplied one input. An animation that stops at the last requested target can hide the intermediate moves.</p>
+<h2>2. Give the subscription a lifetime</h2>
+<p>Switch to <b>Single subscription</b>. Repeat the exact sequence. The resize count changes and one move lands on stop two. Keep the function that changes the state outside the function that lays out the rail. Bind each handler once in the scene’s create method. Remove the same handlers on shutdown. The example below is a pattern for adapting to your own scene.</p>
+<pre><code>const step = () =&gt; { turns += 1; paint(turns) }
+const onResize = () =&gt; layout(turns)
+turn.on('step', step)
+this.scale.on('resize', onResize)
+this.events.once('shutdown', () =&gt; {
+  turn.off('step', step)
+  this.scale.off('resize', onResize)
+})</code></pre>
+<p>In the running example each move updates the total before starting a tween. A resize stops any in-flight tween and redraws from the current total, so a late callback cannot change the count. The two modes own a private emitter. Avoid removing all listeners on a shared scene emitter since other controls may depend on it.</p>
+<h2>3. Challenge the fix</h2>
+<table><thead><tr><th>Starting from a fresh mode</th><th>Repeated</th><th>Single</th></tr></thead><tbody>
+<tr><td>One tap, no resize</td><td>1</td><td>1</td></tr>
+<tr><td>Two resizes, one Move</td><td>3</td><td>1</td></tr>
+<tr><td>Two resizes, two Moves</td><td>6</td><td>2</td></tr>
+<tr><td>Ten resizes, one Move</td><td>8, capped</td><td>1</td></tr></tbody></table>
+<p>Use Tab to reach Move. Space and Enter activate the same native button. Resize mid-animation and check that the count stays put. The rail wraps after nine stops while the counter keeps increasing. The cap of eight is a safety bound in this exercise. Resizing your browser can also trigger a Phaser notification. The lab counts only changes of the logical canvas width. The Resize button alternates that width.</p>
+<p>The rail models a single command. In an actual board game a legal turn may have several steps. For example, an opening 3 and 1 can move two different checkers. See the movement section of <a href="https://boardgammon.com/backgammon/rules/">our backgammon rules guide</a>. Test one accepted step at a time. This example does not model server retries, input debouncing or legal moves.</p>
+<p><a href="lab.js">Inspect the complete scene</a> · <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/one-click">Run the regression tests</a> · <a href="https://docs.phaser.io/phaser/concepts/events">Phaser events</a> · <a href="https://docs.phaser.io/phaser/concepts/scale-manager">Scale manager</a></p></main>
+<footer><p>Original example by Poyesh Software with AI assistance. <a href="PHASER-LICENSE.md">Phaser 4.3.0 by Richard Davey and Phaser Studio Inc. · MIT</a>.</p><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/one-click">Poyesh Software · MIT</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+let saved=[];
+addEventListener('beforeprint',()=>{saved=[...document.querySelectorAll('details')].map(e=>[e,e.open]);saved.forEach(([e])=>e.open=true)});
+addEventListener('afterprint',()=>saved.forEach(([e,b])=>e.open=b));
+</script><script src="phaser.min.js"></script><script src="lab.js"></script></body></html>
