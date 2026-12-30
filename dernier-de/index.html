@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peut-on sortir un pion avec le 5 ? | Atelier à deux</title>
+<style>
+*{box-sizing:border-box}html{font:17px/1.49 system-ui,sans-serif;background:#f6f5ee;color:#192f34}body{max-width:900px;margin:auto;padding:21px clamp(14px,4vw,36px) 40px}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #879795;padding-bottom:14px;font-weight:650}footer{margin-top:22px;border-top:1px solid #879795;padding-top:18px;font-size:.92rem}
+h1,h2{font:600 clamp(2.1rem,5vw,3.55rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:28px 0 16px}h2{font-size:clamp(1.7rem,3.7vw,2.4rem)}
+p{margin:.65em 0;max-width:73ch}a{color:#075b55;text-underline-offset:.18em}button{background:#154c44;border:1px solid #154c44;border-radius:6px;color:white;padding:.57em .8em;font:inherit;cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a0431d;outline-offset:3px}
+summary{cursor:pointer;font-weight:680}details{margin-top:1rem;background:#e6eee6;padding:14px}
+.board{background:white;padding:clamp(11px,3vw,25px);border:2px solid #183b38;margin:20px 0}
+.board p{margin:0}.board .row{font-size:1.04rem;line-height:1.2;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);margin:18px 0 12px;border-top:2px solid #283939;border-bottom:2px solid #283939}
+.grid>span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 0 0;background:#f7f4ec;border-right:1px solid #455d5e;min-height:clamp(6.6rem,20vw,10rem)}
+.grid>span:first-child{border-left:1px solid #455d5e}.grid>span:nth-child(even){background:#dce7df}
+.grid b{width:100%;text-align:center;border-top:1px solid #405858;padding:6px 0;font-size:1.12rem}
+.grid i{display:block;width:clamp(25px,6.6vw,51px);aspect-ratio:1;border:3px solid #142b2e;border-radius:50%;background:white;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px #142b2e}
+#work p{min-height:3em}#buttons{display:flex;flex-wrap:wrap;gap:9px}#buttons:empty{display:none}
+label{display:block;margin-bottom:.6em}input{width:1.1em;height:1.1em}
+.lines{display:none}
+@media print{@page{margin:14mm}html{font:11.5pt/1.33 system-ui;color:#000;background:white}body{padding:0}nav,button,summary,#work,footer{display:none}h1{font-size:23pt;margin:0 0 10px}h2{font-size:17pt}h3{margin:10px 0 6px}.row{font-weight:bold}.board{margin:14px 0;padding:14px}.grid>span{min-height:96px}.grid i{width:33px}.lines{display:block;border-top:1px solid #555;border-bottom:1px solid #555;padding:14px 0;margin-top:12px}details{padding:0;background:white;break-before:page}.grid b{font-size:12pt}.print{display:block}details h2{margin-top:0}details p{margin:.9em 0}}
+</style></head>
+<body><nav>Board Study Lab / Atelier à deux <button id="print" type="button">Imprimer avec le corrigé</button></nav>
+<main><h1>Peut-on sortir un pion avec le 5 ?</h1><p><strong>Un atelier de backgammon à deux, avec deux jetons et une feuille de papier</strong></p><p>Tracez six cases et numérotez-les de 6 à 1, de gauche à droite. Placez un jeton en 6 et un autre en 4. Ce sont les deux derniers pions blancs. Les treize autres sont déjà sortis. Les Noirs sont loin et ne gênent aucun déplacement. Les Blancs jouent 5 et 2.</p>
+<div class="board"><div class="row"><span id="label">Départ des Blancs</span><span id="roll">Dés 5 et 2</span></div>
+<div class="grid" aria-hidden="true"><span><i></i><b>6</b></span><span><b>5</b></span><span><i></i><b>4</b></span><span><b>3</b></span><span><b>2</b></span><span><b>1</b></span></div>
+<p id="occupied">Un pion blanc en 6, un en 4. La sortie se trouve à droite du 1.</p></div>
+<p>L’un de vous déplace les pions, l’autre note chaque étape. Cherchez une façon de sortir un pion ce tour-ci. Puis remettez les jetons en place et inversez l’ordre des dés. Avant de lire la suite, écrivez ce que le 5 vous permet de faire si la case 5 est vide.</p>
+<div id="work"><div id="buttons"></div><p id="status" role="status">Choisissez le premier déplacement. Essayez ensuite une autre suite.</p><button id="again">Recommencer</button></div>
+<div class="lines">Suite 1<br><br>Suite 2<br><br>Suite 3</div>
+<h2>Avant de comparer</h2>
+<label><input type="checkbox"> J’ai utilisé les deux dés.</label><label><input type="checkbox"> J’ai nommé la case occupée la plus éloignée avant de sortir un pion.</label><label><input type="checkbox"> Je sais distinguer une sortie exacte d’une sortie avec un dé trop grand.</label><details id="key"><summary>Comparer les suites et faire le bilan</summary><h2>Corrigé</h2><p>La case 5 est vide, mais un pion se trouve plus loin de la sortie, en 6. Le 5 ne permet donc pas encore de sortir le pion de la case 4. Pour revoir à quel moment la sortie peut commencer, consultez le rappel des règles. <a href="https://boardgammon.com/fr/backgammon/rules/#overview">Vérifier les règles</a>.</p><h3>Le 5 en premier</h3><p>Jouez d’abord le 5. Le pion en 6 rejoint la case 1. Le 2 déplace ensuite le pion de 4 à 2. Il reste deux pions, en 2 et en 1. Pourquoi le 2 ne peut-il pas sortir celui de la case 1 ? Parce qu’un pion se trouve encore en 4 au moment de jouer ce dé.</p><h3>Le 2 depuis la case 6</h3><p>Repartez de 6 et 4. Jouez le 2 de 6 à 4. Les deux pions se retrouvent en 4. Cette fois, aucune case plus éloignée de la sortie n’est occupée par un Blanc. Avec le 5, sortez donc un pion de la case 4. L’autre reste en 4.</p><h3>Le 2 depuis la case 4</h3><p>Il existe un troisième chemin. Jouez le 2 de 4 à 2, puis le 5 de 6 à 1. Vous retrouvez les cases 2 et 1. Deux ordres différents peuvent aboutir à la même position. Trois suites légales donnent ici deux positions finales.</p><h2>Bilan en cinq minutes</h2><p>Pendant deux minutes, échangez les rôles et rejouez les trois suites. Puis prenez deux minutes pour essayer le même lancer avec les pions en 6 et en 5. Pouvez-vous sortir le pion en 5 tout de suite ?</p><p>Oui. Le 5 correspond exactement à la case occupée. Sortez ce pion puis jouez le 2 de 6 à 4. Pendant la dernière minute, expliquez pourquoi la présence du pion en 6 change la réponse dans le premier exercice et pas dans le second.</p><p>L’exercice porte sur les coups autorisés. Il ne classe pas les coups selon leurs chances de victoire. Poyesh Software édite Boardgammon. L’IA a aidé à rédiger et à vérifier cette fiche.</p></details>
+</main><footer><a href="README.md">Conseils et sources</a><a href="verifier.py" download>Vérification en Python</a><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/dernier-de">Code et licence</a></footer>
+<script>
+const at=id=>document.getElementById(id);
+let pos,remaining,historyMoves,previous,wasOpen;
+function reset(){pos=[6,4];remaining=[5,2];historyMoves=[];draw()}
+function draw(){
+ at('buttons').replaceChildren();at('label').textContent=remaining.length===2?'Départ des Blancs':remaining.length?'Après le premier dé':'Fin du tour';
+ at('roll').textContent=remaining.length===2?'Dés 5 et 2':remaining.length?'Dé restant '+remaining[0]:'Deux dés joués';
+ document.querySelectorAll('.grid>span').forEach((cell,j)=>{
+  cell.querySelectorAll('i').forEach(t=>t.remove());
+  pos.filter(p=>p===6-j).forEach(()=>cell.prepend(document.createElement('i')));
+ });
+ at('occupied').textContent=(pos.length===1?'Un pion en '+pos[0]+'. L’autre est sorti.':pos[0]===pos[1]?'Deux pions blancs en '+pos[0]+'.':'Un pion blanc en '+pos[0]+', un en '+pos[1]+'.')+' La sortie se trouve à droite du 1.';
+ const label=historyMoves.join('. ')+(historyMoves.length?'. ':'');
+ at('status').textContent=label+(remaining.length===2?'Choisissez le premier déplacement. Essayez ensuite une autre suite.':remaining.length?'Jouez maintenant le dé restant.':at('occupied').textContent);
+ for(const die of remaining)for(const start of new Set(pos)){
+  if(start<die&&start!==Math.max(...pos))continue;
+  const target=start-die;
+  const b=document.createElement('button');
+  b.textContent='Dé '+die+' sur la case '+start+(target>0?' pour aller en '+target:' pour sortir');
+  b.onclick=()=>{
+   historyMoves.push(b.textContent);pos.splice(pos.indexOf(start),1);if(target>0)pos.push(target);
+   pos.sort((a,b)=>b-a);remaining=remaining.filter(t=>t!==die);draw();
+   (at('buttons').firstElementChild||at('again')).focus();
+  };
+  at('buttons').appendChild(b);
+ }
+}
+at('again').onclick=()=>{reset();at('buttons').firstElementChild.focus()};
+at('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{previous=[pos,remaining,historyMoves];wasOpen=at('key').open;at('key').open=true;reset()});
+window.addEventListener('afterprint',()=>{if(previous){[pos,remaining,historyMoves]=previous;at('key').open=wasOpen;draw();previous=null}});
+reset();
+</script></body></html>
