@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a round robin before posting the scores | Board Study Lab</title>
+<style>
+*{box-sizing:border-box}html{background:#f6f7f2;color:#132f32;font:17px/1.53 system-ui,sans-serif}
+body{max-width:1080px;padding:24px clamp(14px,4vw,48px) 42px;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #879795;padding-bottom:14px;font-weight:650}footer{margin-top:42px;border-top:1px solid #879795;padding-top:18px;font-size:.95rem}
+h1,h2,h3,p{margin:0 0 .72em}h1{font:600 clamp(2.25rem,5.3vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.036em;max-width:18ch;margin:40px 0 18px}
+h2{font:600 1.68rem/1.18 Georgia,serif;margin-top:1.55em}p{max-width:72ch}article{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+a{color:#005d5a;text-underline-offset:.14em;text-decoration-thickness:1.5px}label,summary{font-weight:650}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border-radius:4px;border:1px solid #6c837f;padding:9px 10px;max-width:100%}
+button,select,summary{cursor:pointer}button{font-weight:600;background:#144447;color:white;border:1px solid #144447;padding:10px 17px}
+input{width:72px}button:hover{background:#005e58}button:disabled{opacity:.52}textarea{display:block;width:100%;margin:5px 0 14px;padding:13px;font:1rem/1.38 ui-monospace,monospace;resize:vertical;min-height:208px;white-space:pre}
+button.alt{color:#053f40;background:transparent}select{font-size:.92rem}label{display:block;margin:10px 0 4px}*:focus-visible{outline:3px solid #a34a15;outline-offset:3px}
+#results{border-top:4px solid #156455;padding-top:14px;margin-top:22px;break-inside:avoid}
+#results.error{border-color:#a83d13}#status{font-size:1.15rem;font-weight:650}#issues h3{margin:19px 0 1px;font-size:1.05rem}
+#issues p{font-size:.98rem;margin:.3em 0}#issues section{border-top:1px solid #c1ccc8;margin-top:14px}#issues{overflow-wrap:anywhere}
+code{font-size:.92em;overflow-wrap:anywhere;background:#e6ebe7;padding:.08em .2em}ol{padding-left:1.3em}li{margin:0 0 .6em}
+aside{background:#e8eeea;padding:22px;margin-top:27px}aside h2{margin-top:0}aside p:last-child{margin-bottom:0}
+details{border-block-start:1px solid #94aaa8;margin:24px 0;padding-top:18px}summary{margin-bottom:.8em}article>*{min-width:0}article>div>h2{margin-top:1.1em}
+@media(max-width:780px){article{display:block}footer,header{font-size:.89rem}#results{margin-top:30px}h1{margin-top:26px}}
+@media print{body{padding:0}html{background:white;color:black;font-size:11pt}button,select,input,textarea,#form,aside,header,footer,details{display:none!important}article{display:block}#results{break-inside:auto}#issues section{break-inside:avoid}}
+</style>
+<body><header><span>Board Study Lab</span><a href="../rounds/">Plan a round robin</a></header>
+<main><h1>Is the score sheet complete?</h1>
+<p>Before you post the results, check that every pair played once and that nobody sat at two tables in one round. This checker works with numbered seats. It runs in your browser and sends no entries to a server.</p>
+<article><div id="form"><h2>Try a score sheet</h2>
+<label for="preset">Load an example</label><select id="preset">
+<option value="0">Four players, one blank score</option><option value="1">Four players, complete</option><option value="2">Five players, three faulty rows</option><option value="3">Five players, complete</option><option value="4" disabled>Your edits</option></select>
+<p style="margin-top:6px;font-size:.93rem">Loading a different example replaces the current text.</p>
+<label for="n">Number of players</label><input id="n" type="text" inputmode="numeric" value="4" autocomplete="off">
+<label for="csv">Results in CSV format</label><textarea id="csv" spellcheck="false" autocomplete="off" rows="9" wrap="off">round,white,black,result
+1,4,1,1-0
+1,2,3,1/2-1/2
+2,2,4,0-1
+2,3,1,1-0
+3,4,3,
+3,1,2,0-1</textarea>
+<div class="row"><button id="run">Check results</button><button class="alt" id="clear">Clear sheet</button></div>
+</div><div><h2>Correction report</h2>
+<div id="results"><p id="status" role="status" aria-live="polite">The first sheet has one error on line 6.</p><div id="issues"></div></div>
+<p><button class="alt" id="save" hidden>Download report as CSV</button></p>
+<noscript>Turn on JavaScript to run the checker or use the command line in the guide.</noscript>
+</div></article>
+<aside><h2>Why three bad rows produce six warnings</h2>
+<p>Choose the five-player example. Seat 1 has a score for a bye on line 4. Remove the score but keep the comma. The 2-0 on line 6 needs a check against the original score slip.</p>
+<p>Line 9 repeats the opponents from line 2 in reverse order. Seat 2 already plays in round 3. That leaves seat 1 idle, and the game between 1 and 5 disappears. Those four warnings have one cause. The clean example shows the recorded game as <code>3,1,5,0-1</code>. Your real pairing sheet determines the correction.</p></aside>
+<h2>How to read a clean report</h2>
+<p>The checker can tell that <code>1/2-1/2</code> is a possible result. It cannot tell whether the players agreed to a draw or someone entered a win incorrectly. Always compare the entries with the original slips.</p>
+<p>For a club exercise, put Black’s king on h8, White’s king on f7 and White’s queen on g6. Black to move, no other pieces. With no safe move and no check, Black has a draw. Move the queen to g7 instead and White wins. Confirm the difference with <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/">Chess Moment’s lesson on checkmate and stalemate</a>. Which two results should you record? The first is <code>1/2-1/2</code> and the second is <code>1-0</code>.</p>
+<details open><summary>Input rules and limits</summary>
+<ol><li>Use one complete round robin for 2 to 32 seats. Keep the four column names in the sample. The first line is the header. Each game occupies a single line. No names or notes.</li>
+<li>Count seats and rounds from 1 without leading zeros. Put White first. Acceptable scores are 1-0, 0-1 and 1/2-1/2. An odd field needs exactly one rest per round and per player. Enter <code>2,3,BYE,</code> if seat 3 rests in round 2. A bye has no result.</li>
+<li>Blank lines after the header still count in the line numbers. Quoted simple values work. Embedded commas, embedded quotes and multiline fields do not. Use at most 32,768 characters and 1,002 lines.</li>
+<li>Correct the numbered rows first. A 0 under line or round in the export means no one source line or valid round applies. The on-screen report displays up to 50 issues. Download all findings for a longer list.</li></ol></details>
+<h2>Use it at the next event</h2>
+<p><a href="round-robin-audit.json" download>Download the n8n workflow</a> and import the file. The manual trigger uses the four-player example and requires no credentials. Open the last node on the active path to save the CSV. Use only seat numbers, since your n8n instance may retain execution data.</p>
+<p>For an offline test, save this page before leaving home. You can also download the <a href="audit.js" download>Node.js checker</a> and its <a href="test.js" download>tests</a>. The <a href="README.md">full guide</a> explains the input settings and expected results.</p>
+<p>Four seats, <a href="sample.csv" download>blank score</a> or <a href="complete.csv" download>complete sheet</a>. Five seats, <a href="five-errors.csv" download>three errors</a> or <a href="five-clean.csv" download>complete sheet</a>.</p></main>
+<footer><span>Poyesh Software publishes Chess Moment and Boardgammon.</span><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/score-sheet">Source and test data</a></footer>
+<script>
+// One complete single round robin. Read numbered seats, never player names.
+// A malformed row is quarantined. Other rows still contribute diagnostics.
+function audit(players,csv) {
+const errors = [];
+const emit = (issue, line, round, seats, action) => {
+  errors.push({ json: { status:'REVIEW', issue, line, round, seats, action } });
+};
+const stop = action => {
+  emit('input', 0, 0, '', action);
+  return errors;
+};
+if (!Number.isInteger(players) || players < 2 || players > 32)
+  return stop('Set players to a whole number between 2 and 32.');
+if (typeof csv !== 'string' || csv.length > 32768)
+  return stop('Supply CSV text up to 32768 characters.');
+const lines = csv.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/);
+if (lines.length > 1002)
+  return stop('Use no more than 1002 lines, including any blank lines.');
+// Flat, one-line records only. No permitted value contains a comma or quote.
+function fields(row) {
+  const values = row.split(',');
+  if (values.length !== 4) return null;
+  const out = [];
+  for (const cell of values) {
+    const v = cell.trim();
+    if (v.includes('"') && !/^"[^"]*"$/.test(v)) return null;
+    out.push(v.replace(/^"|"$/g,'').trim());
+  }
+  return out;
+}
+const header = fields(lines[0]);
+if (!header || header.join(',') !== 'round,white,black,result')
+  return stop('Use the exact header round,white,black,result on line 1.');
+if (!lines.slice(1).some(l => l.trim()))
+  return stop('Add one row per game. An empty tournament cannot be checked.');
+const rounds = players % 2 ? players : players - 1;
+const slots = new Map(), meetings = new Map(), rests = new Map(), byeIn = new Map();
+const within = (value, limit) => /^[1-9][0-9]?$/.test(value) && Number(value) <= limit;
+const pair = (a,b) => Math.min(a,b) + ' vs ' + Math.max(a,b);
+function register(map, key, kind, line, r, who) {
+  if (map.has(key)) emit(kind, line, r, who, 'Compare with line ' + map.get(key) + '. Keep only the correct assignment.');
+  else map.set(key, line);
+}
+for (let i=1; i<lines.length; i++) {
+  if (!lines[i].trim()) continue;
+  const line = i+1, parts = fields(lines[i]);
+  if (!parts) {
+    emit('malformed row', line, 0, '', 'Check the four columns and quotes. Use one physical line per game.');
+    continue;
+  }
+  const [rd, left, right, score] = parts;
+  if (!within(rd, rounds)) {
+    emit('round number', line, 0, '', 'Use round numbers 1 to ' + rounds + ' without leading zeros.');
+    continue;
+  }
+  const r = Number(rd), bye = right === 'BYE';
+  if (!within(left, players) || !(bye || within(right, players)) || left === right) {
+    emit('seat number', line, r, '', 'Check the two distinct seat numbers. Only the black column accepts BYE.');
+    continue;
+  }
+  if (bye && players%2===0) {
+    emit('unexpected bye', line, r, left, 'An even roster has no byes. Check the number of players.');
+    continue;
+  }
+  for (const seat of bye ? [left] : [left,right])
+    register(slots, r + '/' + seat, 'seat used twice', line, r, seat);
+  if (bye) {
+    register(rests, left, 'repeat bye', line, r, left);
+    register(byeIn, r, 'multiple byes', line, r, left);
+    if (score !== '') emit('scored bye', line, r, left, 'Leave the result empty for a bye. Keep the final comma.');
+  } else {
+    const game = pair(left,right);
+    register(meetings, game, 'repeat opponents', line, r, game);
+    if (!['1-0','0-1','1/2-1/2'].includes(score))
+      emit(score ? 'invalid result' : 'missing result', line, r, game, 'Confirm the result and use 1-0, 0-1 or 1/2-1/2.');
+  }
+}
+for (let r=1; r<=rounds; r++) {
+  for (let s=1; s<=players; s++)
+    if (!slots.has(r+'/'+s)) emit('missing seat',0,r,String(s),'Find this seat on the pairing sheet for this round.');
+}
+for (let s=1; s<=players; s++) {
+  if (players%2 && !rests.has(String(s))) emit('missing bye',0,0,String(s),'Identify the round when this seat rested.');
+  for (let t=s+1; t<=players; t++) {
+    if (!meetings.has(pair(s,t))) emit('missing opponents',0,0,pair(s,t),'Locate the game on the original pairing sheet.');
+  }
+}
+if (errors.length) return errors;
+return [{json:{status:'OK',issue:'complete',line:0,round:0,seats:String(players),action:
+  (players===2 ? '1 game and 0 byes in 1 round.' : meetings.size+' games and '+rests.size+' byes in '+rounds+' rounds.')+' Check the actual results against the score sheets.'}}];
+}
+if (typeof module !== 'undefined') {
+  module.exports = audit;
+  if (require.main === module) {
+    const fs = require('node:fs');
+    const data = fs.readFileSync(0,'utf8');
+    const n = process.argv[2] || '';
+    const records = audit(/^[1-9][0-9]?$/.test(n) ? Number(n) : 0,data);
+    console.log(JSON.stringify(records.map(item=>item.json),null,2));
+    if (records[0].json.status!=='OK') process.exitCode = 1;
+  }
+}
+
+const byId=id=>document.getElementById(id);
+const examples=["round,white,black,result\n1,4,1,1-0\n1,2,3,1/2-1/2\n2,2,4,0-1\n2,3,1,1-0\n3,4,3,\n3,1,2,0-1\n", "round,white,black,result\n1,4,1,1-0\n1,2,3,1/2-1/2\n2,2,4,0-1\n2,3,1,1-0\n3,4,3,0-1\n3,1,2,0-1\n", "round,white,black,result\n1,2,5,1/2-1/2\n1,4,3,1/2-1/2\n1,1,BYE,1-0\n2,3,1,0-1\n2,5,4,2-0\n2,2,BYE,\n3,4,2,0-1\n3,5,2,0-1\n3,3,BYE,\n4,5,3,0-1\n4,2,1,1-0\n4,4,BYE,\n5,1,4,1-0\n5,3,2,1-0\n5,5,BYE,\n", "round,white,black,result\n1,2,5,1/2-1/2\n1,4,3,1/2-1/2\n1,1,BYE,\n2,3,1,0-1\n2,5,4,1/2-1/2\n2,2,BYE,\n3,4,2,0-1\n3,1,5,0-1\n3,3,BYE,\n4,5,3,0-1\n4,2,1,1-0\n4,4,BYE,\n5,1,4,1-0\n5,3,2,1-0\n5,5,BYE,\n"];
+const data=byId('csv'), n=byId('n'), picker=byId('preset'), button=byId('save'),report=byId('issues'), message=byId('status');
+let findings=[];
+function stale(){
+  findings=[];picker.value='4';report.replaceChildren();button.hidden=true;
+  message.textContent='Sheet changed. Check results to refresh the report.';
+  byId('results').className='';
+}
+function check(){
+  findings=audit(/^[1-9][0-9]?$/.test(n.value.trim())?Number(n.value):0,data.value).map(r=>r.json);
+  const ok=findings[0].status==='OK';
+  byId('results').className=ok?'':'error';
+  message.textContent=ok?'Draw complete':findings.length+(findings.length===1?' issue to check':' issues to check');
+  if(findings.length>50)message.textContent+=' (first 50 shown)';
+  report.replaceChildren();
+  for(const item of findings.slice(0,50)){
+    const section=document.createElement('section'),title=document.createElement('h3'),p=document.createElement('p');
+    title.textContent=(item.line?'Line '+item.line+' / ':'')+item.issue;
+    p.textContent=[item.round?'Round '+item.round:'',item.seats&&item.issue!=='complete'?'Seats '+item.seats:'',item.action].filter(Boolean).join('. ');
+    section.append(title,p);report.append(section);
+  }
+  button.hidden=false;
+}
+n.oninput=data.oninput=stale;
+picker.onchange=()=>{const v=Number(picker.value);n.value=v<2?4:5;data.value=examples[v];check()};
+byId('run').onclick=check;
+byId('clear').onclick=()=>{data.value='';stale();data.focus()};
+button.onclick=()=>{
+  const keys=['status','issue','line','round','seats','action'];
+  const quoted=x=>'"'+String(x).replaceAll('"','""')+'"';
+  const lines=[keys.join(','),...findings.map(row=>keys.map(k=>quoted(row[k])).join(','))];
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  a.download=findings[0].status==='OK'?'round-robin-complete.csv':'round-robin-corrections.csv';
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+check();
+</script></body></html>

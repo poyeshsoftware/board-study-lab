@@ -1,0 +1,251 @@
+{
+  "name": "Audit round-robin chess results and download a CSV correction list",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        640,
+        304
+      ],
+      "id": "0fd1c160-8257-50fd-a396-fea6a3ee0da9",
+      "name": "Start a local audit"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b447d9a2-5e92-5f9d-ae88-9a060568419b",
+              "name": "players",
+              "type": "number",
+              "value": 4
+            },
+            {
+              "id": "74dc6f98-1ab7-59e6-a6a1-cfe447d76518",
+              "name": "csv",
+              "type": "string",
+              "value": "round,white,black,result\n1,4,1,1-0\n1,2,3,1/2-1/2\n2,2,4,0-1\n2,3,1,1-0\n3,4,3,\n3,1,2,0-1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        304
+      ],
+      "id": "375f7574-5efd-5223-b480-76e588903cad",
+      "name": "Enter roster size and results"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One complete single round robin. Read numbered seats, never player names.\n// A malformed row is quarantined. Other rows still contribute diagnostics.\nconst { players, csv } = $input.first().json;\nconst errors = [];\nconst emit = (issue, line, round, seats, action) => {\n  errors.push({ json: { status:'REVIEW', issue, line, round, seats, action } });\n};\nconst stop = action => {\n  emit('input', 0, 0, '', action);\n  return errors;\n};\nif (!Number.isInteger(players) || players < 2 || players > 32)\n  return stop('Set players to a whole number between 2 and 32.');\nif (typeof csv !== 'string' || csv.length > 32768)\n  return stop('Supply CSV text up to 32768 characters.');\nconst lines = csv.replace(/^\\uFEFF/, '').split(/\\r\\n|\\n|\\r/);\nif (lines.length > 1002)\n  return stop('Use no more than 1002 lines, including any blank lines.');\n// Flat, one-line records only. No permitted value contains a comma or quote.\nfunction fields(row) {\n  const values = row.split(',');\n  if (values.length !== 4) return null;\n  const out = [];\n  for (const cell of values) {\n    const v = cell.trim();\n    if (v.includes('\"') && !/^\"[^\"]*\"$/.test(v)) return null;\n    out.push(v.replace(/^\"|\"$/g,'').trim());\n  }\n  return out;\n}\nconst header = fields(lines[0]);\nif (!header || header.join(',') !== 'round,white,black,result')\n  return stop('Use the exact header round,white,black,result on line 1.');\nif (!lines.slice(1).some(l => l.trim()))\n  return stop('Add one row per game. An empty tournament cannot be checked.');\nconst rounds = players % 2 ? players : players - 1;\nconst slots = new Map(), meetings = new Map(), rests = new Map(), byeIn = new Map();\nconst within = (value, limit) => /^[1-9][0-9]?$/.test(value) && Number(value) <= limit;\nconst pair = (a,b) => Math.min(a,b) + ' vs ' + Math.max(a,b);\nfunction register(map, key, kind, line, r, who) {\n  if (map.has(key)) emit(kind, line, r, who, 'Compare with line ' + map.get(key) + '. Keep only the correct assignment.');\n  else map.set(key, line);\n}\nfor (let i=1; i<lines.length; i++) {\n  if (!lines[i].trim()) continue;\n  const line = i+1, parts = fields(lines[i]);\n  if (!parts) {\n    emit('malformed row', line, 0, '', 'Check the four columns and quotes. Use one physical line per game.');\n    continue;\n  }\n  const [rd, left, right, score] = parts;\n  if (!within(rd, rounds)) {\n    emit('round number', line, 0, '', 'Use round numbers 1 to ' + rounds + ' without leading zeros.');\n    continue;\n  }\n  const r = Number(rd), bye = right === 'BYE';\n  if (!within(left, players) || !(bye || within(right, players)) || left === right) {\n    emit('seat number', line, r, '', 'Check the two distinct seat numbers. Only the black column accepts BYE.');\n    continue;\n  }\n  if (bye && players%2===0) {\n    emit('unexpected bye', line, r, left, 'An even roster has no byes. Check the number of players.');\n    continue;\n  }\n  for (const seat of bye ? [left] : [left,right])\n    register(slots, r + '/' + seat, 'seat used twice', line, r, seat);\n  if (bye) {\n    register(rests, left, 'repeat bye', line, r, left);\n    register(byeIn, r, 'multiple byes', line, r, left);\n    if (score !== '') emit('scored bye', line, r, left, 'Leave the result empty for a bye. Keep the final comma.');\n  } else {\n    const game = pair(left,right);\n    register(meetings, game, 'repeat opponents', line, r, game);\n    if (!['1-0','0-1','1/2-1/2'].includes(score))\n      emit(score ? 'invalid result' : 'missing result', line, r, game, 'Confirm the result and use 1-0, 0-1 or 1/2-1/2.');\n  }\n}\nfor (let r=1; r<=rounds; r++) {\n  for (let s=1; s<=players; s++)\n    if (!slots.has(r+'/'+s)) emit('missing seat',0,r,String(s),'Find this seat on the pairing sheet for this round.');\n}\nfor (let s=1; s<=players; s++) {\n  if (players%2 && !rests.has(String(s))) emit('missing bye',0,0,String(s),'Identify the round when this seat rested.');\n  for (let t=s+1; t<=players; t++) {\n    if (!meetings.has(pair(s,t))) emit('missing opponents',0,0,pair(s,t),'Locate the game on the original pairing sheet.');\n  }\n}\nif (errors.length) return errors;\nreturn [{json:{status:'OK',issue:'complete',line:0,round:0,seats:String(players),action:\n  (players===2 ? '1 game and 0 byes in 1 round.' : meetings.size+' games and '+rests.size+' byes in '+rounds+' rounds.')+' Check the actual results against the score sheets.'}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        304
+      ],
+      "id": "bc489c4c-9b9e-5f69-8243-5ef7192c538e",
+      "name": "Check seats, pairs and scores"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "141f0c29-4eb7-5dfa-91e1-b019d9ed1133",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "OK",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1472,
+        304
+      ],
+      "id": "c77b996a-86be-5d83-b035-16d9130c1df2",
+      "name": "Is the full draw complete?"
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "round-robin-complete.csv",
+          "headerRow": true,
+          "delimiter": ","
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1824,
+        144
+      ],
+      "id": "9bf814ac-cfc1-5d20-95a6-ca3e4b4eb5e3",
+      "name": "Download completion record"
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "round-robin-corrections.csv",
+          "headerRow": true,
+          "delimiter": ","
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1824,
+        464
+      ],
+      "id": "00edd06c-496d-5802-a1fe-bfa5d4637870",
+      "name": "Download correction list"
+    },
+    {
+      "parameters": {
+        "content": "### How it works\nUse this after a club tournament, before sending standings. A manual run checks the whole draw for a single round robin. It flags repeated opponents even with reversed colours, a player appearing twice in a round, missing games and score errors. An odd field needs one unscored bye per player and round.\n\n### Setup\nRun the included four-player example. Open the last node on the active path and download its CSV. The report flags line 6. Enter 0-1 in that row’s empty result in the input node and rerun. Now expect six games and no errors.\n\n### Customization\nReplace both inputs with your own numbered seats and full results. Use 2 to 32 players. Keep the exact header. Scores are 1-0, 0-1 or 1/2-1/2. For a bye write 2,3,BYE, including the last comma. Use one line per record. Limit the text to 32768 characters and 1002 physical lines.\n\nLine or round 0 means no single source line or valid round applies. Fix malformed rows first, then rerun. Verify scores against the original sheets. No credentials or external calls. Use seat numbers only, since execution history may retain the input. Tested on n8n 2.50.22.",
+        "width": 520,
+        "height": 960,
+        "color": 1
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -32
+      ],
+      "id": "9e3530cb-30c7-572a-8048-36cd31505ff9",
+      "name": "Audit guide"
+    },
+    {
+      "parameters": {
+        "content": "## Prepare the score sheet\nUse one entry for the whole event. Paste text directly into the fixed csv field. Never paste names or email addresses.",
+        "width": 544,
+        "height": 512,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        576,
+        80
+      ],
+      "id": "5b9ae33a-3f6f-56ee-83d6-1fac5a7b7b11",
+      "name": "Source data"
+    },
+    {
+      "parameters": {
+        "content": "## Find the first place to look\nIncorrect scores still count as scheduled games. A broken row may also leave a missing player. Resolve the numbered lines before chasing gaps.",
+        "width": 544,
+        "height": 512,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        80
+      ],
+      "id": "16053200-e85f-5dfa-a62f-fcf10ddfbe66",
+      "name": "Structural checks"
+    },
+    {
+      "parameters": {
+        "content": "## Download one file\nWith errors, the lower path produces a row for each finding. A clean sheet uses the upper path. No results are sent or edited.",
+        "width": 384,
+        "height": 736,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        -32
+      ],
+      "id": "58a0d1fe-dacb-5d81-bca7-4c8c107c089b",
+      "name": "Report files"
+    }
+  ],
+  "connections": {
+    "Start a local audit": {
+      "main": [
+        [
+          {
+            "node": "Enter roster size and results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enter roster size and results": {
+      "main": [
+        [
+          {
+            "node": "Check seats, pairs and scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check seats, pairs and scores": {
+      "main": [
+        [
+          {
+            "node": "Is the full draw complete?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the full draw complete?": {
+      "main": [
+        [
+          {
+            "node": "Download completion record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download correction list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
