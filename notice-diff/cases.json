@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Rapid tournament",
+    "before": "Harbour Rapid\nDoors: 17:30\nStart: 18:00\nClock: 10+0\nEntry: All members\nTie-break: Buchholz",
+    "after": "Harbour Rapid\nDoors: 17:30\nStart: 18:00\nClock: 10+5\nEntry: Members aged 16+",
+    "expected": "Check the increment and the new age wording. The tie-break disappeared. Ask whether Buchholz still applies."
+  },
+  {
+    "name": "Backgammon match",
+    "before": "Winter boards\nTarget: 5 points\nClock: 2 minutes per point\nDelay: 12 seconds\nCheck-in: 18:30",
+    "after": "Winter boards\nTarget: 7 points\nClock: 2 minutes per point\nDelay: 12 seconds\nCheck-in: 18:30\nCheck-in: 19:00",
+    "expected": "The match length changed. B has two check-in times at lines 5 and 6. Ask which one to print. The unchanged clock wording is per point."
+  },
+  {
+    "name": "A reordered notice",
+    "before": "Doors: 17:30\nStart: 18:00\nRoom: Blue",
+    "after": "Room: Blue\nDoors: 17:30\nStart: 18:00",
+    "expected": "The room moved from A3 to B1. The value did not change. Read additions and removals together."
+  },
+  {
+    "name": "Which Friday?",
+    "before": "Entries close Friday\nStart: 09:00",
+    "after": "Entries close Friday\nStart: 09:00",
+    "expected": "No line changed. Neither notice identifies the date or time zone. Matching words cannot resolve that uncertainty."
+  }
+]

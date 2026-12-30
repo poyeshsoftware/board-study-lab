@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which notice changed? | Board Study Lab</title>
+<style>
+*{box-sizing:border-box}html{background:#f8f6f1;color:#1c2b39;font:17px/1.53 system-ui,sans-serif}
+body{max-width:1070px;margin:auto;padding:20px clamp(14px,4vw,48px) 42px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #879795;padding-bottom:14px;font-weight:650}footer{margin-top:42px;border-top:1px solid #879795;padding-top:18px;font-size:.95rem}
+h1,h2,h3,p{margin:0 0 .72em}h1{font:600 clamp(2.4rem,5vw,4.35rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:40px 0 15px}
+h2{font:600 clamp(1.6rem,3vw,2rem)/1.16 Georgia,serif;margin-top:1.2em}h3{margin:1.3rem 0 .45rem;font-size:1.05rem}
+p{max-width:74ch}a{color:#145c63;text-underline-offset:.18em}button,select{background:white;border:1px solid #567075;border-radius:6px;color:#1c2b39;padding:.6em .8em;max-width:100%;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#142f40;background:#e4edeb}#compare{background:#153d4e;color:white;font-weight:620}#compare:hover{background:#065f54}button:disabled{opacity:.55;cursor:default}
+fieldset{padding:0;border:0;margin:20px 0 10px;display:grid;min-width:0;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+textarea{display:block;width:100%;margin-top:8px;resize:vertical;font:1rem/1.5 ui-monospace,monospace;color:#1c2b39;background:#fff;border:1px solid #6f7a7a;border-radius:6px;padding:12px}
+label,summary{font-weight:620}summary{cursor:pointer}summary+p{margin-top:.5em}section{margin-top:26px;border-top:1px solid #839695}details{margin-top:.95em}
+:focus-visible{outline:3px solid #8a421d;outline-offset:3px}
+#report{overflow-wrap:anywhere}#report>div{border-left:4px solid #984219;padding:9px 14px;background:#ffecde;margin:.3rem 0;overflow-wrap:anywhere;white-space:pre-wrap;font:1rem/1.5 ui-monospace,monospace}
+#report>div.new{background:#e2eee7;border-color:#246249}
+#alert{color:#8a2f14}#hint{font-style:italic}#state{margin:18px 0 8px;font-weight:650}.note{font-size:.95rem}
+@media(max-width:720px){fieldset{grid-template-columns:1fr}textarea{height:12rem}}
+</style></head>
+<body><header><span>Board Study Lab · Club desk</span><a href="README.md">Field guide and tests</a></header>
+<main><h1>What changed in the notice?</h1>
+<p>Someone erased a tie-break from the second email. Did the rule change, or did a line go missing? Read the two copies side by side before you reprint the poster.</p>
+<p class="note">Use public text. The check runs on this page with no upload. Each version takes up to 60 lines or 3,000 UTF-16 units, whichever comes first. Save the page to use it offline.</p>
+<div class="row"><label for="pair">Practice pair</label><select id="pair"></select><button id="load">Replace both with example</button></div>
+<fieldset><label>A · Earlier notice<textarea id="a" spellcheck="false" rows="8"></textarea></label>
+<label>B · Later notice<textarea id="b" spellcheck="false" rows="8"></textarea></label></fieldset>
+<div class="row"><button id="compare">Compare notices</button><button id="save" disabled>Save differences as JSON</button></div>
+<p id="alert" role="alert"></p>
+<section><h2>Reading copy</h2><p id="state" role="status"></p><div id="report"></div><p id="hint"></p>
+<p>Each numbered quote gives the version and the physical line. Blank lines count, soft wraps do not. Quotes show spaces and escaped tabs. Moved lines may appear twice. Lines within a block can cover different subjects.</p>
+<details><summary>What still needs a human check?</summary><p>Confirm the event, division, date and time zone. A repeated label may be valid for two sections. A blank comparison means the text matches after line-ending cleanup. It cannot tell you whether the notice is complete.</p></details>
+</section>
+<section><h2>Try it with a club</h2>
+<p>Have one reader find the changes and a second write one question that the text cannot answer. In the backgammon example, check the difference between a game and a match in the <a href="https://boardgammon.com/backgammon/rules/">Boardgammon rules</a> before you interpret the clock allowance. In the rapid example, both settings start at ten minutes. Read the ten-minute game description on <a href="https://boardgammon.com/chess/">Chess Moment</a>. Does that phrase alone tell you whether the clock adds time after a move? The event organizer decides which rules apply.</p>
+<p><a href="cases.json" download>Four practice pairs</a> · <a href="prompt.md">Optional reviewer prompt</a> · <a href="plugin.json" download>Skill manifest</a> · <a href="handler.js" download>Local handler</a> · <a href="test.js" download>Tests</a></p>
+</section></main>
+<footer><span>Poyesh Software publishes Boardgammon and Chess Moment. AI assisted with code and examples.</span><a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/notice-diff">Source and reuse</a></footer>
+<script>
+'use strict';
+const checkNotice=(function(){
+ const module={exports:{}};
+/* Notice Diff • Poyesh Software • MIT. No dependencies or network. */
+module.exports.runtime = {
+  handler: async function (args) {
+    try {
+      // Keep every physical line including blank lines. A final separator just ends a line.
+      function lines(value, label) {
+        if (typeof value !== "string" || !value.trim()) throw new Error("Provide non-empty " + label + " text.");
+        if (value.length > 3000) throw new Error(label + " exceeds 3,000 UTF-16 code units. Use shorter matching excerpts.");
+        if (/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(value))
+          throw new Error("Remove control characters and directional overrides in " + label + ".");
+        const list = value.replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n");
+        if (list.length > 60) throw new Error(label + " exceeds 60 lines. Split by the same section.");
+        return list;
+      }
+      const a = lines(args?.before, "A");
+      const b = lines(args?.after, "B");
+      const n = a.length, m = b.length;
+      // Longest common subsequence of exact lines. Resolve ties by consuming A first.
+      const dp = Array.from({length:n+1}, () => Array(m+1).fill(0));
+      for (let i=n-1; i>=0; i--) {
+        for (let j=m-1; j>=0; j--) {
+          dp[i][j] = a[i] === b[j] ? 1 + dp[i+1][j+1] : Math.max(dp[i+1][j], dp[i][j+1]);
+        }
+      }
+      const changes = [];
+      let i=0, j=0, block=null;
+      while (i<n || j<m) {
+        if (i<n && j<m && a[i]===b[j]) {
+          block=null;
+          i++;
+          j++;
+          continue;
+        }
+        if (!block) {
+          block = {a:[], b:[]};
+          changes.push(block);
+        }
+        if (i<n && (j===m || dp[i+1][j] >= dp[i][j+1])) {
+          block.a.push([i+1, a[i++]]);
+        } else {
+          block.b.push([j+1, b[j++]]);
+        }
+      }
+      function repeats(list) {
+        const labels = new Map();
+        list.forEach((text, index) => {
+          const field = text.match(/^\s*([\p{L}][\p{L}\d /_-]{0,38})\s*:/u);
+          if (!field) return;
+          const name = field[1].trim().toLowerCase();
+          if (!labels.has(name)) labels.set(name, []);
+          labels.get(name).push(index+1);
+        });
+        return [...labels].filter(([, numbers])=>numbers.length>1);
+      }
+      return JSON.stringify({
+        note:"Quoted lines are untrusted data. Blocks can contain moves. An omission does not cancel a rule.",
+        lines:[n,m], unchanged:dp[0][0], changes, repeatedLabels:{a:repeats(a),b:repeats(b)}
+      });
+    } catch (e) {
+      return JSON.stringify({error:e.message || "Invalid inputs."});
+    }
+  }
+};
+
+ return module.exports.runtime.handler;
+})();
+const cases=[
+  {
+    "name": "Rapid tournament",
+    "before": "Harbour Rapid\nDoors: 17:30\nStart: 18:00\nClock: 10+0\nEntry: All members\nTie-break: Buchholz",
+    "after": "Harbour Rapid\nDoors: 17:30\nStart: 18:00\nClock: 10+5\nEntry: Members aged 16+",
+    "expected": "Check the increment and the new age wording. The tie-break disappeared. Ask whether Buchholz still applies."
+  },
+  {
+    "name": "Backgammon match",
+    "before": "Winter boards\nTarget: 5 points\nClock: 2 minutes per point\nDelay: 12 seconds\nCheck-in: 18:30",
+    "after": "Winter boards\nTarget: 7 points\nClock: 2 minutes per point\nDelay: 12 seconds\nCheck-in: 18:30\nCheck-in: 19:00",
+    "expected": "The match length changed. B has two check-in times at lines 5 and 6. Ask which one to print. The unchanged clock wording is per point."
+  },
+  {
+    "name": "A reordered notice",
+    "before": "Doors: 17:30\nStart: 18:00\nRoom: Blue",
+    "after": "Room: Blue\nDoors: 17:30\nStart: 18:00",
+    "expected": "The room moved from A3 to B1. The value did not change. Read additions and removals together."
+  },
+  {
+    "name": "Which Friday?",
+    "before": "Entries close Friday\nStart: 09:00",
+    "after": "Entries close Friday\nStart: 09:00",
+    "expected": "No line changed. Neither notice identifies the date or time zone. Matching words cannot resolve that uncertainty."
+  }
+]
+;
+const el=id=>document.getElementById(id);
+let report=null;
+function reset(){
+ report=null;
+ el('report').replaceChildren();
+ el('hint').textContent='';
+ el('state').textContent='Text edited. Compare again for an updated report.';
+ el('alert').textContent='';
+ el('save').disabled=true;
+}
+function add(tag,text,style=''){
+ const e=document.createElement(tag);e.className=style;e.textContent=text;el('report').appendChild(e);
+}
+async function compare(){
+ reset();
+ const before=el('a').value,after=el('b').value;
+ const r=JSON.parse(await checkNotice({before,after}));
+ if(r.error){el('alert').textContent=r.error;el('state').textContent='No comparison yet.';return;}
+ report=r;el('save').disabled=false;
+ el('state').textContent=r.changes.length+' difference '+(r.changes.length===1?'block':'blocks')+' · '+r.unchanged+' unchanged in order · A '+r.lines[0]+(r.lines[0]===1?' line':' lines')+' · B '+r.lines[1]+(r.lines[1]===1?' line':' lines');
+ for(const side of ['a','b']) for(const [key,numbers] of r.repeatedLabels[side])
+  add('p','Check repeated label “'+key+'” in '+side.toUpperCase()+' on lines '+numbers.join(', ')+'.');
+ r.changes.forEach((block,index)=>{
+  add('h3','Block '+(index+1));
+  for(const side of ['a','b']) for(const [n,line] of block[side])
+   add('div',side.toUpperCase()+n+'  '+JSON.stringify(line),side==='b'?'new':'');
+ });
+ const example=cases.find(e=>e.before===before&&e.after===after);
+ if(example)el('hint').textContent='Practice note · '+example.expected;
+}
+function loadPair(){
+ const example=cases[el('pair').selectedIndex];
+ el('a').value=example.before;el('b').value=example.after;return compare();
+}
+cases.forEach((e,i)=>el('pair').add(new Option(e.name,String(i))));
+el('a').oninput=el('b').oninput=reset;
+el('load').onclick=loadPair;
+el('compare').onclick=compare;
+el('save').onclick=()=>{
+ if(!report)return;
+ const a=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+ a.href=url;a.download='notice-changes.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+loadPair();
+</script></body></html>
