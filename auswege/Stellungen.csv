@@ -1,0 +1,5 @@
+Fall,Beschreibung,FEN,Befund,Legale Zuege (UCI)
+A,Weiß hat König f7 und Dame g6. Schwarz hat nur König h8 und ist am Zug.,7k/5K2/6Q1/8/8/8/8/8 b - - 0 1,Patt,
+B,Weiß hat König f7 und Dame h6. Schwarz hat nur König h8 und ist am Zug.,7k/5K2/7Q/8/8/8/8/8 b - - 0 1,Matt,
+C,Weiß hat König f7 und Dame f6. Schwarz hat nur König h8 und ist am Zug.,7k/5K2/5Q2/8/8/8/8/8 b - - 0 1,Schach mit Ausweg,h8h7
+D,Weiß hat König c7 und Dame c6. Schwarz hat nur König a8 und ist am Zug.,k7/2K5/2Q5/8/8/8/8/8 b - - 0 1,Schach mit Ausweg,a8a7
