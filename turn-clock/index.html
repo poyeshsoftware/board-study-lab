@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where did the five seconds go? · Two-button clock lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e33;background:#f9f5e9;font:17px/1.53 system-ui,sans-serif}
+main,header,footer{max-width:980px;margin:auto;padding:0 clamp(16px,5vw,54px)}
+header{padding-top:2rem}header div,.label,.tag{font:bold .75rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+header div{display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:2px solid;gap:12px}
+h1,h2{line-height:1.04;letter-spacing:-.04em;margin:1.2em 0 .45em}
+h1{font-size:clamp(2.5rem,6.8vw,5.25rem);max-width:15ch;margin-top:.5em}h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+p,li{max-width:68ch} .lead{font-size:1.12em;max-width:55ch}a{color:#145c61;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c04720;outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit;padding:.56em .8em;border:1px solid #456063;border-radius:6px;max-width:100%}input,textarea{background:#fffef9;width:100%;margin-top:5px;font:1rem/1.4 ui-monospace,monospace}
+label{display:block;font-weight:650;font-size:1rem}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:12px}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap;margin:.6rem 0}button,summary{cursor:pointer}button{background:#fffef9;font-weight:600;font-size:.95rem}
+button.primary{color:white;background:#193c3e;border-color:#193c3e}button:disabled{color:#666;background:#eee;cursor:default}
+.small,footer{font-size:.875rem}#error{color:#8f2f17;font-weight:650}#answer{font-size:1.15rem;font-weight:650}
+.screen{background:#153b3e;color:#f9f5e9;border-radius:14px;padding:clamp(12px,3vw,23px)}
+.screen strong{display:block;font-size:clamp(1.7rem,5vw,3rem);line-height:1.25;color:#afe3cf;letter-spacing:-.035em;overflow-wrap:anywhere}
+.screen+.screen strong{color:#ffd590}.screen span{display:block;font:600 clamp(.98rem,2.3vw,1.3rem)/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font:1rem/1.5 ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:.52rem .42rem;border-bottom:1px solid #b6bdb0;overflow-wrap:anywhere}th{text-align:left}thead th{text-align:right;font:600 .94rem/1.2 system-ui}
+thead th:first-child{text-align:left}caption{text-align:left;font:600 1rem system-ui;padding:.7rem 0}
+.flag{color:#992e17;font-weight:700}.stopped{color:#585954}details{margin-top:1.4rem;border-top:1px solid;padding:1rem 0}summary{font-weight:bold;font-size:1.1em}
+footer{padding-top:1.5em;margin-top:3em;border-top:1px solid;padding-bottom:2em}li{margin-bottom:.55em}
+@media(max-width:600px){.readings{grid-template-columns:1fr}table{table-layout:fixed;font-size:.85rem}td,th{padding:.52em .13em}thead th{font-size:.78rem}th:first-child{width:16%}th:nth-child(2){width:19%}.actions{gap:.65rem}}
+@media print{body{background:white;font-size:11pt}button,.actions,.edit{display:none!important}.screen,.screen strong,.screen+.screen strong{background:none;color:black;border-radius:0}.screen{border:1px solid;padding:.4em}.screen strong{font-size:16pt}tr,h2,.screen{break-inside:avoid}h2{break-after:avoid}h1{font-size:26pt;max-width:none}header{padding-top:0}footer{margin-top:.7em}a{color:inherit}}
+</style>
+<header><div><span>Maker lab / 01</span><span>Two buttons · two rules</span></div>
+<h1>Where did the five seconds go?</h1>
+<p class="lead">Both players start with ten seconds. Each turn comes with five more. A presses the button after just two seconds. Can A save the other three?</p></header>
+<main>
+<noscript>To replay a trace, enable JavaScript. The worked example and build notes below also work on paper.</noscript>
+<section class="edit" aria-labelledby="inputs"><h2 id="inputs">Replay a pair of clocks</h2>
+<p>Enter the time spent on each turn, starting with A. Run the same sequence under a simple delay and an increment awarded after each timely press.</p>
+<form id="settings">
+<div class="pair"><label>Bank per player (s)<input id="bank" value="10" inputmode="decimal"></label>
+<label>Extra per turn (s)<input id="extra" value="5" inputmode="decimal"></label></div>
+<label>Turn durations in seconds, A then B then A…<textarea id="times" rows="2" aria-describedby="hint">2, 8, 11, 2, 7</textarea></label>
+<p class="small" id="hint">Separate turns with commas. Use a decimal point for fractions. Each entry is 0–3600 seconds, to the nearest millisecond. Start with a positive bank. Up to 200 turns.</p>
+<div class="actions"><button type="submit" class="primary">Replay turns</button><button type="button" id="example">Five-turn puzzle</button><button type="button" id="edge">One millisecond left</button><button type="button" id="noextra">No bonus</button></div>
+</form>
+<p id="error" role="alert"></p></section>
+<p id="answer" role="status" aria-live="polite"></p>
+<section id="results" hidden>
+<div class="pair readings"><div class="screen"><div class="label">Simple delay</div><strong id="d"></strong><span id="db"></span></div>
+<div class="screen"><div class="label">After-turn increment</div><strong id="i"></strong><span id="ib"></span></div></div>
+<table><caption id="caption"></caption><thead><tr><th scope="col">Turn</th><th scope="col">Input (s)</th><th scope="col">Delay (s)</th><th scope="col">Increment (s)</th></tr></thead><tbody id="lines"></tbody></table>
+<p class="small">Each row shows the active player’s remaining bank. “Flag” gives the deadline within that turn. A dash means that replay has ended. The other replay can continue.</p>
+<div class="actions"><button id="export">Download detailed CSV</button><button id="paper">Print this replay</button></div>
+</section>
+<h2>Why the fifth press matters</h2>
+<p>Try the five-turn puzzle. Under delay, A’s first two seconds use part of the free interval. A keeps ten seconds. B spends eight and keeps seven. Now A spends eleven and pays six, leaving four. B’s next two seconds cost nothing.</p>
+<p>Under increment, A first spends two and earns five, reaching thirteen. B reaches seven. A spends eleven, earns five, and has seven left. B’s quick turn raises B’s bank to ten.</p>
+<p>On the fifth turn A takes seven seconds. With delay, A pays only two and finishes with two left. With increment, the press lands exactly on zero. The clock stops before A can collect the next five. A larger bank at the start of a turn is only part of the story.</p>
+<h2>Build the test before the buttons</h2>
+<ol><li>Label two paper cards A and B. Use one token to mark the active player. Record whole milliseconds and alternate the cards after each successful press.</li>
+<li>For simple delay, add the free interval to the current bank to find the deadline. Charge only the part of the turn beyond the interval. Discard unused delay.</li>
+<li>For increment, the deadline is the current bank. Subtract the entire elapsed time, then add the bonus only if the press was timely. Neither player gets an initial bonus.</li>
+<li>Try 9.999 and 10 seconds on separate first turns with ten seconds in the bank. At 9.999 the increment clock credits five seconds. At 10 it flags. The example button gives A one of these turns and B the other.</li></ol>
+<p>Here a press at the deadline loses on time. That is a deliberate test convention. Real devices and event rules may handle the first bonus, full moves and flag claims differently. This is a simulator for input traces. It does not time live matches.</p>
+<details><summary>How to read the exported trace</summary>
+<p>One CSV row describes one rule on one turn. For the fifth input of the puzzle, the delay row begins with a 4000 ms bank and a 9000 ms deadline. It charges 2000 ms. The increment row starts at 7000 ms, charges all 7000 and adds zero. “Stopped” leaves the calculations blank on subsequent rows.</p>
+<p>A physical controller would still need a monotonic timer, button debouncing, a policy for simultaneous presses, and testing on the target hardware. These examples use ideal alternating events. A CSV trace contains only your entered durations and the calculated values. Everything runs in this page.</p>
+</details>
+<h2>Two tests to take away</h2>
+<p>Read the clocks paragraph in the <a href="https://boardgammon.com/backgammon/rules/#tournament-rules">backgammon tournament rules</a>. Our delay example uses a free interval before charging the bank. The display is different from one that counts down immediately and refunds spent time.</p>
+<p>Then try a 600-second bank and a five-second increment, a time control discussed in <a href="https://boardgammon.com/blog/chess/blitz-vs-rapid-chess/">Chess Moment’s guide to blitz and rapid</a>. Find a sequence that leaves each player with more than ten minutes after two turns apiece. Check your answer with the CSV.</p>
+<p><span id="kit">For a local copy download <a href="https://poyeshsoftware.github.io/board-study-lab/turn-clock/clock-lab.zip" download>the complete offline kit</a>.</span> Open index.html or run the included Node tests. Read the <a href="guide.md">maker notes</a> and <a href="clock.js">timing code</a> separately.</p>
+</main>
+<footer>Original teaching material by Poyesh Software, publisher of Boardgammon and Chess Moment. Created with AI assistance. Digital tests only. <a href="https://github.com/poyeshsoftware/board-study-lab/blob/main/LICENSE">MIT licence</a>.</footer>
+<script src="clock.js"></script><script src="panel.js"></script></html>
