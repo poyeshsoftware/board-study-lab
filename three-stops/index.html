@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three stops on the g-file · Board Study Lab</title>
+<meta name="description" content="A free chess exercise about check, escape squares and a queen that travels one square too far. Play by ear or with diagrams, then print the answer key.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#103b39;--leaf:#c6eb9e;--ink:#163c39;--paper:#fbf8ee;--rust:#8a340c}
+body{margin:0;color:var(--ink);background:var(--paper);font:1.1rem/1.6 system-ui,sans-serif}
+header{background:var(--green);color:var(--paper);padding:2rem 0 2.4rem}
+.wrap{width:min(69rem,91%);margin:auto}
+.kicker,.bar{font-size:.85rem;font-weight:650;letter-spacing:.11em;text-transform:uppercase}
+.bar{color:var(--leaf);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid #6b948b;padding-bottom:1.2rem}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.3vw,5.25rem);margin:.55em 0 .24em;letter-spacing:-.03em}
+h2{font-size:clamp(1.95rem,4vw,2.65rem);margin:.42em 0}
+h3{font-size:1.62rem;margin:.5em 0}
+p{margin:.5em 0 1em;max-width:65ch}
+header p{font-size:1.19rem;max-width:48rem;margin-bottom:.6em}
+a{color:#075b54;text-underline-offset:.2em;text-decoration-thickness:.1em}
+.intro,section,footer{padding:1.8rem 0;border-bottom:1px solid #9db1a4}
+.play{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:2.1rem}
+.play>*,figure{min-width:0;margin:0}
+img{display:block;width:100%;height:auto}
+figcaption{font-size:.94rem;padding:.7rem 0}
+.kicker{color:var(--rust)}
+[hidden]{display:none!important}
+.tools{display:flex;align-items:center;gap:.7em 1.6em;flex-wrap:wrap}
+button,.choice{display:block;border-radius:.32em;font:inherit;cursor:pointer}
+button{color:white;background:var(--green);border:1px solid var(--green);padding:.53em .95em;font-weight:600;min-height:44px}
+button.alt{color:var(--green);background:transparent}
+button:hover,.choice:hover,.choice:has(:checked){background:var(--leaf);color:var(--green)}
+:focus-visible{outline:3px solid #b64311;outline-offset:4px}
+fieldset{min-width:0;border:0;padding:0;margin:0 0 .7rem}
+legend{font-weight:bold;padding:0 0 .4rem}
+.choice{padding:.49rem .66rem;border:1px solid #7c9a8d;margin-bottom:.35rem}
+input{width:1.2rem;height:1.2rem;vertical-align:middle;accent-color:var(--green);margin:0 .6rem 0 0}
+.show{cursor:pointer;display:flex;align-items:center;min-height:44px}
+.feedback{color:var(--rust);font-weight:600;min-height:1.5em;margin:.4em 0}
+details{margin-top:.4em}
+summary{cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:.23em}
+.solution{background:#e5efdf;padding:1.1rem 1.2rem;margin:.75rem 0}
+.solution p:last-child{margin-bottom:0}
+.blind figure{display:none}
+.blind .play{grid-template-columns:1fr 1fr}
+footer{font-size:.97rem}
+code{font-size:.93em;overflow-wrap:anywhere}
+@media(max-width:780px){.play,.blind .play{grid-template-columns:1fr;gap:1rem}header{padding-top:1.4rem}section{padding:1.5rem 0}}
+@media print{
+ body,header{background:white;color:black;font-size:11pt}
+ header,.intro,section,footer{padding:0 0 .5em}
+ .wrap{width:100%}.bar{color:black}h1{font-size:26pt}h2{font-size:20pt}
+ .tools,.feedback,form,summary,.download{display:none}
+ .play,.blind .play{display:block}
+ section{break-inside:avoid}
+ figure{width:52%}details,details>*{display:block!important}
+ .solution{padding:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="bar"><span>Board Study Lab</span><span>Endgames &nbsp; / &nbsp; 01–03</span></div>
+<h1>Three stops on the g-file</h1>
+<p>A queen runs up an empty file. Moving her just one square farther can change the result. Can you tell where to stop?</p>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<h2>Set the board once</h2>
+<p>White has a king on f6 and a queen on g1. Black has only a king on h8. All other squares are empty. White moves first. Reset before each of the three experiments.</p>
+<p>After White moves, ask whether the queen attacks h8. Then test g8, g7 and h7, the only squares the black king could reach. Remember to try captures. When a king captures a piece, remove it before checking who guards its square.</p>
+<p>Each diagram shows the corner from e5 to h8, with White at the bottom. K denotes a king and Q a queen. The dark piece is Black’s. For an oral exercise, hide the diagrams and read each position to a partner.</p>
+<div class="tools" hidden id="controls">
+<label class="show"><input type="checkbox" id="blind">Hide diagrams</label>
+<button class="alt" type="button" id="reset">Start again</button>
+<button type="button" id="print">Print with answers</button>
+</div>
+<noscript><p>Use the disclosure beneath each position to check your answer. The optional answer buttons and printing controls require JavaScript.</p></noscript>
+</div>
+<!-- studies -->
+<section aria-labelledby="study1">
+<div class="kicker">Study 01 / 03</div>
+<h2 id="study1">White plays queen to g6</h2>
+<div class="play">
+<div>
+<figure><img src="g6.svg" width="1280" height="760" alt="Board corner, e5 to h8. Black king on h8. White king on f6 and queen on g6. Black to move.">
+<figcaption class="download">Download the diagram as <a href="g6.png" download>PNG for g6</a> or <a href="g6.svg" download>SVG for g6</a>.</figcaption></figure>
+<p><strong>Black to move.</strong> Black king on h8. White king on f6 and white queen on g6. There are no other pieces.</p>
+</div>
+<div>
+<form hidden data-solution="1" data-hint="Start from g6. Which square on the h-file does the upward diagonal reach?">
+<fieldset><legend>What happens with the queen on g6?</legend>
+<label class="choice"><input type="radio" name="answer1" value="1" required>Stalemate</label>
+<label class="choice"><input type="radio" name="answer1" value="2" required>Checkmate</label>
+<label class="choice"><input type="radio" name="answer1" value="3" required>Black can capture the queen</label>
+<label class="choice"><input type="radio" name="answer1" value="4" required>Black can step away without capturing</label>
+</fieldset>
+<button type="submit">Check my answer</button>
+<div class="feedback" role="status"></div>
+</form>
+<details><summary>Read the solution for g6</summary><div class="solution"><h3>Stalemate</h3>
+<p>The queen covers g7 and g8 up the file and h7 on a diagonal. But h8 is on neither line. The king is safe where it stands and cannot move. Black has no other piece, so the game ends in a draw by stalemate.</p></div></details>
+</div>
+</div>
+</section>
+<section aria-labelledby="study2">
+<div class="kicker">Study 02 / 03</div>
+<h2 id="study2">White plays queen to g7</h2>
+<div class="play">
+<div>
+<figure><img src="g7.svg" width="1280" height="760" alt="Board corner, e5 to h8. Black king on h8. White king on f6 and queen on g7. Black to move.">
+<figcaption class="download">Download the diagram as <a href="g7.png" download>PNG for g7</a> or <a href="g7.svg" download>SVG for g7</a>.</figcaption></figure>
+<p><strong>Black to move.</strong> Black king on h8. White king on f6 and white queen on g7. There are no other pieces.</p>
+</div>
+<div>
+<form hidden data-solution="2" data-hint="Try taking the queen. Which squares does the white king control?">
+<fieldset><legend>What happens with the queen on g7?</legend>
+<label class="choice"><input type="radio" name="answer2" value="1" required>Stalemate</label>
+<label class="choice"><input type="radio" name="answer2" value="2" required>Checkmate</label>
+<label class="choice"><input type="radio" name="answer2" value="3" required>Black can capture the queen</label>
+<label class="choice"><input type="radio" name="answer2" value="4" required>Black can step away without capturing</label>
+</fieldset>
+<button type="submit">Check my answer</button>
+<div class="feedback" role="status"></div>
+</form>
+<details><summary>Read the solution for g7</summary><div class="solution"><h3>Checkmate</h3>
+<p>The queen attacks h8 diagonally and also covers g8 and h7. Could the king take her on g7? Count the steps from f6. The white king guards that square. With no legal reply to check, Black is checkmated.</p></div></details>
+</div>
+</div>
+</section>
+<section aria-labelledby="study3">
+<div class="kicker">Study 03 / 03</div>
+<h2 id="study3">White plays queen to g8</h2>
+<div class="play">
+<div>
+<figure><img src="g8.svg" width="1280" height="760" alt="Board corner, e5 to h8. Black king on h8. White king on f6 and queen on g8. Black to move.">
+<figcaption class="download">Download the diagram as <a href="g8.png" download>PNG for g8</a> or <a href="g8.svg" download>SVG for g8</a>.</figcaption></figure>
+<p><strong>Black to move.</strong> Black king on h8. White king on f6 and white queen on g8. There are no other pieces.</p>
+</div>
+<div>
+<form hidden data-solution="3" data-hint="After removing the queen, count the ranks between f6 and g8. Can the white king attack g8?">
+<fieldset><legend>What happens with the queen on g8?</legend>
+<label class="choice"><input type="radio" name="answer3" value="1" required>Stalemate</label>
+<label class="choice"><input type="radio" name="answer3" value="2" required>Checkmate</label>
+<label class="choice"><input type="radio" name="answer3" value="3" required>Black can capture the queen</label>
+<label class="choice"><input type="radio" name="answer3" value="4" required>Black can step away without capturing</label>
+</fieldset>
+<button type="submit">Check my answer</button>
+<div class="feedback" role="status"></div>
+</form>
+<details><summary>Read the solution for g8</summary><div class="solution"><h3>One legal reply</h3>
+<p>The queen gives check along the eighth rank. The king cannot escape to g7 or h7, but g8 is two ranks from the white king. Black can capture the queen with Kxg8. Only the kings remain. Neither player can ever give mate, so the game ends in a draw by dead position.</p></div></details>
+</div>
+</div>
+</section>
+<section>
+<h2>Try it with a partner</h2>
+<p>Give the three positions in a different order. Ask your partner to name all the legal replies before giving a verdict. Then swap roles. If either of you needs to ask whether a square outside the picture is occupied, add the missing information to your description.</p>
+<p>To load the starting position into a chess editor, copy this FEN string.</p>
+<p><code>7k/8/5K2/8/8/8/8/6Q1 w - - 0 1</code></p>
+<p>If two of your verdicts sound alike, revisit <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/">Chess Moment’s guide to checkmate and stalemate</a> and try explaining the difference without using either term.</p>
+</section>
+</main>
+<footer class="wrap">
+<p>Board Study Lab · Poyesh Software, makers of Chess Moment. Original teaching diagrams and exercise prepared with AI assistance. Edition 1, 31 December 2026.</p>
+<p>All answers stay in this page. No login, scorekeeping or network request is needed to check a move.</p>
+</footer>
+<script>
+const forms = Array.from(document.forms);
+const diagrams = document.getElementById('blind');
+const panels = Array.from(document.querySelectorAll('details'));
+function toggleDiagrams() {
+  document.body.classList.toggle('blind', diagrams.checked);
+}
+diagrams.addEventListener('change', toggleDiagrams);
+toggleDiagrams();
+document.getElementById('controls').hidden = false;
+for (const form of forms) {
+  form.hidden = false;
+  const note = form.querySelector('[role=status]');
+  const panel = form.nextElementSibling;
+  form.addEventListener('change', () => {
+    note.textContent = '';
+    panel.open = false;
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const right = form.querySelector('input:checked').value === form.dataset.solution;
+    panel.open = right;
+    note.textContent = right ? 'Correct. Read the reasoning below.' : form.dataset.hint;
+  });
+}
+document.getElementById('reset').addEventListener('click', () => {
+  for (const form of forms) {
+    form.reset();
+    form.querySelector('[role=status]').textContent = '';
+  }
+  panels.forEach(panel => panel.open = false);
+  document.getElementById('study1').tabIndex = -1;
+  document.getElementById('study1').focus();
+});
+let oldState;
+window.addEventListener('beforeprint', () => {
+  oldState = panels.map(panel => panel.open);
+  panels.forEach(panel => panel.open = true);
+});
+window.addEventListener('afterprint', () => {
+  if (oldState) panels.forEach((panel, i) => panel.open = oldState[i]);
+});
+document.getElementById('print').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

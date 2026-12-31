@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="name description"><title id="name">Study 3. Queen on g8</title><desc id="description">A crop from e5 through h8. Black to move with a king on h8. White has a king on f6 and a queen on g8. All other squares are empty.</desc><rect width="1280" height="760" fill="#103b39"/><path d="M624 0H1280V760H624Z" fill="#0b302f"/>
+<text x="64" y="86" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#c6eb9e">ENDGAME    /    03</text>
+<text x="64" y="212" text-anchor="start" font-family="Georgia,sans-serif" font-size="88" font-weight="normal" fill="#fbf6e8">Queen</text>
+<text x="64" y="310" text-anchor="start" font-family="Georgia,sans-serif" font-size="88" font-weight="normal" fill="#fbf6e8">on g8</text>
+<path d="M65 375 H545" stroke="#6b948b" stroke-width="2"/>
+<text x="64" y="451" text-anchor="start" font-family="Arial,sans-serif" font-size="43" font-weight="bold" fill="#fbf6e8">Black to move</text>
+<text x="64" y="523" text-anchor="start" font-family="Arial,sans-serif" font-size="31" font-weight="normal" fill="#fbf6e8">White king on f6</text>
+<text x="64" y="570" text-anchor="start" font-family="Arial,sans-serif" font-size="31" font-weight="normal" fill="#fbf6e8">Black king on h8</text>
+<text x="64" y="675" text-anchor="start" font-family="Arial,sans-serif" font-size="25" font-weight="normal" fill="#c6eb9e">White at the bottom    /    e5–h8</text>
+<text x="746" y="705" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fbf6e8">e</text>
+<text x="884" y="705" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fbf6e8">f</text>
+<text x="1022" y="705" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fbf6e8">g</text>
+<text x="1160" y="705" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fbf6e8">h</text>
+<text x="648" y="186" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#fbf6e8">8</text>
+<rect x="677" y="105" width="138" height="138" fill="#fbf6e8"/>
+<rect x="815" y="105" width="138" height="138" fill="#93b7af"/>
+<rect x="953" y="105" width="138" height="138" fill="#fbf6e8"/>
+<rect x="1091" y="105" width="138" height="138" fill="#93b7af"/>
+<text x="648" y="324" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#fbf6e8">7</text>
+<rect x="677" y="243" width="138" height="138" fill="#93b7af"/>
+<rect x="815" y="243" width="138" height="138" fill="#fbf6e8"/>
+<rect x="953" y="243" width="138" height="138" fill="#93b7af"/>
+<rect x="1091" y="243" width="138" height="138" fill="#fbf6e8"/>
+<text x="648" y="462" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#fbf6e8">6</text>
+<rect x="677" y="381" width="138" height="138" fill="#fbf6e8"/>
+<rect x="815" y="381" width="138" height="138" fill="#93b7af"/>
+<rect x="953" y="381" width="138" height="138" fill="#fbf6e8"/>
+<rect x="1091" y="381" width="138" height="138" fill="#93b7af"/>
+<text x="648" y="600" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#fbf6e8">5</text>
+<rect x="677" y="519" width="138" height="138" fill="#93b7af"/>
+<rect x="815" y="519" width="138" height="138" fill="#fbf6e8"/>
+<rect x="953" y="519" width="138" height="138" fill="#93b7af"/>
+<rect x="1091" y="519" width="138" height="138" fill="#fbf6e8"/>
+<g transform="translate(1160 174)"><circle r="51" fill="#102d2c" stroke="#fffdf5" stroke-width="4"/>
+<text x="0" y="20" text-anchor="middle" font-family="Georgia,sans-serif" font-size="60" font-weight="bold" fill="#fffdf5">K</text>
+</g>
+<g transform="translate(884 450)"><circle r="51" fill="#fffdf5" stroke="#102d2c" stroke-width="4"/>
+<text x="0" y="20" text-anchor="middle" font-family="Georgia,sans-serif" font-size="60" font-weight="bold" fill="#102d2c">K</text>
+</g>
+<g transform="translate(1022 174)"><circle r="51" fill="#fffdf5" stroke="#102d2c" stroke-width="4"/>
+<circle r="60" fill="none" stroke="#ae460a" stroke-width="7"/>
+<text x="0" y="20" text-anchor="middle" font-family="Georgia,sans-serif" font-size="60" font-weight="bold" fill="#102d2c">Q</text>
+</g>
+</svg>
