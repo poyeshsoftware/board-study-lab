@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corner study · A chessboard in relief</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d2a;background:#faf9f4;font:17px/1.6 system-ui,sans-serif}
+header{background:#0d3534;color:#fff4dc}header>div,main{max-width:1060px;margin:auto;padding:28px 30px}
+header>div{padding-block:32px 48px}header p{font-size:1.13em;margin-bottom:0}header a{color:inherit}
+h1,h2,h3{font-family:Georgia,serif;font-weight:450;letter-spacing:-.03em;line-height:1.07;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(2.6rem,6.4vw,5.3rem)}h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.44rem;margin-top:1.2em}
+p,li{max-width:70ch}li+li{margin-top:8px}.k{font-size:.77rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:#8f421b}
+header .k{color:#f6bc83;margin:0 0 30px}.link{display:inline-block;background:#ffca91;color:#172e2d;font-weight:600;text-decoration:none;padding:11px 16px;margin:12px 12px 0 0;border-radius:4px}
+a,summary{color:#15574f;text-underline-offset:.2em;cursor:pointer}summary{font-weight:620;text-decoration:underline}details{margin:.8em 0}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #e28741;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid #c8c8bc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+img{display:block;width:100%;height:auto;border-radius:8px}figure{margin:0}figcaption,footer{font-size:.93em}figcaption{margin-top:10px}
+.gal{background:#eeeae2;border-radius:10px;overflow:hidden}.gal figcaption{padding:12px 16px;margin:0}.gal img{max-height:575px;object-fit:contain}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}button{background:white;border:1px solid #2c5b51;min-height:44px;font:inherit;color:#14514b;padding:7px 16px;border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:#1b534a;color:#fff}
+th,td{text-align:left;vertical-align:top;padding:9px 5px;border-bottom:1px solid #d5d9cd}table{width:100%;border-collapse:collapse;font-size:.95em}
+code,pre{font: .88em/1.55 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:14px;background:#ebece4}footer{margin:24px 0}
+[hidden]{display:none}
+@media (max-width:765px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}header>div,main{padding:24px 19px}th,td{font-size:.95em}}
+@media print{.tools,.link{display:none}header{background:white;color:black}.grid{display:block}figure{break-inside:avoid}figure img{max-height:90mm;object-fit:contain}header .k{color:black}a{color:inherit}}
+</style>
+<header><div><p class="k">Corner study &nbsp; / &nbsp; Chess objects &nbsp; / &nbsp; Edition 1.0</p>
+<h1>One step left or down?</h1>
+<p>Find the long orange mark on the front rail. It puts your hand near a1, the corner where a rook can win or draw with a single step.</p>
+<p><a class="link" href="corner-study.glb" download>Download the 3D board</a><a href="#build">Rebuild it in Blender</a></p></div></header>
+<main><div class="tools" id="switch" hidden></div>
+<div class="gal" aria-live="polite">
+<figure data-label="The puzzle"><img width="1080" height="728" src="corner.png" alt="The black king on a1 is next to two brass dots and a long orange bar. The white rook stands on b3 and the white king on c1."><figcaption>01 / The red-orange band sits on Black’s king. The white rook has six battlements. The two crowns share a cross.</figcaption></figure>
+<figure data-label="Full board"><img width="1260" height="985" src="angled.png" alt="The full green and cream board seen from above the front rail. A tile is deliberately lifted in the far corner."><figcaption>02 / All three pieces sit near a1. At the opposite corner h8 lifts out to expose the dark substrate.</figcaption></figure>
+<figure data-label="Plan"><img src="plan.png" width="836" height="836" alt="Top view of the full eight by eight layout with a row of file markers along the bottom edge and dots on the left."><figcaption>03 / From directly above, even a raised h8 appears seated. Use the layer view to judge height.</figcaption></figure>
+<figure data-label="Tile detail"><img src="layer.png" width="870" height="610" alt="A single dark green tile above an empty bed at the far corner exposes the lower layer and the surrounding rim."><figcaption>04 / The 17 mm gap under h8 is a display offset. Set LIFT to zero to seat the tile.</figcaption></figure>
+</div>
+<section class="grid"><div><p class="k">01 &nbsp; / &nbsp; Pair exercise</p>
+<h2>Start with the king’s feet</h2>
+<p>One partner names every neighbour of a1. The other says who guards each square. Hold the kings still. Compare the rook on a3 with the rook on b2. What changes on a1 itself?</p>
+<details><summary>Read both solutions</summary><p><strong>Ra3# wins.</strong> The rook covers a2 and checks the king on a1. White’s king protects b1 and b2.</p><p><strong>Rb2 draws.</strong> The rook covers a2 and b1. Black cannot take it because the white king protects b2. The king on a1 has no move and is safe. That is stalemate.</p></details>
+<p>Use the <a href="../rook-fork/">24 companion positions</a> to practise the distinction. To transfer the idea, try the <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/">queen example in Chess Moment</a> and ask the same three questions.</p></div>
+<div><p class="k">Default model · millimetres</p><table><thead><tr><th>Feature</th><th>Dimension</th></tr></thead><tbody>
+<tr><td>Outer edges</td><td>268 × 268</td></tr><tr><td>Playing area</td><td>240 × 240</td></tr><tr><td>Pitch and tile width</td><td>30 and 29.5</td></tr>
+<tr><td>Nominal tile gap</td><td>0.5</td></tr><tr><td>Tile bed above the table</td><td>9</td></tr><tr><td>Dark and light thickness</td><td>3 and 2</td></tr>
+<tr><td>Rail top, without marks</td><td>14</td></tr><tr><td>King and rook heights</td><td>49.5 and 33.5</td></tr>
+<tr><td>Black band diameter</td><td>23.6</td></tr></tbody></table></div></section>
+<section id="build"><p class="k">02 &nbsp; / &nbsp; Source and reset</p><h2>Make a variant you can compare</h2>
+<p>Download the <a download href="build_board.py">Blender generator</a>. It creates the editable scene and a triangle report. Review the code, then run it in a fresh background process using Blender 5.2. Replace <code>blender</code> with the path to your Blender executable if needed. The last argument is a new output directory.</p>
+<pre>blender --factory-startup --background --python-exit-code 1 --python build_board.py -- trial-01</pre>
+<p>Open <code>trial-01/corner-study.blend</code>. Frame the visible objects. The body of each piece is the parent for its details. Move <code>SM_Rook_Body</code> to move all six battlements. The hidden Blockout and Reference collections contain the 268 mm envelope and a 100 mm gauge.</p>
+<ol><li><strong>Close the corner.</strong> Change <code>LIFT</code> from 17 to 0 and rerun into a new directory. In the existing file, the equivalent is lowering <code>SM_Tile_h8</code> along Blender Z by 17 mm.</li>
+<li><strong>Demonstrate the two endings.</strong> In the generator change <code>ROOK_SQUARE</code> to <code>"a3"</code> or <code>"b2"</code>. In Blender the original b3 pivot is at (−75, −45, 11) mm. Its a3 target is (−105, −45, 12) and its b2 target is (−75, −75, 12). Lifting by 1 mm keeps the base on the raised tile.</li>
+<li><strong>Vary one dimension.</strong> Change <code>PITCH</code> to 32. The tile becomes 31.5 mm wide and the total width becomes 284 mm. The rail marks follow the tile centres. Piece sizes stay fixed. Avoid changing more than one variable when comparing two boards.</li></ol>
+<p>To reset the study, use the unedited generator with a fresh destination. The source keeps edge bevels adjustable. The exported GLB includes the evaluated geometry in metres, with Y up. In Blender the front faces negative Y. In glTF the front faces positive Z. The origin lies at the centre of the base on the table.</p></section>
+<section><p class="k">03 &nbsp; / &nbsp; Prototype review</p><h2>Where it may fail</h2>
+<p>The 1 mm height difference and the two types of rail marks are hypotheses. The small gaps are design dimensions. They are not manufacturing tolerances. The model includes decorative parts that meet or overlap. It needs further work before fabrication.</p>
+<p><strong>A useful glare test.</strong> Compare the same camera view with the key light on opposite sides. Check whether the white cross disappears against a light tile, then try a less reflective surface. Test again with the board rotated. A simulated view cannot answer how a player recognises a square by touch.</p>
+<p><strong>For a physical trial.</strong> Make a small section first. With permission, ask a player to find the start marker and follow a file without disturbing the adjacent piece. Record errors, unnecessary lifts and the player’s preferred cues. Do not infer accessibility from the renders. No physical build, fit test or participant study has been conducted.</p>
+<p><strong>Digital checks.</strong> Blender 5.2 round-tripped 103 visible mesh objects, 21,380 triangles and six solid materials. Godot 4.8 read the same count and a bounding box of 268 × 61.5 × 268 mm in Y-up coordinates. The file uses no external textures, scripts, physics or animation. The geometry is intended for inspection and remixing.</p></section>
+<footer><p>Corner study by Poyesh Software, publisher of Chess Moment. We used AI assistance with the code and writing. Credit the model and images under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The generator uses the <a href="https://github.com/poyeshsoftware/board-study-lab/blob/main/LICENSE">MIT licence</a>. When sharing a variant, name the author, include the licence, link this study and identify your changes.</p></footer></main>
+<script>
+const holder=document.getElementById('switch'), items=Array.from(document.querySelectorAll('.gal figure'))
+for(const [i,item] of items.entries()){
+ let button=document.createElement('button')
+ button.type='button'
+ button.textContent=item.dataset.label
+ button.setAttribute('aria-pressed',String(i===0))
+ item.hidden=i!==0
+ button.onclick=()=>items.forEach((v,j)=>{v.hidden=j!==i;holder.children[j].setAttribute('aria-pressed',String(i===j))})
+ holder.append(button)
+}
+holder.hidden=false
+</script></html>
