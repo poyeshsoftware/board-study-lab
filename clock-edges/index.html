@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last tick · Board Study Lab</title>
+<style>body{margin:0 auto;width:min(90%,68ch);padding:4vh 0 8vh;color:#10273a;background:#fffdf6;font:clamp(17px,2.1vw,20px)/1.58 system-ui}h1{font-size:clamp(2.4em,6vw,4em);margin:.48em 0;letter-spacing:-.05em;line-height:1.04}h2{font-size:1.4em;border-top:2px solid #d5dad3;padding-top:1em;line-height:1.2;margin:1.8em 0 .4em}a{color:#006456;text-underline-offset:.18em}nav{display:flex;gap:.45rem;flex-wrap:wrap}nav a{font:600 .85rem/1.5 monospace;padding:.55rem .7rem;border:1px solid #90ab9d;border-radius:.3em;background:#edfaee}li{margin:.5em 0}code{font-size:.91em}pre{padding:1em;overflow:auto;background:#edf2f2}table{font-size:.84em;border-collapse:collapse;width:100%;margin:1rem 0}td,th{padding:.35rem;border-bottom:1px solid #c6d9ce;vertical-align:top;text-align:left}th{background:#dceee0}tbody tr:nth-child(even){background:#f2f4eb}@media(max-width:550px){table{font-size:.73em}td,th{padding:.15em;overflow-wrap:anywhere}}strong{color:#34467c}a:focus-visible{outline:3px solid #b73703}p{overflow-wrap:anywhere}</style>
+<header><p><strong>Board Study Lab</strong> &nbsp; / &nbsp; Source files</p><nav aria-label="Source files"><a href="turn_clock.v">turn_clock.v</a><a href="check.v">check.v</a><a href="LICENSE">LICENSE</a></nav></header><main><h1>The last tick</h1>
+<p>Can a player with one tick left pass the turn on the very edge that would otherwise end the game? Here the answer is yes. A second question makes a good test for a circuit. If both players push at once, can they stop the clock?</p>
+<p>This is a two-player synchronous countdown in Verilog. It starts at five enabled ticks per side. One flip-flop names the active player, two three-bit registers hold remaining time, and two flags expose zero. There is only one clock domain. The <code>tick</code> input is a clock enable. You decide the length of one tick.</p>
+<h2>Run the experiment</h2>
+<p>Use <a href="turn_clock.v">turn_clock.v</a> for the actual circuit and <a href="check.v">check.v</a> only for simulation. With Icarus Verilog 13.0 installed, run the following commands together in the folder containing the two files.</p>
+<pre><code class="language-sh">iverilog -g2012 -s check -o test.vvp turn_clock.v check.v
+vvp test.vvp
+vvp test.vvp +trace
+</code></pre>
+<p>The normal run checks 13 rising edges in sequence and 2,304 independent state transitions. The trace run repeats the 13-edge example and writes a small <code>turn_clock.vcd</code> file. Open it in your waveform viewer, expand check.dut and compare these traces with the table below. The simulation inputs settle two nanoseconds before each rising edge. The testbench clock period is 10 ns. Those intervals make a small file and have no connection to real playing time.</p>
+<h2>Wire it by hand</h2>
+<p>Give the design six single-bit inputs. Label the switches clk, reset, pause, tick, pass_a and pass_b. Connect a and b to unsigned three-bit displays. Wire active_b, flag_a and flag_b to indicators. A is active when active_b is low. Turn off automatic clocking for single steps.</p>
+<p>Set reset high, raise clk once, lower clk and remove reset. Both displays should show 5. Leave pause and both pass inputs low. Set tick high and give one more rising edge. A reads 4. Set pass_a high on the next edge and observe 4 and 5, with the active light on B. Return pass_a low before carrying on. To switch turns without counting time, lower tick and pulse the active pass input. Drive inputs only while clk is low.</p>
+<h2>Priority table</h2>
+<p>Use the first matching row. All decisions use the inputs and state just before the rising edge.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Counters after the edge</th>
+<th>Active side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reset high</td>
+<td>A = 5, B = 5</td>
+<td>A</td>
+</tr>
+<tr>
+<td>pause high or either flag high</td>
+<td>hold</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>only the active player's pass is high</td>
+<td>hold</td>
+<td>switch</td>
+</tr>
+<tr>
+<td>tick high, including two passes or the wrong pass</td>
+<td>subtract one from the active side</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>otherwise</td>
+<td>hold</td>
+<td>unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Pausing ignores pass requests. A valid pass wins over tick. Two passes are ignored even on the last tick, so both players cannot keep the clock frozen just by holding their buttons. A flag stops both counters and turn changes until the next reset. Neither counter wraps around from zero.</p>
+<h2>Read the waveform</h2>
+<p>Controls are reset, pause, tick, pass_a, pass_b from left to right. The numbers are the outputs after each edge. Each row is a prediction you can make before stepping the circuit.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Edge</th>
+<th>Controls</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th>Side</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>11111</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>A</td>
+<td>Reset takes priority</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>00100</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td>A</td>
+<td>First tick</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>00110</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td>B</td>
+<td>Handoff beats tick</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>01101</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td>B</td>
+<td>Pause ignores the handoff</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>00111</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td>B</td>
+<td>Both press, so B still pays</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>00110</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td>B</td>
+<td>A is inactive</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>00100</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td>B</td>
+<td>Regular tick</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>00100</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td>B</td>
+<td>Last chance to pass</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>00101</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td>A</td>
+<td>Valid pass saves B's tick</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>00010</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td>B</td>
+<td>Pass while tick is low</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>00100</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td>B</td>
+<td>B's flag rises</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>00101</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td>B</td>
+<td>Flag holds</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>10000</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>A</td>
+<td>Ready for another game</td>
+</tr>
+</tbody>
+</table>
+<h2>Change one assumption</h2>
+<p>At edge 9, replace the controls with 00111. Predict the next four rows. B should fall to zero immediately and the frozen state should persist through edge 12. Reset still restores both clocks. If you have a partner, have them alter the testbench and explain the first failed comparison before changing any expected values.</p>
+<p>As a second task, add a one-tick bonus on a valid handoff. Decide whether the outgoing or incoming player receives it and choose a maximum. For a clock capped at five, a pass at five should never display six. Update the independent reference logic before claiming a pass.</p>
+<p>When comparing a timed game in <a href="https://boardgammon.com/chess/">Chess Moment</a>, identify what event actually ends a turn. Does time stop on a button press, a completed legal move or something else? This example chooses one explicit rule for a classroom exercise. It does not describe that game's server clock.</p>
+<h2>Limits and checks</h2>
+<p>The testbench covers six legal counter values for each side, both active bits and all 32 input words. That includes mutually flagged states unreachable in ordinary play. It injects the starting register values in simulation only. The sequence test also exercises normal reset and handoffs without state injection. No assumption is made about power-up before reset.</p>
+<p>Use one-cycle pass pulses. A long press can become active again on a future turn. A physical implementation would need input synchronisation, debouncing, a tick source, timing checks and hardware testing. This is a logic exercise, with no claims about physical accuracy, rated time controls or tournament use.</p>
+<p>Poyesh Software develops Chess Moment. Code, tests and lesson prepared with AI assistance. MIT licence.</p></main></html>
