@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e2527">
+<title>Lantern Leaps · A daily knight puzzle</title>
+<meta name="description" content="Carry light across a moonlit chessboard. Find a knight’s route through three lanterns without stepping on the same square twice. A daily puzzle with hints and untimed practice.">
+<style>
+*{box-sizing:border-box}html{background:#0e2527;color:#fff4d6;font:16px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 70% 20%,#284b47,transparent 71%)}button,select{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;border:1px solid #6c9389;background:#123437;border-radius:8px;padding:10px 13px;font-weight:600;min-height:42px}button:hover,select:hover{border-color:#ffe8a6;background:#224749}button:disabled{opacity:.52;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px;z-index:5}main{max-width:970px;margin:auto;padding:16px 25px 24px}header,.line,.controls,.tags{display:flex;gap:8px;align-items:center;justify-content:space-between}header{border-bottom:1px solid #52736d;padding-bottom:13px;font-size:.86rem}header span{letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;font-weight:700;color:#e4ca86}header button,header select{font-size:.84rem;padding:6px 12px;min-height:36px}.wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:5%;align-items:center;padding-top:24px}h1,h2,p{margin:0}h1,h2{font:normal clamp(40px,6.1vw,76px)/.96 Georgia,serif;letter-spacing:-.043em}h2{font-size:38px}h1 i{color:#ffd67c}p{margin-top:12px;color:#d9eae1}small{color:#b6d5ca}b,strong{color:#ffdc91}.line{margin:18px 0 0}.line b{font:normal 1.65rem Georgia}.tag{color:#b6d5ca;font-size:.84rem}.tags{padding:10px 0 12px;line-height:1}.tags span{border-top:3px solid #729991;flex:1}.tags .lit{border-color:#ffcf74}.controls{justify-content:start;flex-wrap:wrap}.controls button{flex:1;padding:8px;min-width:72px}.primary,button.primary:hover{background:#ffcf74;color:#162727;border-color:#ffcf74}#say{font-size:.96rem;min-height:4.5em;margin:10px 0 5px}#trail{display:block;min-height:2.5em;font-variant-numeric:tabular-nums;line-height:1.32;margin-top:8px;overflow-wrap:anywhere}#map{display:grid;grid-template-columns:repeat(6,1fr);aspect-ratio:1;gap:3px;position:relative;width:min(100%,66vh);margin:auto}#map button{position:relative;padding:0;min-height:0;min-width:0;border:1px solid #ffffff0a;background:#315854;display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-size:clamp(1rem,3vw,2rem);border-radius:8%;color:#eff1da}#map .alt{background:#426962}#map .dark{background:#112f31;color:#83afa0}#map .done{background:#183f3b;color:#a6c8ba;font-size:.92rem}#map .can{border:2px solid #a6e4cc;box-shadow:inset 0 0 14px #9bffd91f}#map .can:hover{background:#517d72}#map .knight{background:#ffe0a2;color:#132b2f;box-shadow:0 1px 18px #ffbd4f4d}#map .guide{outline:3px dashed #ffcf74;outline-offset:-6px;background:#44634d}#map .can:empty:after{content:'';border-radius:50%;width:14%;height:14%;background:#c9fadb}#map svg{width:76%;height:76%;display:block}.lantern{color:#ffdc82;filter:drop-shadow(0 0 5px #ffb13e77)}.key{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;color:#c3dad2;font-size:.82rem;margin-top:11px}.key span{display:flex;align-items:center;gap:5px}.key svg{width:20px;height:20px}dialog{max-width:min(445px,94%);background:#143537;color:#fff4d6;border:1px solid #7fa69a;border-radius:20px;padding:25px}dialog::backdrop{background:#061618db}dialog button{margin:15px 3px 0 0}dialog p{font-size:.95rem}a{color:#b8ecde;text-underline-offset:3px}aside{font-size:.85rem;color:#c3dad2;margin-top:16px}summary{cursor:pointer}aside p{max-width:74ch}#again{width:100%;margin-top:10px}#go{width:100%;margin-top:14px}#copy{width:100%;margin-top:9px}[hidden]{display:none!important}
+@media(min-width:701px) and (max-height:665px){main{padding-top:10px}.wrap{padding-top:12px}#map{width:min(100%,73vh)}h1{font-size:44px}#say{min-height:3em}p{margin-top:7px}aside{margin-top:8px}}
+@media(max-width:700px){main{max-width:476px;padding:10px 14px 20px}header{padding-bottom:8px}header span{font-size:.61rem;letter-spacing:.08em}header button,header select{padding:6px;font-size:.78rem}.wrap{display:flex;flex-direction:column;gap:0;align-items:stretch;padding-top:12px}.left{display:contents}h1{font-size:clamp(32px,9vw,45px)}#intro{margin-top:6px;font-size:.92rem}.line{margin-top:8px}.line b{font-size:1.26rem}.tags{padding:6px 0 10px}.board{order:2}.lower{order:3}#map{width:min(100%,49svh)}#say{margin:8px 0;min-height:2.9em;font-size:.9rem}.key{margin-top:7px;gap:9px;font-size:.76rem}#trail{min-height:1.4em;font-size:.78rem}aside{margin-top:10px}#go{margin-top:0}}@media(max-width:355px){header span{max-width:8em}main{padding:8px}.key{gap:4px}}@media(max-height:460px) and (min-width:530px){.wrap{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:6px 0}.left{display:block}main{max-width:780px;padding:6px 10px}h1{font-size:28px}#intro,#say{font-size:.82rem}#say{min-height:2em}#map{width:min(100%,73svh)}.controls button{font-size:.8rem;min-width:40px;padding:4px}#trail{font-size:.76rem;min-height:1.3em}header{padding-bottom:4px}.line{margin-top:5px}.line b{font-size:1rem}.key{font-size:.7rem;gap:5px}}
+</style></head>
+<body><main>
+<header><span>Night patrol</span><div class="controls"><select id="mode" aria-label="Choose level"><option value="day">Daily trail</option><option value="easy">Practice · 5</option><option value="hard">Practice · 9</option></select><button id="rules">Rules</button></div></header>
+<div class="wrap"><div class="left">
+<h1>Lantern <i>Leaps</i></h1>
+<p id="intro">Collect <strong>three lanterns</strong> and reach the gate on the last jump. Each tile holds your weight just once.</p>
+<div class="line"><span id="date" class="tag"></span><b id="score"></b></div>
+<div class="tags" id="marks" aria-hidden="true"></div>
+<div class="lower">
+<p id="say" role="status" aria-live="polite"></p>
+<button id="go" class="primary">Start the trail</button>
+<div class="controls" id="buttons" hidden><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button></div>
+<button id="again" class="primary" hidden>Another trail</button><button id="copy" hidden>Copy result</button>
+<small id="trail"></small>
+</div></div>
+<div class="board"><div id="map" role="group" aria-label="Six by six board. Use arrow keys to explore and Enter to jump"></div><div class="key" id="legend"></div></div>
+</div>
+<aside><details><summary>For teachers and puzzle makers</summary><p>Before you move, compare the colour of the start and the gate. Every jump changes colour. After an odd number of jumps, could you finish on the same colour? Count a blocked tile as its usual colour even when it looks dark.</p><p>For a first try, switch to five jumps. Ask a partner to cover the gate and predict its colour. Then choose a legal first jump and look for a lantern with only one exit left. Which move must you save until later?</p><p>Created by Poyesh Software with AI assistance. The daily trail changes at midnight UTC. Practice is unlimited. No account, ads or saved player data. <a target="_blank" rel="noopener" href="https://boardgammon.com/chess/learn/pieces/">See the knight’s move in Chess Moment’s piece guide</a>.</p></details></aside>
+</main>
+<dialog id="help"><h2>One move, two directions</h2><p>Jump two squares along a row and one across, or two along a column and one across. From <b>a1</b>, a knight can reach <b>b3</b> or <b>c2</b>. The light outlines mark legal destinations.</p><p>You can jump over a rock or your own trail, but you cannot land there. Lanterns can be collected in any order. The gate opens only for the final jump with all three collected.</p><p>If you run out of options, undo a move. A hint checks for a complete route from where you stand. You can finish without a timer or a penalty for undoing. A star is reserved for a solution without hints.</p><p>With a keyboard, arrow keys explore, Enter or Space selects, and Backspace undoes a jump on the board.</p><button class="primary" id="ok">Got it</button></dialog>
+<script>
+"use strict";
+// Engine
+const squares=Array.from({length:36},(_,i)=>i),x=i=>i%6,y=i=>Math.floor(i/6),nameOf=i=>'abcdef'[x(i)]+(6-y(i));
+const near=squares.map(i=>squares.filter(j=>Math.abs(x(j)-x(i))*Math.abs(y(j)-y(i))===2));
+function dice(n){return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296}}
+function mix(arr,rand){let a=arr.slice();for(let i=a.length-1;i>0;--i){let k=Math.floor(rand()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a}
+function create(seed,n){
+ const rand=dice(seed),way=[];
+ function build(i){way.push(i);if(way.length===n+1)return true;for(const j of mix(near[i],rand))if(!way.includes(j)&&build(j))return true;way.pop();return false}
+ for(let i of mix(squares,rand))if(build(i))break;
+ const lamps=mix(way.slice(1,-1),rand).slice(0,3);
+ const rocks=mix(squares.filter(i=>!way.includes(i)),rand).slice(0,n===5?5:8);
+ return {start:way[0],end:way[n],lamps,rocks,n}
+}
+const need=(b,path)=>b.lamps.filter(i=>!path.includes(i));
+function nexts(b,path){const left=b.n+1-path.length;
+ if(left<=0)return [];
+ return near[path.at(-1)].filter(j=>!b.rocks.includes(j)&&!path.includes(j)&&(left===1?j===b.end&&need(b,path).length===0:j!==b.end))}
+function solve(b,path){
+ const left=b.n+1-path.length,missing=need(b,path);
+ if(left===0)return !missing.length&&path.at(-1)===b.end?path:null;
+ if(missing.length>=left)return null;
+ for(let j of nexts(b,path).sort((a,c)=>Number(missing.includes(c))-Number(missing.includes(a)))){
+  const win=solve(b,path.concat(j));if(win)return win;
+ }return null
+}
+// Interface
+const el=s=>document.getElementById(s),svg=(body,cl='')=>'<svg class="'+cl+'" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">'+body+'</svg>';
+const knight=svg('<path d="M13 56v-5h38v5zm4-9c0-7 4-14 15-22-6 2-10 5-15 9l-7-5 8-13 8-5 3-7 4 7c17 2 21 20 15 36z"/><circle cx="25" cy="19" r="2" fill="#ffe0a2"/><path d="M36 17q11 8 7 24" fill="none" stroke="#ffe0a2" stroke-width="2"/>');
+const lamp=svg('<path d="M24 17q0-13 8-13t8 13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 23l10-9h16l10 9zM18 48h28l4 6H14zM19 26h3v19h-3zm23 0h3v19h-3z"/><path d="M33 25c-2 8-10 10-6 17 2 5 10 5 11-2 1-5-4-10-5-15z"/>','lantern');
+const gate=svg('<path d="M13 53V28a19 19 0 0 1 38 0v25h-8V28a11 11 0 0 0-22 0v25z"/><path d="M29 51V36l-5 3 8-12 8 12-5-3v15z"/>');
+const rock=svg('<path d="M9 49l8-21 7 8 9-21 20 34zm16-4h18l-9-18z" fill-rule="evenodd"/>');
+el('legend').innerHTML=[['Lantern',lamp],['Gate',gate],['Rock',rock]].map(([k,v])=>'<span>'+v+k+'</span>').join('');
+const today=new Date().toISOString().slice(0,10),seed=Number(today.replaceAll('-',''));
+let b,path,focus,started,highlight,hints,round=0,ended;
+const tiles=squares.map(i=>{let e=document.createElement('button');e.onclick=()=>jump(i);e.onfocus=()=>cursor(i);e.onkeydown=ev=>{let k=ev.key;if(k==='Backspace'){ev.preventDefault();undo();return}let j={ArrowRight:x(i)<5?i+1:i,ArrowLeft:x(i)>0?i-1:i,ArrowUp:i>=6?i-6:i,ArrowDown:i<30?i+6:i}[k];if(j!==undefined){ev.preventDefault();tiles[j].focus()}};el('map').append(e);return e});
+function cursor(i){focus=i;tiles.forEach((v,j)=>v.tabIndex=j===focus?0:-1)}
+function init(start=false){
+ let mode=el('mode').value;const d=mode==='day';b=create(d?seed:(Date.now()+ ++round*7919)>>>0,d?7:mode==='easy'?5:9);
+ el('date').textContent=d?today+' UTC':'Practice · '+b.n+' jumps';hints=0;started=start;restart()
+}
+function restart(){path=[b.start];highlight=-1;ended=false;cursor(b.start);draw()}
+function draw(message=''){
+ const moves=nexts(b,path),left=b.n+1-path.length,done=3-need(b,path).length;
+ ended=!left&&path.at(-1)===b.end&&done===3;
+ const dead=!ended&&(!moves.length||3-done>=left);
+ el('score').textContent=left+' left · '+done+'/3';
+ el('score').setAttribute('aria-label',left+' jumps left, '+done+' of 3 lanterns collected');
+ el('marks').innerHTML=Array.from({length:b.n},(_,i)=>'<span class="'+(i<path.length-1?'lit':'')+'"></span>').join('');
+ el('trail').textContent='Trail · '+path.map(nameOf).join(' → ');
+ el('go').hidden=started;el('buttons').hidden=!started||ended;el('copy').hidden=el('again').hidden=!ended;
+ el('undo').disabled=path.length<2;el('hint').disabled=dead;el('again').textContent=el('mode').value==='day'?'Try a practice trail':'Another trail';
+ el('say').textContent=message||(ended?(hints?'Gate reached · 3 lanterns. Hints used: '+hints:'★ Perfect light · 3 lanterns, no hints!'):!started?'Move like a knight. Jump two tiles one way and one across. Tap an outlined tile to begin.':dead?'The trail ends here. Undo a jump or reset.':done===3?'All three lit. Reach the gate in exactly '+left+(left===1?' jump.':' jumps.'):'Choose a lit outline. You can jump over rocks.');
+ tiles.forEach((e,i)=>{
+ let type='',desc='open',face='';
+ if(i===path.at(-1)){type='knight';desc='knight here';face=knight}
+ else if(path.includes(i)){type='done';desc='visited';face=String(path.indexOf(i)+1)}
+ else if(b.rocks.includes(i)){type='dark';desc='rock';face=rock}
+ else if(i===b.end){desc='gate';face=gate}
+ else if(b.lamps.includes(i)){desc='lantern';face=lamp}
+ e.className=((x(i)+y(i))%2?'alt ':'')+type+(moves.includes(i)?' can':'')+(highlight===i?' guide':'');
+ e.setAttribute('aria-label',nameOf(i)+', '+desc+(moves.includes(i)?', legal jump':'')+(highlight===i?', hint':''));
+ e.title=e.getAttribute('aria-label');e.innerHTML=face;
+ })
+}
+function jump(i){if(ended)return;if(!nexts(b,path).includes(i)){draw(i===b.end?'The gate needs all three lights and your last jump.':'Try a square two across and one over. Avoid rocks and visited squares.');return}started=true;path.push(i);highlight=-1;cursor(i);draw();if(ended)el('again').focus()}
+function undo(){if(!ended&&path.length>1){path.pop();cursor(path.at(-1));highlight=-1;draw();tiles[focus].focus()}}
+el('go').onclick=()=>{started=true;draw();tiles[b.start].focus()};
+el('hint').onclick=()=>{const r=solve(b,path);hints++;highlight=r?r[path.length]:-1;draw(r?'A working route continues at '+nameOf(highlight)+'. Look for the dashed square.':'No finish from here. Undo a jump and try another route.')};
+el('undo').onclick=undo;el('reset').onclick=()=>{restart();tiles[focus].focus()};
+el('mode').onchange=()=>init(true);
+el('again').onclick=()=>{if(el('mode').value==='day')el('mode').value='easy';init(true);tiles[focus].focus()};
+el('copy').onclick=async()=>{let t='Lantern Leaps · '+el('date').textContent+' · '+b.n+' jumps · 3/3 · '+hints+' hints';try{await navigator.clipboard.writeText(t);el('say').textContent='Result copied without the solution.'}catch{el('say').textContent=t}};
+el('rules').onclick=()=>el('help').showModal();el('ok').onclick=()=>el('help').close();init(location.hash==='#play')
+</script></body></html>
