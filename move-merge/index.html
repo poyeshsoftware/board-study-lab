@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do the lines meet? · Board Study Lab</title>
+<link rel="stylesheet" href="app.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b3043;background:#f7f6f1;font:17px/1.53 system-ui}main{max-width:1070px;margin:auto;padding:28px clamp(14px,4vw,48px) 65px}
+h1{font:normal clamp(38px,6vw,65px)/1.07 Georgia;letter-spacing:-.043em;margin:19px 0 16px}
+h2{font-size:23px;margin-top:1.45em}p{max-width:71ch}a{color:#006858}
+textarea{width:100%;margin-top:5px;font:15px/1.4 monospace;color:#1b3043;border:1px solid #b2bfc6;border-radius:10px;padding:13px;resize:vertical;min-height:84px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}button{font:inherit;font-weight:600;min-height:44px;background:white;color:#1b3043;padding:6px 15px;border:1px solid #becbd4;border-radius:9px;cursor:pointer}button:disabled{opacity:.55}button.main{background:#1b5062;color:white}
+nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:11px 0}input[type=range]{width:min(315px,100%)}.chart{height:490px;background:white;border-radius:14px;border:1px solid #cfd7db;overflow:hidden}.react-flow button{min-height:unset}.react-flow__node-default{font-weight:bold;font-size:14px}.react-flow__attribution a{color:#25445a}
+header,footer{font-weight:600;color:#1b5062;font-size:14px}footer{margin-top:30px;border-top:1px solid #bfced4;padding-top:16px}
+.box{padding:10px 15px;background:#dfece7;margin-top:10px;border-radius:12px}.box p{margin:6px 0}code{font-size:14px;overflow-wrap:anywhere}#notice{color:#8e2609}summary{cursor:pointer;font-weight:bold}table{border-collapse:collapse;width:100%;text-align:left}th,td{font-size:15px;border-bottom:1px solid #d5dad9;padding:5px}details{margin-top:18px}*:focus-visible{outline:3px solid #c14c12;outline-offset:3px}
+@media(max-width:620px){.pair{grid-template-columns:1fr;gap:0}.chart{height:430px}button{padding:6px 10px}th,td{font-size:13px}}
+</style>
+<main><header>BOARD STUDY LAB &nbsp; / &nbsp; Position comparison</header>
+<h1>Where do the lines meet?</h1>
+<p>Two players tell different stories about an opening. Trace both from the same start. Can they reach the same position before choosing different plans?</p>
+<div id="app">The comparison needs JavaScript. The worked example below can be followed on a board.</div>
+<h2>A meeting after Black’s second move</h2>
+<p>Play through <b>1. d4 Nf6 2. Nf3 d5</b> on one board and <b>1. Nf3 d5 2. d4 Nf6</b> on another. Both kings are unmoved, both kingside knights are developed, and the d-pawns face one another. White is to move. The two paths meet after four half-moves. A half-move is one turn by one player.</p>
+<p>Now choose 3. c4 in A and 3. g3 in B. Even if both players reply 3... e6, the two positions stay different. If you have a game to review in <a href="https://boardgammon.com/chess/">Chess Moment</a>, copy just its moves and compare them with one candidate line. Omit names and other personal headers.</p>
+<h2>How to read the comparison</h2>
+<p>A shared A+B node means the piece locations, turn, castling rights and legal en passant target match at this step. Two nodes mean they differ. An A or B node on its own means the other line ended. Half-move counters and move numbers appear in the full FEN strings but do not determine the merge. At step 4, compare the last two fields. Equal nodes do not imply identical draw rights, repetition histories or evaluations.</p>
+<p>Use standard chess PGN with one main line per box, up to 512 half-moves and 64,000 characters. A custom start requires both <code>[SetUp "1"]</code> and a <code>[FEN "..."]</code> tag. For a variation, copy it into a separate line with its preceding moves. The tool rejects parentheses outside comments and headers. Annotations are not compared. It checks matching step numbers only, so a position reached later on a different path will be missed.</p>
+<p>Inputs stay in this tab. The diagram and comparison run locally without game servers or analytics. <a href="README.md">Source guide and classroom challenges</a> · <a href="THIRD_PARTY.txt">Component licenses</a>.</p>
+<footer>Built by Poyesh Software, developer of Chess Moment, with AI assistance. React Flow draws the position graph. chess.js checks the moves. No engine evaluation.</footer></main>
+<script src="app.js"></script></html>

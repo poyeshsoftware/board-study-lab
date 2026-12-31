@@ -1,0 +1,8 @@
+{
+  "name": "move-merge-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {"test":"node test.mjs","build":"node build.mjs"},
+  "dependencies": {"@xyflow/react":"13.1.0","react":"19.3.1","react-dom":"19.3.1","chess.js":"1.4.0"},
+  "devDependencies": {"esbuild":"0.28.2"}
+}

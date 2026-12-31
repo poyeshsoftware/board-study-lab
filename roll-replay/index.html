@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two readers, one tape · Headless Bevy</title>
+<style>
+*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:2rem 5%;font:1.08rem/1.65 system-ui;color:#172939;background:#fffcf5}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.1;letter-spacing:-.04em}h2{font-size:1.4rem}small,header{font-weight:650;color:#20554f}code,pre{font:95%/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#1b3242;border-radius:12px;padding:1rem;color:#ffe08b}a{color:#04587e}section{border:2px solid #d6decd;padding:1rem;border-radius:12px}input{width:100%;accent-color:#226456}strong{background:#ffe5a0;padding:.1rem .25rem}summary{cursor:pointer}footer{margin-top:2rem;font-size:90%}
+</style>
+<header>BOARD STUDY LAB &nbsp; / &nbsp; RUST + BEVY 0.20.1</header>
+<h1>Two readers, one tape</h1>
+<p>Imagine your game receives five dice rolls during a slow frame. What disappears if it remembers only the last one? Use the same input three ways, then reproduce it in a tiny headless Bevy app.</p>
+<section><label for="rate">Rolls per update &nbsp; <b id="batch">2</b></label><input id="rate" type="range" min="1" max="5" value="2">
+<pre id="ticks" aria-live="polite">Update 1   2-5  5-2
+Update 2   6-6  2-5
+Update 3   1-3</pre>
+<p>How many sums of seven survive if you keep only the last pair on each line?</p>
+<details><summary>Check your prediction</summary><p id="answer" aria-live="polite">2 of 3 survive. Keeping every message gives three at every speed.</p></details>
+</section>
+<h2>Two views of one event stream</h2>
+<p>A histogram reader sees <strong>three sevens</strong>. A second reader records first die against second and finds <strong>two 2-5 pairs</strong> but just one 5-2. The histogram alone cannot recover that split. Each reader advances its own cursor over the messages.</p>
+<p>The slider is a JavaScript illustration. The Rust project below is the implementation. It needs no graphics setup. In its directory try these commands with a recent stable Rust toolchain.</p>
+<pre>cargo test --locked
+cargo run --locked --quiet -- 2 2-5 5-2 6-6 2-5 1-3</pre>
+<p>Change the first 2 after the separator to 5. The first output line changes. The counts should stay identical. For a useful failure, make one reader take just one message per update and rerun the tests. The <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/roll-replay">source and teaching guide</a> cover the schedule, expected matrix, failure mode and a third reader to try.</p>
+<h2>When order matters</h2>
+<p>In a game of <a href="https://boardgammon.com/">backgammon on Boardgammon</a>, a roll of 2 and 5 gives two separate moves. The two dice can often be played in either order. The recorded order here is just an input label. Compare the <a href="../which-route/">six landing exercises</a> to see why a legal intermediate point matters. The replay uses only invented pairs and makes no claims about real rolls.</p>
+<footer>By Poyesh Software, developer of Boardgammon, with AI assistance. MIT licensed lesson.</footer>
+<script>
+const tape=['2-5','5-2','6-6','2-5','1-3'];
+const rate=document.querySelector('#rate');
+function render(){
+ const n=+rate.value,a=[];let hits=0;
+ for(let i=0;i<tape.length;i+=n){
+ const part=tape.slice(i,i+n);
+ a.push('Update '+(a.length+1)+'   '+part.join('  '));
+ if(['2-5','5-2'].includes(part.at(-1)))hits++;
+ }
+ document.querySelector('#batch').textContent=n;
+ document.querySelector('#ticks').textContent=a.join('\n');
+ document.querySelector('#answer').textContent=hits+' of 3 survive. Keeping every message gives three at every speed.';
+}
+rate.addEventListener('input',render);render();
+</script></html>
