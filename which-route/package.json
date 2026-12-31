@@ -1,0 +1,12 @@
+{
+  "name": "which-route-exercise",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node test.cjs",
+    "start": "node test.cjs && vite --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "vite": "7.3.1"
+  }
+}

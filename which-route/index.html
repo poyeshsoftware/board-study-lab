@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which route is open? · Board Study Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#102f3c;font:17px/1.53 system-ui}main{max-width:970px;margin:auto;padding:26px min(4vw,36px) 55px}
+header{display:flex;align-items:center;justify-content:space-between;color:#225957;font-weight:700;font-size:14px}
+h1{font:normal clamp(40px,6vw,67px)/1.07 Georgia;letter-spacing:-.04em;margin:19px 0 10px}p{max-width:68ch}h2{font-size:23px;margin:26px 0 5px}a{color:#00605a;text-underline-offset:3px}
+#scene{border-radius:19px;overflow:hidden;background:#103545}canvas{width:100%;height:auto;display:block}
+#question{font-weight:680;min-height:42px}
+nav,.choices,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button{color:#19394a;font:inherit;min-height:46px;background:#fffefa;border:1px solid #aec4c2;border-radius:12px;padding:8px 16px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#194559;color:white}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bc4800;outline-offset:3px}
+.choices button{flex-grow:1;font-weight:680}#result{border-left:4px solid #16806b;background:#e2eee7;padding:15px;min-height:58px}
+details{margin-top:20px;padding:16px;background:white;border-radius:12px}summary{cursor:pointer;font-weight:650}
+footer{margin-top:32px;border-top:1px solid #9faeae;padding-top:18px;font-size:14px}
+@media(max-width:560px){nav button{padding:5px 10px}.choices{display:grid;grid-template-columns:1fr 1fr}.choices button{font-size:16px;padding:5px}#scene{border-radius:9px}}
+</style>
+<main><header><span>BOARD STUDY LAB &nbsp; / &nbsp; Backgammon</span><span id="score">0 of 6 solved</span></header>
+<h1>Which route is open?</h1>
+<p>One checker starts on 13. Use both dice on that checker, counting down. Two dark checkers close a point. You can jump over it, but you cannot land there, even briefly.</p>
+<div id="scene" aria-hidden="true"></div>
+<nav id="picks" aria-label="Select a problem"></nav>
+<p id="question"></p><div class="choices" id="choices"></div>
+<div role="status" id="result">Check the landing after the first die, then check the destination.</div>
+<div class="actions"><button id="next">Next problem →</button><button id="reset">Start again</button></div>
+<details><summary>Work through the first position</summary><p>13 minus 4 is 9. Two opponents hold point 9, so that route stops at once. Try 2 first. Point 11 is open. The next 4 jumps over the obstruction to point 7. Both orders add to 6, but only one route works.</p><p>Try changing a single fact on paper. Move the two opponents from 9 to 7. Now both intermediate points are open and neither route can finish. That does not mean you must pass.</p></details>
+<h2>What this test leaves out</h2><p>This is a question about a particular checker. A complete turn can use two different pieces. In a game you must use both numbers when a legal sequence allows it. If only one number can be played and either is possible, the larger is compulsory. Enter any checker on the bar first. These six diagrams omit hits, doubles, the bar and bearing off.</p>
+<p>For a two-player exercise, start a local game in <a href="https://boardgammon.com/">Boardgammon</a>. At the first blocked route, ask a partner to name both intermediate points before you move.</p>
+<h2>Run a test of your own</h2><p>In <a href="route.js">the route function</a>, comment out the check for the intermediate point. Run <code>node test.cjs</code>. The <a href="test.cjs">test</a> compares each answer with a step-by-step counter. Restore the check and try changing the order of the two dice instead.</p>
+<footer>Made with PixiJS by Poyesh Software, the developer of Boardgammon. AI-assisted lesson and code. <a href="README.md">Setup and teaching notes</a>. No game account or personal data needed.</footer></main>
+<script src="route.js"></script>
+<script>
+const by=id=>document.getElementById(id);
+const tasks=[[4,2,[9]],[3,5,[8]],[1,6,[6]],[5,4,[11]],[3,2,[10,11]],[2,6,[8,11]]];
+const done=new Set();
+let index=0,app,selected=-1;
+function render(){
+ const [a,b,closed]=tasks[index],routes=paths(a,b,closed),end=routes[0].end;
+ by('question').textContent='Problem '+(index+1)+'. Dice '+a+' and '+b+'. Closed points: '+closed.join(', ')+'. Which orders reach '+end+' from 13?';
+ by('choices').replaceChildren();by('picks').replaceChildren();
+ tasks.forEach((v,i)=>{const btn=document.createElement('button');btn.textContent=(i+1)+(done.has(i)?' ✓':'');btn.setAttribute('aria-pressed',String(i===index));btn.onclick=()=>load(i,true);by('picks').append(btn)});
+ [a+' then '+b,b+' then '+a,'Both orders','Neither'].forEach((label,i)=>{
+   const btn=document.createElement('button');btn.textContent=label;
+   btn.onclick=()=>{
+    const ok=routes.map(r=>r.stop===null);
+    const correct=ok[0]?(ok[1]?2:0):(ok[1]?1:3);
+    const win=correct===i;
+    if(win)done.add(index);
+    selected=i;
+    by('result').textContent=(win?'Correct. ':'Try again. ')+routes.map(r=>r.first+' first '+(r.stop?'stops at '+r.stop:'works via '+r.mid+' to '+r.end)+'.').join(' ');
+    by('score').textContent=done.size+' of 6 solved';
+    by('picks').children[index].textContent=(index+1)+(done.has(index)?' ✓':'');
+    draw();
+   };
+   by('choices').append(btn);
+ });
+ by('score').textContent=done.size+' of 6 solved';
+ draw();
+}
+function load(i,focus){
+ index=i;selected=-1;by('result').textContent='Check the landing after the first die, then check the destination.';render();
+ if(focus)by('picks').children[index].focus();
+}
+by('reset').onclick=()=>{done.clear();load(0,true)};
+by('next').onclick=()=>load((index+1)%tasks.length,true);
+function draw(){
+ if(!app)return;
+ const [a,b,closed]=tasks[index],routes=paths(a,b,closed);
+ const scene=app.stage;
+ scene.removeChildren().forEach(x=>x.destroy());
+ const layer=()=>scene.addChild(new PIXI.Graphics());
+ const board=layer(),cream=0xfff3d9,ink=0x143644,mint=0x8eedca,gold=0xffbf75;
+ const label=(x,y,text,size,fill=cream)=>{const t=new PIXI.Text({text:String(text),style:{fontFamily:'Arial',fontWeight:'bold',fontSize:size,fill}});t.anchor.set(.5);t.position.set(x,y);scene.addChild(t)};
+ const X=point=>54+72*(13-point);
+ label(124,42,'ROLL   '+a+'  +  '+b,29,gold);label(774,42,'FROM  13   TO  '+routes[0].end,26,mint);
+ for(let i=13;i>0;i--){
+  const x=X(i),isEnd=i===routes[0].end;
+  board.roundRect(x-33,90,66,201,9).fill(i%2?0x2b5261:0x214656);
+  board.poly([x-29,284,x,112,x+29,284]).fill(i%2?0x466772:0x355969);
+  if(isEnd)board.roundRect(x-32,91,64,200,9).stroke({color:mint,width:4});
+  if(i===13||closed.includes(i))for(let k=0;k<(i===13?1:2);k++){
+    board.circle(x,256-57*k,26).fill(i===13?cream:0x071f2b).stroke({width:3,color:i===13?gold:0xe9a979});
+    board.circle(x,256-57*k,17).stroke({width:2,color:i===13?0xd4bea0:0x5d747b});
+  }
+  label(x,320,i,27,isEnd?mint:cream);
+ }
+ routes.forEach((r,j)=>{
+  const y=390+j*76,col=j?gold:mint;
+  const line=layer(),stop=selected>=0&&r.stop;
+  const dest=stop||r.end;
+  line.moveTo(X(13),y).lineTo(X(dest),y).stroke({width:5,color:col});
+  [13,r.mid,dest].forEach(p=>line.circle(X(p),y,10).fill(ink).stroke({color:col,width:4}));
+  if(stop){const x=X(stop);line.moveTo(x-12,y-12).lineTo(x+12,y+12).moveTo(x+12,y-12).lineTo(x-12,y+12).stroke({width:7,color:cream})}
+  label((X(13)+X(r.mid))/2,y-22,r.first,23,col);
+  if(dest!==r.mid)label((X(r.mid)+X(dest))/2,y-22,r.second,23,col);
+  label(844,y,selected<0?r.first+' first':stop?'Blocked at '+stop:'Open via '+r.mid,25,col);
+ });
+ app.render();
+}
+render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@8.24.0/dist/pixi.min.js" crossorigin="anonymous" integrity="sha384-kYreIZs6gbvTBTCGkBqFQ/wfnSTTqjVI0Cl7zPXtPgrCSl4fSoNpmbymqkkZGfuH"></script>
+<script>
+(async()=>{
+ try{
+  const p=new PIXI.Application();
+  await p.init({width:972,height:508,background:0x103545,antialias:true,autoStart:false,resolution:1});
+  by('scene').append(p.canvas);app=p;draw();
+ }catch(e){by('scene').replaceChildren();app=null;}
+})();
+</script></html>
