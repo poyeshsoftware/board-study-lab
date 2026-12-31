@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Same odds, different rolls? • A backgammon lab</title><style>:root{--ink:#172e32;--muted:#4b6061;--bg:#f4f3ec;--sheet:#fffffb;--teal:#086054;--mint:#dbf2e7;--rust:#994121;--peach:#ffead8;--line:#cbd5cf;--gold:#e7bc58;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1110px;padding:0 30px 60px;margin:auto}a{color:var(--teal);text-underline-offset:.19em;text-decoration-thickness:1px}a:hover{color:var(--rust)}header{display:flex;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid var(--ink);gap:12px;flex-wrap:wrap;font-size:.85rem}header strong{display:flex;align-items:center;gap:12px}header strong:before{content:"";display:inline-block;width:25px;height:25px;border:1px solid var(--ink);background:conic-gradient(var(--ink) 25%,var(--gold) 0 50%,transparent 0 75%,var(--ink) 0)}header span,.muted{color:var(--muted)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(2.35rem,5.9vw,4.7rem);margin:.2em 0;max-width:20ch}h2{font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:1.13}h3{font-size:1.53rem;line-height:1.16}p+p{margin-top:.7em}
+.eyebrow,label,legend{font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;font-weight:720;color:var(--teal)}.hero{padding:42px 0 29px}.intro{font-family:var(--serif);font-size:clamp(1.18rem,2.5vw,1.44rem);max-width:62ch;line-height:1.38;color:#344f4c;letter-spacing:-.012em}
+.box{padding:23px;background:var(--sheet);border:1px solid var(--line);border-radius:12px}.dark{background:var(--ink);color:var(--sheet)}.dark .eyebrow{color:#bbf6d5}.dark a{color:#fae3aa}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.flow>*+*{margin-top:16px}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.controls>div,.controls>label{flex:1;min-width:145px}.controls label>select,.controls input{display:block;width:100%;margin-top:6px;max-width:100%}
+button,select,input{font:inherit;background:var(--sheet);color:var(--ink);border:1px solid #93a6a0;padding:10px 14px;border-radius:7px;min-height:44px;font-size:1rem;font-weight:500;letter-spacing:0;text-transform:none}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--mint);border-color:var(--teal)}button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal)}*:focus-visible{outline:3px solid #1675c8;outline-offset:3px}button.primary,.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#053d34}.sub{color:var(--muted);font-size:.91rem;line-height:1.45}.note{border-left:3px solid var(--teal);padding:.1em 0 .1em 16px}
+summary{cursor:pointer;line-height:1.4;font-weight:630}summary::marker{color:var(--teal)}details[open]>summary{margin-bottom:15px}footer{margin-top:30px;padding:20px 0 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tag{display:inline-block;color:var(--teal);background:var(--mint);border-radius:5px;font-weight:600;font-size:.76rem;line-height:1.4;padding:4px 8px}.rust{color:var(--rust);background:var(--peach)}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}
+@media(max-width:700px){main{padding:0 16px 36px}.box{padding:16px}.pair{grid-template-columns:1fr}.hero{padding:30px 0 23px}.controls>label{min-width:125px}header{font-size:.8rem}body{font-size:15px}select,input{min-width:0}h1{max-width:22ch}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:black;font-size:10pt}main{max-width:none;padding:0}header,.hero{padding:12px 0}h1{font-size:26pt}h2{font-size:18pt}.intro{font-size:13pt}.box{break-inside:avoid;padding:10px;border-color:#aaa}.dark,.dark a,.dark .eyebrow{background:white;color:black}.controls,.noprint{display:none!important}.box,button{box-shadow:none}.flow>*+*{margin-top:8px}a{color:inherit}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+main{max-width:980px}.hero h1{max-width:25ch}.panel{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pos{border-top:5px solid var(--teal);min-width:0}.pos.b{border-color:var(--rust)}.pos select{width:100%;margin-top:5px}.b label{color:var(--rust)}.points{display:flex;justify-content:space-between;margin:9px 0 0}.spot{flex:1;display:grid;justify-items:center;align-content:end;height:77px;position:relative;font-size:.81rem;font-variant-numeric:tabular-nums}.spot:before{content:"";position:absolute;inset:0 6% 20px;background:#dce7df;clip-path:polygon(0 100%,50% 0,100% 100%)}.spot:nth-child(even):before{background:#eee3c7}.stone{width:22px;height:22px;z-index:1;border:2px solid white;box-shadow:0 0 0 1px var(--ink);background:var(--teal);border-radius:50%;margin-bottom:3px}.b .stone{background:var(--rust)}
+#answer{margin-top:16px}.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}#grid{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));gap:5px;max-width:420px;align-items:center;text-align:center;margin:10px auto;font-size:.95rem;font-weight:600}#grid button{font-weight:650;font-size:.93rem;min-height:42px;padding:0;line-height:1;height:clamp(42px,5.1vw,56px);border:1px solid #c8d4cd;color:#526664;background:#f5f5ee}#grid [data-group="AB"]{background:#233e41;color:white;border-color:#233e41}#grid [data-group="A"]{background:var(--mint);color:var(--teal);border-color:#94baa7}#grid [data-group="B"]{background:var(--peach);color:var(--rust);border-color:#eda982}#grid button[aria-pressed=true]{box-shadow:0 0 0 2px white inset,0 0 0 5px #dc9a18 inset}#grid button:hover{border-color:#222}#legend{display:flex;gap:7px;flex-wrap:wrap;font-size:.8rem}#legend span{padding:4px 8px;border-radius:4px;background:var(--bg)}#proof{padding:18px;border-radius:10px;background:var(--bg)}#proof p{font-size:.94rem}#proof h3{margin-bottom:12px}.summary{font-size:clamp(1.23rem,3vw,1.65rem);font-family:var(--serif);line-height:1.28}.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.choices button{flex:1;min-width:87px}.dark .sub{color:#d8e6e2}
+@media(max-width:720px){.lab{grid-template-columns:1fr;gap:9px}.pos{padding:11px}.pos select{padding:6px 4px;font-size:.9rem}.stone{width:18px;height:18px}.panel{gap:9px}#grid{gap:4px;grid-template-columns:14px repeat(6,minmax(0,1fr))}#grid button{font-size:.85rem}.spot{height:64px}.choices button{font-size:.9rem;padding:8px 4px}.choices{gap:5px}}
+</style></head>
+<body><main>
+<header><strong>Boardgammon &nbsp; / &nbsp; Probability lab</strong><span>Two checkers &nbsp;·&nbsp; One turn</span></header>
+<section class="hero"><p class="eyebrow">01 &nbsp; / &nbsp; Make a prediction</p><h1>Same odds, different rolls?</h1>
+<p class="intro">You have two checkers left and no opponent in the way. Which position gives you more chances to take both off on your next roll?</p></section>
+<div class="flow">
+<div class="panel">
+<section class="box pos"><label for="a">Position A</label><select id="a"></select><div class="points" id="pa" aria-hidden="true"></div></section>
+<section class="box pos b"><label for="b">Position B</label><select id="b"></select><div class="points" id="pb" aria-hidden="true"></div></section>
+</div>
+<p class="sub" id="compare"></p>
+<div class="box noprint"><strong>Which would you take?</strong><div class="choices"><button data-pick="A">A wins more</button><button data-pick="E">Same odds</button><button data-pick="B">B wins more</button></div></div>
+<noscript>To explore all 36 rolls, enable JavaScript. Checkers on points 1 and 5 finish on 23 rolls, exactly as many as checkers on 2 and 4. Try rolling 5 and 1, then 4 and 2, to see why the winning rolls differ.</noscript>
+<section id="answer" class="flow" hidden>
+<div class="box dark" role="status"><p class="eyebrow" id="result"></p><p class="summary" id="summary"></p><p id="lesson"></p></div>
+<div class="box"><p class="eyebrow">02 &nbsp; / &nbsp; Test the difference</p><h2 style="margin:8px 0">Which rolls work?</h2>
+<p class="sub">Pick a square. Read the first die down the left and the second across the top. Each ordered pair is equally likely.</p>
+<div class="lab"><div><div id="grid" role="group" aria-label="Winning positions for each pair of dice"></div><div id="legend"></div></div><div id="proof" aria-live="polite"></div></div>
+<p class="note sub" style="margin:20px 0 2px">Try it with a partner. Can you find a roll that works only for A? What about only for B? If one kind is missing, explain why. Can you tell whether the two counts balance without counting the dark squares?</p>
+</div></section>
+<div class="flex noprint"><button id="next" class="primary">Try another pair</button><button id="reset">Original positions</button></div>
+<details class="box"><summary>How to count the rolls by hand</summary><p>Each checker’s point number is its distance to the exit. A 5 takes a checker off point 5. A larger die can take it off only if no checker remains farther from the exit. Both dice must be used if possible. In this exercise the game ends as soon as both checkers are off.</p><p>For two different dice, both checkers must come off in one move each. Use the higher die on the farther checker. If either die falls short of its corresponding distance, no order can finish both. With doubles you have four moves of the same size. Count how many each checker needs, rounding each distance up to the next whole move, then add.</p><p>There are 36 ordered outcomes on two fair, independent dice. A roll of 1 and 5 appears twice. A double appears once. This counts only the chance to finish this turn. It says nothing about your opponent’s roll or later turns.</p></details>
+</div>
+<footer>Developed for <a href="https://boardgammon.com/">Boardgammon</a>. See the <a href="https://www.bkgm.com/rules.html">bearing-off rules</a> or explore a different question with the <a href="https://boardgammon.com/backgammon/dice-calculator/">hit probability calculator</a>. All calculations run on this device.</footer>
+</main><script>
+"use strict";
+const $=s=>document.getElementById(s), positions=[];
+for(let i=1;i<=6;i++)for(let j=i;j<=6;j++)positions.push([i,j]);
+function setup(k){positions.forEach(([a,b])=>$(k).add(new Option(a===b?'Two on '+a:'Points '+a+' & '+b,a+','+b)));$(k).onchange=refresh}
+const pos=k=>$(k).value.split(',').map(Number), sum=p=>p[0]+p[1];
+function wins([a,b],x,y){return x===y ? Math.ceil(a/x)+Math.ceil(b/x)<=4 : Math.min(x,y)>=a && Math.max(x,y)>=b}
+function refresh(){
+ $('answer').hidden=true;document.querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed','false'));
+ for(let k of ['a','b']){let p=pos(k);$('p'+k).innerHTML=[6,5,4,3,2,1].map(n=>'<div class="spot">'+p.filter(z=>z===n).map(()=>'<span class="stone"></span>').join('')+n+'</div>').join('')}
+ let a=sum(pos('a')),b=sum(pos('b'));$('compare').textContent=(a===b?'Both layouts have '+a+' pips.':'A has '+a+' pips and B has '+b+'.')+' One pip is one step toward the exit, just beyond point 1. Change either layout to test a different pair.'
+}
+function explain(p,x,y){
+ let [a,b]=p,hi=Math.max(x,y),lo=Math.min(x,y);
+ if(!wins(p,x,y)){
+ if(x===y)return 'Too few moves. The checkers need '+Math.ceil(a/x)+' + '+Math.ceil(b/x)+' moves. A double gives four.';
+ if(hi<b)return 'The larger die is '+hi+'. The checker on '+b+' needs both dice to have any chance, leaving none for the other checker.';
+ return 'The smaller die is '+lo+'. It cannot take either checker off, so the two dice cannot finish both.'}
+ if(x!==y)return 'Use '+hi+' to take one off '+b+', then '+lo+' to take the other off '+a+'.';
+ let q=[a,b],steps=[];while(q.length){let n=q.pop();steps.push(n+' → '+(n>x?n-x:'off'));if(n>x)q.push(n-x);q.sort((l,r)=>l-r)}
+ return 'Four moves available. '+steps.join(', ')+'.'
+}
+function reveal(pick){
+ let a=pos('a'),b=pos('b'),counts={A:0,B:0,AB:0,N:0},grid=$('grid'),first=null;
+ grid.innerHTML='<span aria-hidden="true"></span>'+[1,2,3,4,5,6].map(i=>'<span aria-hidden="true">'+i+'</span>').join('');
+ const names={A:'A only',B:'B only',AB:'Both',N:'Neither'};
+ const choose=btn=>{grid.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===btn)));let [i,j]=btn.value.split(',').map(Number);
+ $('proof').innerHTML='<h3>You rolled '+i+' and '+j+'</h3>'+[a,b].map((p,h)=>'<p><b>'+('AB'[h])+' · '+(wins(p,i,j)?'Finishes':'Falls short')+'</b><br>'+explain(p,i,j)+'</p>').join('')};
+ for(let i=1;i<=6;i++){let axis=document.createElement('span');axis.textContent=i;axis.setAttribute('aria-hidden','true');grid.append(axis);
+ for(let j=1;j<=6;j++){let g=((wins(a,i,j)?'A':'')+(wins(b,i,j)?'B':''))||'N';counts[g]++;
+ let btn=document.createElement('button');btn.dataset.group=g;btn.value=i+','+j;btn.textContent=({A:'A',B:'B',AB:'A+B',N:'–'})[g];btn.setAttribute('aria-label',i+' and '+j+' · '+names[g]);btn.onclick=()=>choose(btn);grid.append(btn);if(!first&&(g==='A'||g==='B'))first=btn}}
+ let na=counts.A+counts.AB,nb=counts.B+counts.AB,ans=na>nb?'A':nb>na?'B':'E';
+ $('result').textContent=ans===pick?'You called it':'Here is the count';
+ $('summary').textContent=na===nb?'A and B both finish on '+na+' of 36 rolls.':'A finishes on '+na+' of 36 rolls. B finishes on '+nb+' of 36.';
+ $('lesson').textContent=counts.A+counts.B===0?'All 36 rolls give the same verdict for these two layouts.':'They share '+counts.AB+' winning outcomes. Of the rest, '+counts.A+' work only for A and '+counts.B+' only for B.';
+ $('legend').innerHTML=['AB','A','B','N'].map(t=>'<span>'+names[t]+' · '+counts[t]+'</span>').join('');
+ $('answer').hidden=false;choose(first||grid.querySelector('button'));document.querySelectorAll('[data-pick]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pick===pick)))
+}
+let steps=['15/24','13/22','16/34','36/45','26/35','35/44','15/33','46/55'],idx=0;
+function preset(n){idx=n;let [a,b]=steps[n].split('/');$('a').value=a.split('').join(',');$('b').value=b.split('').join(',');refresh()}
+setup('a');setup('b');preset(0);document.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>reveal(x.dataset.pick));$('next').onclick=()=>preset((idx+1)%steps.length);$('reset').onclick=()=>preset(0);
+</script></body></html>
