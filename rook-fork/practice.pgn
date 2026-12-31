@@ -1,0 +1,288 @@
+[Event "Rook study 01A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "01A"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "8/8/8/8/8/3R4/8/k1K5 w - - 0 1"]
+[SetUp "1"]
+
+1. Rd2 { The king on c1 controls b1 and b2. The rook on d2 cuts across the second rank to a2. Nothing attacks a1. Closing the last escape without giving check turns a win into a draw. } 1/2-1/2
+
+[Event "Rook study 01B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "01B"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "8/8/8/8/8/3R4/2K5/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Rd2 { Trace d2 to a2. The white king on c2 gets in the way. It rules out b1 and b2 but cannot reach a2. Black gets exactly one step. White could have ended the game by checking on a3. } 1... Ka2 *
+
+[Event "Rook study 02A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "02A"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "8/8/8/2R5/8/8/8/5K1k w - - 0 1"]
+[SetUp "1"]
+
+1. Rh5# { The rook covers h1 and h2 on the same file. The white king watches g1 and g2. Count the two pieces separately before combining their work. } 1-0
+
+[Event "Rook study 02B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "02B"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "8/8/8/2R5/8/8/8/4K2k w - - 0 1"]
+[SetUp "1"]
+
+1. Rh5+ { The rook still checks along the h-file. The white king on e1 is now two files from g1 and g2. Either escape works. A check along the edge need not be mate. } 1... Kg2 ( 1... Kg1 ) *
+
+[Event "Rook study 03A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "03A"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "k7/2K5/8/1R6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb7 { The rook seals a7 and b8. Black would like to take the rook, but the white king on c7 protects b7. There is no attack on a8 itself. } 1/2-1/2
+
+[Event "Rook study 03B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "03B"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "k7/3K4/8/1R6/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb7 { The same rook takes away two exits. Try moving the black king onto the rook's square. The white king on d7 is too far away to defend b7. Capturing the rook leaves only the kings. } 1... Kxb7 1/2-1/2
+
+[Event "Rook study 04A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "04A"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "5K1k/8/6R1/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rh6# { On h6 the rook is out of the black king's reach. It checks along the h-file while the king on f8 blocks access to both g7 and g8. } 1-0
+
+[Event "Rook study 04B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "04B"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "5K1k/6R1/8/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rh7+ { A close check fails. The king on f8 protects g7 and g8, but h7 is two files away. The rook itself is the escape square. Two bare kings cannot give mate. } 1... Kxh7 1/2-1/2
+
+[Event "Rook study 05A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "05A"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "8/8/8/1R6/K7/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Ka3 { The new king position closes a2 and b2. The rook on b5 has an open path to b1. Check a1 separately. No piece attacks it. } 1/2-1/2
+
+[Event "Rook study 05B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "05B"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "8/8/1R6/8/K7/8/8/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Kb3 { A king can obstruct its own rook. From b3 it covers a2 and b2 but screens the rook on b6. The square beyond the obstruction, b1, stays safe. } 1... Kb1 *
+
+[Event "Rook study 06A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "06A"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/8/8/8/5K1k w - - 0 1"]
+[SetUp "1"]
+
+1. Rh8# { The distant rook covers the full h-file, including h2. The defending king cannot turn the corner onto g1 or g2 because of the king on f1. } 1-0
+
+[Event "Rook study 06B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "06B"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "2R5/8/8/8/8/8/5K2/7k w - - 0 1"]
+[SetUp "1"]
+
+1. Rh8# { Moving the white king up to f2 keeps both g1 and g2 under control. The mate survives. The alternative Rc2 would now leave h2 open because f2 is occupied. } 1-0
+
+[Event "Rook study 07A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "07A"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "k7/4R3/1K6/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Re8# { The rook checks along rank eight. The king on b6 guards a7 and b7, so the black king cannot step down. The checking rook also covers b8. } 1-0
+
+[Event "Rook study 07B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "07B"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "k7/3R4/1K6/8/8/8/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb7 { The rook on b7 attacks a7 and b8 and the king on b6 protects it. A diagonal neighbour of a rook can be quite safe. Nothing checks a8. } 1/2-1/2
+
+[Event "Rook study 08A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "08A"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "7k/8/7K/8/8/4R3/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Re8# { The back rank belongs to the rook. The king on h6 controls g7 and h7. A corner gives Black just three adjacent squares to inspect. } 1-0
+
+[Event "Rook study 08B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "08B"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "6k1/8/7K/8/8/4R3/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Re8+ { From g8 Black also has f7 to consider. The check along rank eight blocks f8 and h8, and White covers the two squares to the right of f7. That leaves a diagonal exit. } 1... Kf7 *
+
+[Event "Rook study 09A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "09A"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "k7/8/1K6/8/8/6R1/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb3 { The king on b6 obstructs the rook's route from b3 to b8. It covers the seventh rank nearby but cannot itself reach b8. Check the square behind the king. } 1... Kb8 *
+
+[Event "Rook study 09B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "09B"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "k7/8/K7/8/8/6R1/8/8 w - - 0 1"]
+[SetUp "1"]
+
+1. Rb3 { The king on a6 clears the b-file and covers a7. The rook controls b7 and b8. The square a8 is safe, so this closes the trap too early. } 1/2-1/2
+
+[Event "Rook study 10A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "10A"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "8/8/8/8/8/5K2/R7/7k w - - 0 1"]
+[SetUp "1"]
+
+1. Rg2 { The white king on f3 is just close enough to protect g2. That rook controls g1 and h2 without checking h1. Counting exits alone misses why this is a draw. } 1/2-1/2
+
+[Event "Rook study 10B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "10B"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "8/8/8/8/8/4K3/R7/7k w - - 0 1"]
+[SetUp "1"]
+
+1. Rg2 { The rook cuts off g1 and h2, but the defending king is allowed to capture it. The white king on e3 does not protect g2. After Kxg2 only the kings remain. } 1... Kxg2 1/2-1/2
+
+[Event "Rook study 11A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "11A"]
+[White "White"]
+[Black "Black"]
+[Result "1/2-1/2"]
+[FEN "8/8/8/8/8/8/R4K2/7k w - - 0 1"]
+[SetUp "1"]
+
+1. Kf1 { By stepping off the second rank the king lets the rook reach h2. From f1 it still covers g1 and g2. Black has no move and is safe on h1. } 1/2-1/2
+
+[Event "Rook study 11B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "11B"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "8/8/8/8/8/8/1R3K2/7k w - - 0 1"]
+[SetUp "1"]
+
+1. Ke1 { The rook on b2 now sees all the way to h2. The white king on e1 no longer controls g1. The king's own destination matters as much as the line it opened. } 1... Kg1 *
+
+[Event "Rook study 12A"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "12A"]
+[White "White"]
+[Black "Black"]
+[Result "1-0"]
+[FEN "8/8/8/8/8/4R3/2K5/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Ra3# { Checking down the a-file takes a2 away as well. The white king on c2 controls b1 and b2. This is a useful time to check what the rook attacks beyond the king's neighbours. } 1-0
+
+[Event "Rook study 12B"]
+[Site "Composed"]
+[Date "????.??.??"]
+[Round "12B"]
+[White "White"]
+[Black "Black"]
+[Result "*"]
+[FEN "8/8/8/8/8/5R2/2K5/k7 w - - 0 1"]
+[SetUp "1"]
+
+1. Rf1+ { The rook gives check across the first rank, but a2 is outside both pieces' reach. Compare a check along the a-file, which would take away a2 as well. } 1... Ka2 *
+
