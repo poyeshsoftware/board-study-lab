@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair Finder · Board Study Lab</title>
+<style>body{margin:0 auto;width:min(90%,68ch);padding:4vh 0 8vh;color:#10273a;background:#fffdf6;font:clamp(17px,2.1vw,20px)/1.58 system-ui}h1{font-size:clamp(2.4em,6vw,4em);margin:.48em 0;letter-spacing:-.05em;line-height:1.04}h2{font-size:1.4em;border-top:2px solid #d5dad3;padding-top:1em;line-height:1.2;margin:1.8em 0 .4em}a{color:#006456;text-underline-offset:.18em}nav{display:flex;gap:.45rem;flex-wrap:wrap}nav a{font:600 .85rem/1.5 monospace;padding:.55rem .7rem;border:1px solid #90ab9d;border-radius:.3em;background:#edfaee}li{margin:.5em 0}code{font-size:.91em}pre{padding:1em;overflow:auto;background:#edf2f2}strong{color:#34467c}a:focus-visible{outline:3px solid #b73703}p{overflow-wrap:anywhere}</style>
+<header><p><strong>Board Study Lab</strong> &nbsp; / &nbsp; Source files</p><nav aria-label="Source files"><a href="main.ts">main.ts</a><a href="check.cjs">check.cjs</a><a href="LICENSE">LICENSE</a></nav></header><main><h1>Pair Finder</h1>
+<p>Use in a MakeCode Arcade JavaScript project. Replace main.ts with the included file. No extensions or account data are required. The optional local check uses Node.js 24 and runs with <code>node check.cjs</code>. It checks the lesson logic with display stubs. Test the live simulator as well.</p>
+<h2>Play with a partner</h2>
+<p>Use the arrows to move the yellow border. The number above it is the first die. The number to the left is the second. A chooses a square and B clears this round, including its miss count. The border wraps at the edges. Good guesses leave a plus sign. A repeated plus costs nothing. Wrong guesses add one miss, up to 999, with no timer. Once the target count is complete, read the fraction aloud. A starts the next question. The fifth leads back to the first.</p>
+<p>Try (1, 6) and (6, 1). The sum is identical, but the grid keeps both because the dice have changed places. With two fair, independent dice the 36 squares are equally likely. The game enumerates possibilities. It does not roll dice.</p>
+<h2>Five answers</h2>
+<ol>
+<li>A sum of seven forms a diagonal of six squares. Each first die has one partner.</li>
+<li>Doubles occupy the opposite diagonal, six squares in total.</li>
+<li>At least one six covers a row and a column. Count the crossing only once to get 11.</li>
+<li>Totals above nine have 3 + 2 + 1 = 6 possibilities.</li>
+<li>A gap of two gives four pairs above and four below the doubles diagonal. Count both orders to get 8.</li>
+</ol>
+<p>After the game, ask for a new rule. Change the final condition in qualifies to a gap of three. Change its label too. Predict the new answer of six before playing. The checker includes independent expectations for the original rules and should now fail until you update that specification as well.</p>
+<p>A related question during <a href="https://boardgammon.com/">backgammon on Boardgammon</a> is how often a six is available. The third round counts rolls showing six. A legal route to a specific point can involve several moves and depends on the board.</p>
+<p>Original project by Poyesh Software, developer of Boardgammon, with AI assistance. MIT licence. No stored game histories, ads or telemetry in the project code.</p></main></html>
