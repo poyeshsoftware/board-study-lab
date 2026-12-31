@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rook window · Which square is last?</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:2rem min(4vw,48px) 5rem;background:#111b32;color:#fdeedb;font:17px/1.53 system-ui}
+h1,h2,h3{font-weight:690;line-height:1.04;letter-spacing:-.04em}h1{font-size:clamp(2rem,4.6vw,3.8rem);margin:.42em 0}h2{font-size:1.7rem;margin:1.5em 0 .4em}
+header{display:flex;justify-content:space-between;font-size:.81rem;font-weight:720;color:#a6e2d4;letter-spacing:.07em}
+p,li{max-width:72ch}a{color:#a6e2d4;text-underline-offset:.2em}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.3rem;align-items:start}
+figure{margin:0;border-radius:20px;background:#1a2844;overflow:hidden;padding:.65rem}
+figcaption{padding:.35rem .7rem}canvas{display:block;width:100%;aspect-ratio:1.1}
+aside{padding:1.3rem;background:#fff9ed;color:#152743;border-radius:18px}aside h2{margin:0}
+label{display:block;font-weight:610;font-size:.94rem;margin:.5rem 0}input{accent-color:#246659}button,select{border:1px solid #53667c;background:#fff;color:#152743;padding:.68rem .76rem;font:600 1rem system-ui;cursor:pointer;border-radius:10px;margin:.4rem .24rem .12rem 0;min-width:2.9rem}
+button:disabled,select:disabled{opacity:.68;cursor:default}button:enabled:hover{background:#d7ece3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f27b47;outline-offset:3px}
+#next,#action button.good{color:white;background:#16594b}
+#action button.bad{background:#ffe0cc;border-color:#982b12}
+#answer{min-height:4.7rem;border-top:1px solid #b1aa9d;margin:1rem 0 .45rem;padding-top:.7rem;font-size:1rem}
+#flat{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:2px solid #111b32;border-radius:8px;overflow:hidden}
+#flat span{position:relative;display:grid;place-items:center;background:#ffedc5;color:#18213a;font-weight:840;font-size:clamp(.97rem,3vw,1.8rem)}
+#flat span.dark{color:white;background:#355169}
+#flat span.mark{background:#acf1cc;color:#1c233b;box-shadow:inset 0 0 0 3px #187c65}
+#flat small{position:absolute;font-size:.66rem;left:2px;top:0;font-weight:500}
+#round{color:#225b53;font-weight:740}details{margin-top:1rem}summary{cursor:pointer}footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #55718b}
+[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}body{padding-top:1rem}aside{padding:1rem}#answer{min-height:2rem}}
+</style>
+<header><span>TABLETOP LAB / CHESS</span><span id="score">0 of 8 tried</span></header>
+<main><h1>Which square is last?</h1>
+<p>Find the farthest square a white rook can reach in one move in the named direction. It stops before a friendly piece. It may capture an opponent on the first occupied square. Pick None if the rook has no move that way.</p>
+<div class="grid">
+<figure><div id="flat" aria-hidden="true"></div><canvas id="scene" width="640" height="580" aria-label="Rook diagram. The position and answer options are given in text." hidden></canvas>
+<figcaption><div id="legend">R = rook · F = friend · X = rival. North goes toward rank 8.</div>
+<label><input id="toggle" type="checkbox" disabled> PlayCanvas 3D view</label><span id="state">The flat board works while the optional renderer loads.</span></figcaption></figure>
+<aside aria-label="Exercise">
+<div id="round"></div><h2 id="task" tabindex="-1"></h2>
+<p id="info"></p>
+<div id="action" role="group" aria-label="Choose the farthest square"></div>
+<div role="status" id="answer">Choose a square to reveal the line.</div>
+<button id="next" disabled>Next position</button><button id="restart">Start over</button>
+<details id="work"><summary>Move the blocker in practice mode</summary>
+<label>Place blocker <select id="where"></select></label>
+<label>Side <select id="side"><option value="friend">Friendly</option><option value="rival">Opponent</option></select></label>
+<p>Change a setting to enter practice. Your quiz answers stay saved on this page. Return to the quiz to resume.</p><button id="return">Return to quiz</button></details>
+</aside></div>
+<noscript>Try a white rook on b4, facing east. A friendly piece on f4 stops it on e4. An opponent on f4 can be captured. Enable JavaScript for the eight exercises.</noscript>
+<section><h2>One experiment to try in pairs</h2>
+<p>Use the first position and switch the blocker on f4 from friendly to opposing. First list the squares that stay available. Then ask how many destinations have been added. Only f4 changes. The rook can capture there, but it still cannot pass through to g4.</p>
+<p>The green squares show possible destinations along one ray. A friendly piece is protected even though the rook cannot land on it. This exercise isolates movement, with no kings, pins or checks. In a full game of <a href="https://boardgammon.com/chess/">Chess Moment</a>, also check whether moving the rook would expose your king.</p>
+<details><summary>Keyboard and display notes</summary>
+<p>Tab to a button, then use Enter or Space. In practice, change the square or side with arrow keys in the dropdowns. Use the flat view for printed coordinates. White is at the bottom. East means right and west means left. The shapes in 3D are a tower, an ivory friendly token and a coral rival token. Nothing is stored after closing the page.</p>
+<p id="timing">Rendering is on demand. A scene update sets a single render request.</p></details></section>
+</main><footer><a href="README.md">Teacher notes</a> · <a href="moves.js">Move rules</a> · <a href="renderer.mjs">3D source</a> · <a href="test.cjs">Tests</a> · <a href="LICENSE">MIT</a>
+<p>Made by Poyesh Software, developer of Chess Moment, with AI assistance. The optional 3D renderer loads PlayCanvas 2.25.0 from jsDelivr.</p></footer>
+<script src="moves.js"></script><script src="exercise.js"></script>
+<script type="module" src="renderer.mjs"></script>
+</html>
