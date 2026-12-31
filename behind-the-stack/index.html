@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind the stack · Orthographic camera lab</title>
+<style>
+*{box-sizing:border-box}body{max-width:1070px;margin:auto;padding:2.6rem min(4vw,36px) 5rem;background:#f6f2e7;color:#1c3031;font:17px/1.53 system-ui}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em}h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:.35em 0}h2{font-size:2rem;margin:1.6em 0 .4em}
+header{border-top:5px solid #134e4a;padding-top:.7rem;display:flex;justify-content:space-between;font-size:.81rem;font-weight:750;color:#195a59;letter-spacing:.07em}
+p,li{max-width:72ch}a{color:#075855;text-underline-offset:.17em}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem;margin:2rem 0}
+figure{margin:0;align-self:start;border-radius:18px;background:#102e32;color:#f6f3eb;overflow:hidden}
+figcaption{padding:1.1rem 1.4rem;min-height:6rem}canvas{display:block;width:100%;aspect-ratio:1.38;background:#102e32}
+aside{padding:1.25rem;background:#fffdf6;border:1px solid #d5d3c8;border-radius:18px}label{display:block;font-weight:620;font-size:.94rem}input[type=range]{display:block;width:100%;min-height:26px;margin:2px 0 12px}input{accent-color:#13605e}button{border:1px solid #285955;background:white;color:#134e4a;padding:.59rem .81rem;font:600 .94rem system-ui;cursor:pointer;border-radius:12px;margin:.45rem .22rem 0 0}
+button:hover{background:#e3f1e7}button:disabled{opacity:.64}button:focus-visible,input:focus-visible{outline:3px solid #b33a04;outline-offset:3px}
+#key{display:flex;justify-content:space-around;gap:1rem;background:#092428;padding:.6rem;font-weight:700;font-size:.93rem}#key[hidden]{display:none}#key span:first-child{color:#ffb693}#key span+span{color:#c1efe6}
+#verdict{font:bold 1.45rem/1.3 Georgia,serif}#math{border-left:4px solid #bd5235;padding-left:1rem;font-variant-numeric:tabular-nums}summary{cursor:pointer}code{overflow-wrap:anywhere}footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid #aaa}
+@media(max-width:730px){.grid{grid-template-columns:1fr}body{padding-top:1rem}.grid{margin-top:1rem}}
+</style>
+<header><span>TABLETOP LAB</span><span>CAMERA STUDY / 01</span></header>
+<main><h1>Behind the stack</h1>
+<p>There are two piles in this view. Before revealing the counts, lift the camera until you can distinguish both colours. How many discs could you have missed?</p>
+<div class="grid">
+<figure><canvas id="scene" width="720" height="520" aria-label="Two aligned stacks on a board. Calculations and exact counts are available below."></canvas>
+<div id="key" hidden><span id="frontkey"></span><span id="backkey"></span></div>
+<figcaption><div id="verdict" role="status"></div><div id="distance"></div><div id="graphics">The geometry works without 3D. The 3D view needs WebGL and the Babylon.js download.</div></figcaption></figure>
+<aside aria-label="Scene controls">
+<label for="angle">Camera elevation · <span id="deg"></span></label><input id="angle" type="range" min="2" max="78" step="0.5" value="10">
+<button id="low">Low view</button><button id="edge">First half-degree above</button><button id="high">Overhead comparison</button>
+<p><label><input id="counts" type="checkbox"> Reveal counts and edit stacks</label></p>
+<div id="heights" hidden>
+<label for="front">Coral discs in front · <span id="nf"></span></label><input id="front" type="range" min="1" max="8" value="6">
+<label for="back">Mint discs behind · <span id="nb"></span></label><input id="back" type="range" min="1" max="8" value="3">
+</div>
+<label for="lamp">Key light · left to right</label><input id="lamp" type="range" min="-10" max="10" value="6">
+<label><input id="outline" type="checkbox"> Outline exposed rims</label>
+<button id="reset">Reset scene</button>
+</aside></div>
+<noscript>Six discs in front hide three behind at 10°. At 22° a narrow strip clears the stack. Enable JavaScript for the controls.</noscript>
+<section><h2>Where does the rear edge appear?</h2>
+<p id="math"></p>
+<p>The discs share an axis in the image. Each adds 0.32 units of height and the stacks sit 2.45 units apart. The orthographic camera looks straight down their centre line at elevation θ above the table. The vertical difference between their highest projected edges is</p>
+<p><code>2.45 × sin(θ) + 0.32 × (rear − front) × cos(θ)</code></p>
+<p>Both radii are equal. Their vertical contributions cancel at the top. With six in front and three behind, the crossing is arctan(0.96 / 2.45), about 21.4°. At 22° a thin strip clears the top. The strip alone cannot tell you the number of hidden pieces. The calculation uses solid, flush cylinders. Bright rim lines and pixel rounding can make the boundary look a little different.</p>
+<h2>Try a design decision</h2>
+<ol><li>Return to the low view. Move the light all the way across the board. The specular cue changes. Does the projected separation move?</li>
+<li>Show the counts, put five discs in each stack and go to 10°. Now set the rear stack to one. Predict the direction of the change before moving the slider.</li>
+<li>Compare rim marks with the count key. A label can describe a fully hidden pile. A visible-edge outline cannot. Try a similar count on a board in <a href="https://boardgammon.com/">Boardgammon</a> and note which cues you use. This diagram is a separate geometry experiment.</li></ol>
+<details><summary>Measure frame intervals on this device</summary>
+<p>Keep this tab visible. The test samples 120 animation-frame intervals after 12 warm-up frames. It includes browser scheduling, display refresh and drawing. It does not isolate GPU time. The scene otherwise redraws only on demand. No results leave the page.</p>
+<button type="button" id="sample" disabled>Measure this view</button><p id="timing" role="status"></p></details>
+</main><footer><a href="README.md">Setup and exercise notes</a> · <a href="lab.js">Source</a> · <a href="model.js">Geometry</a> · <a href="test.cjs">Tests</a> · <a href="LICENSE">MIT</a>
+<p>Poyesh Software develops Boardgammon. This study was made with AI assistance. It uses Babylon.js 9.40.0, loaded from jsDelivr.</p></footer>
+<script src="model.js"></script><script src="lab.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/babylonjs@9.40.0/babylon.js" crossorigin="anonymous" integrity="sha384-mdnVsGJ6suVHrFvTeLjfryAQIDQon85SwJnFnIYop1mb0jmeURr46W+fUfFtBg41" onload="setupScene()"></script></html>
