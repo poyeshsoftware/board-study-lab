@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep your place · A keyboard exercise for board games</title>
+<link rel="stylesheet" href="cues.css">
+<header><div class="top"><b>Board cues</b><a href="#guide">Implementation notes</a></div></header>
+<main>
+<section id="exercise" aria-label="Interactive chess exercise">
+<div id="bar"><span class="code" id="counter">Lower left corner · a1–d4</span><select id="lang" aria-label="Exercise language" dir="ltr"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ar">العربية</option></select></div>
+<div class="content">
+<div class="context"><h1 id="question">Where will the rook go?</h1><p id="prompt">Compare a3 and b2. Both moves leave Black without an escape. Which one gives check?</p><p id="keys">Tab to the board. Select the rook with Enter. Use the arrow keys to reach one of the rings, then press Enter again. Escape cancels an active selection and returns to b3.</p>
+
+<div class="controls"><button id="restart">Reset</button><button aria-pressed="false" id="grey">Greyscale</button></div>
+</div>
+<div class="view"><div id="move"><div id="grid" role="grid" aria-label="Lower left corner" dir="ltr" aria-describedby="keys"></div>
+<div id="status" role="status" aria-atomic="true"></div></div>
+<p class="pieces" id="pieces">K is the white king. R is the white rook. The lowercase k is the black king.</p></div>
+</div></section>
+<noscript><p>JavaScript runs the keyboard exercise. Without it, use the test cases below with a physical board.</p></noscript>
+<section id="guide"><span class="code">Design notes &nbsp; / &nbsp; 01</span><h2>One cursor, two different jobs</h2>
+<p>If moving the keyboard cursor also changes the selected piece, the player loses the move before they can finish it. This exercise keeps a selection on b3 while focus explores a3 or b2. The board is a four-by-four view of the corner of a standard board. The other squares are empty. Only two moves are offered for comparison.</p>
+<div class="contrast"><div><h3>Try it with a partner</h3><p>Give the player these keys in order. Tab into the board, press Enter, then Left. Ask which square has focus and which piece would move. Turn on greyscale, return to the board and repeat the question. Moving the cursor should change only the outline.</p></div>
+<div><h3>Try it in Arabic</h3><p>Change the language after selecting the rook. The reading direction changes. The chessboard keeps White at the bottom, so pressing Left from b3 still goes to a3. Use the same rule for touch, arrows and labels. Do not reverse file order simply because the surrounding text reads right to left.</p></div></div>
+<h3>How to read the marks</h3>
+<ul><li>The square frame follows keyboard focus. The short bar underneath a piece records selection.</li><li>A hollow ring means a destination offered in this exercise. A small corner block shows the previous square after a move.</li><li>Two side bars mean the king is in check. A stalemated king has neither bar. The result appears in words after either choice.</li></ul>
+<h3>What fails when colour carries the whole message?</h3>
+<p>Try the two keys below. The unlabelled dots on the left use only colour. In the second key, shapes tell you which signal means selection and which means check. The switch approximates severe colour vision differences in this sample. Compare both keys, then try the separate greyscale button on the playable board.</p>
+<div class="tests">
+<label for="vision">Colour test</label>
+<select id="vision"><option value="none">Original colours</option><option value="url(#protan)">Protanopia</option><option value="url(#deutan)">Deuteranopia</option><option value="url(#tritan)">Tritanopia</option><option value="grayscale(1)">Greyscale</option></select>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+<filter id="protan"><feColorMatrix values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0"/></filter>
+<filter id="deutan"><feColorMatrix values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0"/></filter>
+<filter id="tritan"><feColorMatrix values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0"/></filter>
+</defs></svg>
+<div class="both-keys" id="samples">
+<div><b>Colour alone</b><div class="pair"><span class="dot one" role="img" aria-label="Red dot for check"></span><span class="dot two" role="img" aria-label="Green dot for selection"></span></div></div>
+<div><b>Shape and colour</b><div class="pair"><span class="square dark selected" role="img" aria-label="Selected rook with underline">R</span><span class="square dark check" role="img" aria-label="Checked king with side bars">k</span></div></div>
+</div></div>
+<p>The red dot means check. The green dot means selection. The dots are deliberately in the opposite order to the shaped cues. In greyscale they nearly match. Side bars and an underline still differ. The filters use the severity 1.0 matrices from <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html">Machado, Oliveira and Fernandes</a> in linear RGB. A simulation cannot tell you what another person sees.</p>
+<h3>Five repeatable checks</h3>
+<ol><li>Use Tab to reach the board from the language and display controls. One cell, b3, is in the tab order. Press Right, then Left. The rook stays where it is.</li>
+<li>Press Enter, Left, Escape. Focus returns to b3. The two targets and selection clear. Pressing Escape a second time leaves the position alone.</li>
+<li>Press Enter, Left, Enter. The rook on a3 attacks a1 and a2. White’s king controls b1 and b2. Checkmate.</li>
+<li>Reset, then press Enter, Down, Enter. The rook on b2 attacks a2 and b1. It is protected by c1. Nothing attacks a1. Stalemate.</li>
+<li>Reset, choose a language, then tap b3 and a3. The result must match check 3. At a board edge an extra arrow key must leave focus in place. Press Tab to exit the board.</li></ol>
+<h3>Port the pattern</h3>
+<p>Keep the current square, selected origin, available destinations and last move separate. Expose one tab stop inside the grid. Give each cell an accessible name with the square, occupant and cue. Keep result announcements outside the grid so that updating a label does not rebuild the focused button.</p>
+<p>The <a href="cues.css">style sheet</a> uses CSS variables for two surface tones and separate colors for outlines, moves and checks. The <a href="moves.js">interaction example</a> runs entirely in the browser. The short move table is deliberately limited to this position. It cannot validate arbitrary games.</p>
+<h3>What a prototype can miss</h3>
+<p>On a narrow phone, enlarge the text and try each locale. Look for an instruction that becomes separated from its control. A longer translation should push the next line down. Keyboard and browser tests do not establish screen-reader usability. Try a real device with its user’s normal settings and ask what the person heard before changing the wording.</p>
+</section>
+<section>
+<span class="code">Transfer exercise &nbsp; / &nbsp; 02</span><h2>Should an open point get a ring?</h2>
+<p>In backgammon, put one white checker on the bar, one on 10 and thirteen on 1. Black has two on 8, two on 17 and eleven on 24. White moves down from 25 and rolls 6 and 2. Points 19 and 23 are both open. A move picker that checks only the first landing could put a ring around both.</p>
+<details><summary>Test the complete turn before drawing the ring</summary>
+<p>Entering on 19 leaves a 2. Both 17 and 8 are closed. Entering on 23 leaves a 6 and the checker on 10 can move to 4. Because both dice can be used, only 23 is a legal entry for this turn. A player should still be able to focus 19 and hear why it is unavailable.</p>
+<p>Compare the <a href="https://boardgammon.com/backgammon/rules/#using-both-dice">rule for using both dice on Boardgammon</a> with the <a href="../bar-choice/">complete exercise</a>. Then use <a href="https://boardgammon.com/chess/learn/check-mate-stalemate/">Chess Moment’s queen example</a> to test the distinction between a checked king and one whose exits are closed.</p></details>
+</section>
+<footer>Original teaching example by Poyesh Software, publisher of Boardgammon and Chess Moment. Created with AI assistance. Text and diagrams under CC BY 4.0. Code under the <a href="https://github.com/poyeshsoftware/board-study-lab/blob/main/LICENSE">MIT licence</a>. No analytics or sign-in required.</footer></main>
+<script src="moves.js"></script></html>
