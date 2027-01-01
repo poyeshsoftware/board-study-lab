@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turn Atlas · A backgammon test case explorer and JSON API</title>
+    <meta
+      name="description"
+      content="Find legal and rejected plays for 43,200 ordered backgammon rolls. Inspect a position, copy the exact test fixture or build against the read-only API."
+    />
+    <link rel="stylesheet" href="atlas.css" />
+    <script defer src="atlas.js"></script>
+  </head>
+  <body>
+    <header>
+      <span>BOARD STUDY LAB &nbsp; / &nbsp; 01</span
+      ><a href="openapi.json">OpenAPI 3.0 ↗</a>
+    </header>
+    <main>
+      <h1>Turn Atlas</h1>
+      <p class="lead">
+        Can White hit the lone black checker? Inspect the play that counts and
+        the one a distance chart can miss.
+      </p>
+      <nav aria-label="Worked examples">
+        <a href="?id=2&amp;a=1&amp;b=2">Use both dice</a>
+        <a href="?id=37&amp;a=2&amp;b=5">Higher die wins</a>
+        <a href="?id=3&amp;a=2&amp;b=6">Blocked six</a>
+        <a href="?id=1&amp;a=1&amp;b=1">Forced pass</a>
+      </nav>
+      <section class="atlas" aria-label="Turn inspector">
+        <form method="get">
+          <label
+            >Layout
+            <input
+              name="id"
+              type="number"
+              min="1"
+              max="1200"
+              required
+              value="2"
+          /></label>
+          <label
+            >Die A
+            <input name="a" type="number" min="1" max="6" required value="1"
+          /></label>
+          <label
+            >Die B
+            <input name="b" type="number" min="1" max="6" required value="2"
+          /></label>
+          <button>Inspect</button>
+        </form>
+        <p class="sub">
+          Layouts 1 to 1,200. Use the resulting page address to share your roll.
+        </p>
+        <p id="status" role="status">Loading the selected position…</p>
+        <noscript
+          >Read the
+          <a href="v1/examples/maximum.json">worked examples in JSON</a> or
+          follow the first example below without JavaScript.</noscript
+        >
+        <div id="result" hidden>
+          <div id="board" aria-hidden="true"></div>
+          <p id="coords"></p>
+          <div class="answers">
+            <div>
+              <h2>One legal play</h2>
+              <p id="witness"></p>
+            </div>
+            <div>
+              <h2 id="other">Rejected hit</h2>
+              <p id="rejected"></p>
+            </div>
+          </div>
+          <p id="counts"></p>
+          <details>
+            <summary>Inspect this roll as JSON</summary>
+            <pre id="snippet"></pre>
+          </details>
+          <a id="raw" href="v1/layouts/2.json"
+            >Get all 36 rolls for this board</a
+          >
+        </div>
+      </section>
+      <section class="text">
+        <h2>What went wrong on layout 2?</h2>
+        <p>
+          Roll 1 and 2. Moving from 8 to 6 hits Black, but then 5 and 11 are
+          both closed. Starting with the 1 instead lets White move from 8 to 7,
+          then from 12 to 10. Because two moves are possible, the shorter hit
+          must be discarded.
+        </p>
+        <p>
+          White moves toward 1 and has thirteen checkers off. Each closed point
+          holds two black checkers. Both bars start empty. Zero means off. A
+          double supplies four moves. The
+          <a href="https://boardgammon.com/backgammon/rules/"
+            >Boardgammon rules guide</a
+          >
+          covers compulsory moves and bearing off on a full board.
+        </p>
+        <h2>Use the API in a test</h2>
+        <p>
+          Read one JSON document per layout. Each includes all 36 ordered rolls.
+          No key or cookies are required. The index for dice
+          <code>a, b</code> is <code>6 × (a − 1) + b − 1</code>. Layout 2 and
+          dice 1, 2 select the second row, at index 1.
+        </p>
+        <pre><code>const url = "https://poyeshsoftware.github.io/board-study-lab/api/v1/layouts/2.json";
+const res = await fetch(url);
+if (!res.ok) throw new Error(String(res.status));
+const { rolls } = await res.json();
+console.assert(rolls[1].reason === "maximum");</code></pre>
+        <p>
+          <a href="v1/catalog.json">Catalog and counts</a> ·
+          <a href="v1/examples/higher.json">12 higher-die cases</a> ·
+          <a
+            href="https://github.com/poyeshsoftware/board-study-lab/tree/main/api"
+            >Examples, Python and tests</a
+          >
+        </p>
+        <p>
+          The 1,200 synthetic positions deliberately favor short distances. The
+          counts measure exactly what happens on each fixed board. They cannot
+          tell us how often these situations arise in matches or which legal
+          move is best.
+        </p>
+      </section>
+    </main>
+    <footer>
+      Turn Atlas v1 · Poyesh Software with AI assistance ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 data</a>
+      ·
+      <a
+        href="https://github.com/poyeshsoftware/board-study-lab/blob/main/LICENSE"
+        >MIT code</a
+      >
+    </footer>
+  </body>
+</html>

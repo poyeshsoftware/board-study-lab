@@ -1,0 +1,433 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Turn Atlas",
+    "description": "Read-only backgammon fixtures for testing turn generators, explaining compulsory moves and building classroom examples. Look up all 36 ordered rolls on one of 1,200 synthetic boards. Includes legal plays and rejected alternatives. No authentication or game records. The API definition is CC0. Credit Poyesh Software under CC BY 4.0 when reusing the underlying data.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Poyesh Software",
+      "url": "https://github.com/poyeshsoftware/board-study-lab/issues"
+    },
+    "license": {
+      "name": "CC0 1.0 (interface definition only)",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://poyeshsoftware.github.io/board-study-lab/api/v1"
+    }
+  ],
+  "externalDocs": {
+    "description": "Interactive examples, assumptions and copying the fixtures",
+    "url": "https://poyeshsoftware.github.io/board-study-lab/api/"
+  },
+  "paths": {
+    "/catalog.json": {
+      "get": {
+        "operationId": "getLayoutCatalog",
+        "summary": "Find boards with particular types of decisions",
+        "description": "Each of the three per-board counts is out of 36. Subtract their sum from 36 for the count of unreachable rolls.",
+        "responses": {
+          "200": {
+            "description": "Precomputed v1 resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such resource. The host can return an HTML error page."
+          }
+        }
+      }
+    },
+    "/layouts/{id}.json": {
+      "get": {
+        "operationId": "getLayout",
+        "summary": "Inspect every ordered roll for one layout",
+        "description": "Use 2 with dice 1 and 2 for a lost hit. Use 37 with dice 2 and 5 for higher-die priority. White moves down towards point 1.",
+        "responses": {
+          "200": {
+            "description": "Precomputed v1 resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Layout"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such resource. The host can return an HTML error page."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1200,
+              "description": "Layout ID stable in v1. Use unpadded decimal digits."
+            },
+            "example": 2
+          }
+        ]
+      }
+    },
+    "/examples/{reason}.json": {
+      "get": {
+        "operationId": "getExamples",
+        "summary": "Retrieve 12 worked examples for one rule",
+        "description": "One turn on each of the first 12 distinct layout IDs exhibiting the reason. They are selected examples, not random samples.",
+        "responses": {
+          "200": {
+            "description": "Precomputed v1 resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExampleSet"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such resource. The host can return an HTML error page."
+          }
+        },
+        "parameters": [
+          {
+            "name": "reason",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "allowed",
+                "higher",
+                "maximum",
+                "unreachable"
+              ],
+              "description": "Why a hit can or cannot be made. A higher-die conflict and a maximum-length conflict are mutually exclusive."
+            },
+            "example": "higher"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Reason": {
+        "type": "string",
+        "enum": [
+          "allowed",
+          "higher",
+          "maximum",
+          "unreachable"
+        ],
+        "description": "Why a hit can or cannot be made. A higher-die conflict and a maximum-length conflict are mutually exclusive."
+      },
+      "Step": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "die": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 24,
+            "description": "Zero denotes a checker borne off."
+          }
+        },
+        "required": [
+          "start",
+          "die",
+          "end"
+        ],
+        "additionalProperties": false
+      },
+      "Board": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200,
+            "description": "Layout ID stable in v1. Use unpadded decimal digits."
+          },
+          "white": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "closed": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "minItems": 7,
+            "maxItems": 7,
+            "uniqueItems": true
+          },
+          "blot": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24,
+            "description": "The opposing player's single exposed checker."
+          }
+        },
+        "required": [
+          "id",
+          "white",
+          "closed",
+          "blot"
+        ],
+        "additionalProperties": false
+      },
+      "Roll": {
+        "type": "object",
+        "properties": {
+          "dice": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "reachable": {
+            "type": "boolean",
+            "description": "Can a path touch the blot before applying the compulsory play rules?"
+          },
+          "canHit": {
+            "type": "boolean",
+            "description": "Does at least one fully legal turn hit?"
+          },
+          "usable": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Maximum number of dice playable. Doubles supply four moves."
+          },
+          "legalPaths": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16,
+            "description": "Number of legal sequences after both filters, including one empty sequence on a pass."
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "play": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "minItems": 0,
+            "maxItems": 4,
+            "description": "One legal play, preferring a hit. An empty list means a forced pass."
+          },
+          "rejectedHit": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "minItems": 0,
+            "maxItems": 4,
+            "description": "A playable but disqualified hitting line for higher or maximum. Empty in other cases."
+          }
+        },
+        "required": [
+          "dice",
+          "reachable",
+          "canHit",
+          "usable",
+          "legalPaths",
+          "reason",
+          "play",
+          "rejectedHit"
+        ],
+        "additionalProperties": false
+      },
+      "Layout": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "$ref": "#/components/schemas/Board"
+          },
+          "rolls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Roll"
+            },
+            "minItems": 36,
+            "maxItems": 36,
+            "description": "Ordered by die one then die two. For dice a and b, take element 6*(a-1)+b-1, zero-based."
+          }
+        },
+        "required": [
+          "board",
+          "rolls"
+        ],
+        "additionalProperties": false
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1200,
+            "description": "Layout ID stable in v1. Use unpadded decimal digits."
+          },
+          "hits": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 36,
+            "description": "Ordered rolls with at least one legal hit."
+          },
+          "maximum": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 36,
+            "description": "Rolls disqualified by the compulsory number of moves."
+          },
+          "higher": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 36,
+            "description": "Rolls disqualified by higher die priority."
+          }
+        },
+        "required": [
+          "id",
+          "hits",
+          "maximum",
+          "higher"
+        ],
+        "additionalProperties": false
+      },
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "example": "1.0.0"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "allowed": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200
+              },
+              "higher": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200
+              },
+              "maximum": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200
+              },
+              "unreachable": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 43200
+              }
+            },
+            "required": [
+              "allowed",
+              "higher",
+              "maximum",
+              "unreachable"
+            ],
+            "additionalProperties": false
+          },
+          "layouts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Summary"
+            },
+            "minItems": 1200,
+            "maxItems": 1200
+          }
+        },
+        "required": [
+          "version",
+          "counts",
+          "layouts"
+        ],
+        "additionalProperties": false
+      },
+      "Example": {
+        "type": "object",
+        "properties": {
+          "board": {
+            "$ref": "#/components/schemas/Board"
+          },
+          "roll": {
+            "$ref": "#/components/schemas/Roll"
+          }
+        },
+        "required": [
+          "board",
+          "roll"
+        ],
+        "additionalProperties": false
+      },
+      "ExampleSet": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/Reason"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Example"
+            },
+            "minItems": 12,
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "reason",
+          "explanation",
+          "examples"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
