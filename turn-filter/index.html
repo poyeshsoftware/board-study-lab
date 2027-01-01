@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn Filter · A programming puzzle in three rounds</title>
+<meta name="description" content="Write a small Boolean filter for a backgammon turn. Use a failed test to find out why a move that looks possible can still be illegal.">
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script><script defer src="logic.js"></script><script defer src="game.js"></script>
+</head><body><main>
+<header><span>BOARD STUDY LAB &nbsp; / &nbsp; CODE PUZZLES</span><span>01 — 03</span></header>
+<h1>Turn Filter<span>.</span></h1>
+<p class="intro">You found a way to hit. Can you finish the turn? Write a rule that keeps the right moves and use the failing rolls to debug it.</p>
+<noscript>This game needs JavaScript. <a href="README.md">Open the text walkthrough</a>.</noscript>
+<section class="desk">
+<div class="task">
+<nav aria-label="Choose level"><button>1 · Length</button><button>2 · Hit</button><button>3 · Ties</button></nav>
+<h2 id="goal"></h2><p id="brief"></p>
+<label for="code">Keep a path when</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" id="code" rows="3" maxlength="200" aria-describedby="syntax"></textarea>
+<div class="actions"><button id="run">Run tests →</button><button id="reset">Reset rule</button></div>
+<p class="fine" id="syntax">Compare numbers with =, !=, &lt;, &gt;, &lt;= or &gt;=. Join comparisons with AND or OR. AND goes first. Use parentheses to change the order. Ctrl/⌘ + Enter runs your tests.</p>
+<dl>
+<dt>used</dt><dd>Steps in this path. A pass has zero.</dd>
+<dt>best</dt><dd>Most steps possible for this roll here.</dd>
+<dt>hit</dt><dd>1 if this path lands on the lone black checker, 0 otherwise.</dd>
+<dt>first</dt><dd>First die used in this path, or 0 on a pass.</dd>
+<dt>top</dt><dd>Largest die that starts any path here, or 0 if all are blocked.</dd>
+<dt>high</dt><dd>Larger number rolled, even if blocked.</dd>
+</dl>
+<details id="hint"><summary>Give me a hint</summary><p id="hintText"></p></details>
+</div>
+<div class="test">
+<div class="status" role="status" aria-live="polite" aria-atomic="true" id="status"></div>
+<button id="advance" hidden>Next round →</button>
+<div id="panel">
+<div class="line"><label for="board">Test board</label><select id="board"></select></div>
+<p id="setup"></p>
+<div id="grid" role="group" aria-label="Ordered rolls. Choose a cell to inspect the paths."></div>
+<p class="fine">Row × column gives the dice. ✓ means every path was classified correctly. × means at least one mistake.</p>
+<h3 id="roll"></h3>
+<div id="case"></div>
+<div class="actions"><button id="miss">Next failed roll</button><span id="counter"></span></div>
+</div>
+</div>
+</section>
+<section class="notes">
+<h2>How to read a path</h2>
+<p>White moves toward point 1. Two white checkers remain. The other thirteen are off, both bars start empty and each closed point holds two black checkers. White can land on its own checkers or on the single black checker (the blot), but cannot land on a closed point. Hitting sends the blot to the bar.</p>
+<p>The path <strong>8 → 7 (1) · 12 → 10 (2)</strong> spends the 1 and then the 2. Each step uses one die. A double supplies four equal steps. Paths stop when no unused die can be played. A path can get stuck even when another order uses both dice.</p>
+<p>With both checkers inside points 1–6, a die matching a point can take that checker off. A larger die can take it off only if there is no white checker farther from the exit. For background, see the <a href="https://boardgammon.com/backgammon/rules/">movement and bearing-off rules at Boardgammon</a>.</p>
+<details><summary>Worked example · why the short hit fails</summary>
+<p>On board 2, roll 1 and 2. After 8 → 6 hits the blot, the 1 can land only on 5 or 11. Both are closed. Playing 8 → 7 then 12 → 10 instead spends both dice. The first path is shorter and must be discarded even though it hits.</p></details>
+<details><summary>See the solutions and a counterexample</summary>
+<p>Round 1 · <code>used = best</code> lets a pass through only when no moves exist.</p>
+<p>Round 2 · <code>used = best AND hit = 1</code> keeps only hits of maximum length. This round deliberately ignores higher-die priority.</p>
+<p>Round 3 · <code>used = best AND hit = 1 AND (used != 1 OR first = top)</code>. With just one step possible, the larger playable die wins. On board 37, roll 2 and 5, only the 2 hits but the 5 is compulsory. On board 3, roll 2 and 6, the 6 is blocked. Comparing against <code>high</code> would accidentally reject the 2.</p>
+<p>Challenge a friend to find an equivalent expression. Passing these tests tells you about this deck. It does not prove a rule for every possible board.</p></details>
+</section>
+<footer>Made by Poyesh Software with AI assistance · <a href="https://github.com/poyeshsoftware/board-study-lab/tree/main/turn-filter">Source and test method</a> · <a href="../hit/">Try a daily position</a><br>Runs locally. No account or network calls during play. Code MIT · original teaching material CC BY 4.0.</footer>
+</main></body></html>
