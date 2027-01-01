@@ -5,7 +5,7 @@ const levels = [
     "Compare the number of steps in a path to the number another path can achieve. On a forced pass both numbers are zero.", 1],
   ["Keep only the hits", "Two boards · Keep a path only if it uses as many steps as possible AND lands on the lone black checker. Still ignore the higher-die rule.",
     "Keep your length comparison. Add a second comparison to require a hit.", 2],
-  ["Break a one-step tie", "24 boards · Keep the longest hitting paths only if they use the maximum number of steps across all paths. If only one die can be used, it must be the larger playable die. More than one step? Either die can go first.",
+  ["Break a one-step tie", "24 boards · Keep the longest hitting paths only if they use the maximum number of steps across all paths. If only one die can be used, it must be the larger playable die. More than one step? Skip the first-die check.",
     "Join two ways to pass the last test with OR. Either the path is not a single step or it starts with the largest playable die. Put this pair in parentheses.", 24]
 ];
 const nav = [...document.querySelectorAll("nav button")];
